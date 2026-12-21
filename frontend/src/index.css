@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&family=Poppins:wght@700&family=Courier+Prime:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Lato:wght@400;700&family=Roboto:wght@400;500;700&family=Poppins:wght@700&family=Courier+Prime:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,7 +6,7 @@
 
 body {
     margin: 0;
-    font-family: 'Figtree', system-ui, sans-serif;
+    font-family: 'Roboto', system-ui, sans-serif;
     background: #FAF6F1;
     color: #475569;
     -webkit-font-smoothing: antialiased;
@@ -16,8 +16,9 @@ body {
 html { scroll-behavior: smooth; }
 ::selection { background: #F7B282; color: #172536; }
 
-.font-display { font-family: 'Outfit', 'Figtree', sans-serif; }
-.font-logo { font-family: 'Poppins', 'Outfit', sans-serif; }
+.font-display, h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif; }
+.font-sub, .overline, h1 + p, h2 + p, h3 + p, [role="dialog"] p[id$="-description"] { font-family: 'Lato', 'Roboto', sans-serif; }
+.font-logo { font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif; }
 .overline { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #2E936A; }
 .font-receipt { font-family: 'Courier Prime', 'Roboto Mono', Menlo, monospace; }
 

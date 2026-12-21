@@ -69,3 +69,6 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 
 ## Iteration 11 (Dec 2026)
 - Dark theme: navbar sun/moon toggle (theme-toggle-btn), saved in localStorage yc_theme, applied pre-render in index.html. Implemented as `html.dark` CSS overrides in index.css; `.keep-light` keeps logo pill, receipt, loader, gift card art, spotlight art in original light colors
+
+## Iteration 12 (Dec 2026)
+- Fonts: Plus Jakarta Sans (titles, headings, category names via .font-display/h1-h4), Lato (subtitles: .overline, .font-sub, paragraph right after a heading, dialog descriptions), Roboto (body text). Logo (Poppins) and receipt (Courier Prime) unchanged

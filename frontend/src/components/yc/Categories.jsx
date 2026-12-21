@@ -35,7 +35,7 @@ export default function Categories() {
               </div>
               <div className="relative mt-4">
                 <p className="font-display text-base font-bold leading-tight sm:text-2xl">{name}</p>
-                <p className={`mt-1 text-[11px] sm:text-sm ${dark ? "text-slate-300" : "text-[#475569]"}`}>{sub}</p>
+                <p className={`font-sub mt-1 text-[11px] sm:text-sm ${dark ? "text-slate-300" : "text-[#475569]"}`}>{sub}</p>
                 <p className={`mt-2 text-[11px] font-semibold sm:text-xs ${dark ? "text-[#F7B282]" : "text-[#2E936A]"}`}>{n} {n === 1 ? "offer" : "offers"}</p>
               </div>
             </Link>
