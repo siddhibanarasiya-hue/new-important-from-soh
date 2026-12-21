@@ -40,7 +40,7 @@ export default function SavingsCalculator() {
           <div className="space-y-5 rounded-[2rem] border border-[#E2DDD6] bg-white p-6">
             <div>
               <p className="text-sm font-semibold text-[#172536]">1. Pick a store</p>
-              <div className="mt-3 grid grid-cols-5 gap-2">
+              <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
                 {STORES.map((b) => (
                   <button key={b.slug} data-testid={`calculator-brand-${b.slug}`} onClick={() => pickBrand(b)} aria-label={b.name}
                     className={`rounded-2xl p-1 transition-shadow ${brand.slug === b.slug ? "ring-2 ring-[#F7B282]" : "ring-1 ring-[#E2DDD6] hover:ring-[#172536]"}`}>

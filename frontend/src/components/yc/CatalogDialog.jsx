@@ -11,7 +11,7 @@ export default function CatalogDialog() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");
 
-  useEffect(() => { if (catalog.open) { setQ(catalog.query); setCat("All"); } }, [catalog]);
+  useEffect(() => { if (catalog.open) { setQ(catalog.query || ""); setCat(catalog.category || "All"); } }, [catalog]);
 
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
   const list = BRANDS.filter((b) => (cat === "All" || b.category === cat) &&

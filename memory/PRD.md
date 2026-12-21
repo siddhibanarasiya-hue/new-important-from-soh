@@ -16,6 +16,11 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 - All 11 sections above; demo OTP auth (10-min expiry, 5 attempts); review moderation panel for admin inside Reviews section; wallet APIs
 - Tested: backend 19/19, frontend all flows pass (iteration_1)
 
+## Iteration 2 (Dec 2026)
+- New logo (navy circle, white cart, emerald+peach wheel dots; Yukti navy / Cart brown-orange, Poppins) in cream pill in navbar
+- Layout restructured after reference pocketa-save.emergent.host: Brands & stores ticker with gift card art, Explore bento, Offers carousel with full math, Stack rule cards, new store-based Savings Calculator, Wallet banner, footer columns
+- Tested iteration_2: all flows pass; mobile navbar + category filter fixes applied
+
 ## Backlog
 - P1: Real SMS OTP provider; live Pine Labs issuance + payment when available
 - P2: Session expiry; real cashback tracking feed; brand logos instead of initials

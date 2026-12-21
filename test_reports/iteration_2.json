@@ -1,0 +1,35 @@
+{
+  "summary": "Frontend-only E2E test of the restructured YuktiCart layout, run with Playwright at 1920, 1024, 768, 390 and 360px. Working: navbar (logo icon + YuktiCart wordmark in a cream pill, all 5 links, Wallet, Region Highlight, Sign in), no Labs/Newsletter/Subscription/Voice text, correct section order, ticker (36 columns, moves, pauses on hover, 'View all 18 brands →' opens an 18-brand catalog), Discounted Gift Cards grid (9 chips incl. All, 8 tiles, View all on the right), all Explore tiles scroll to or open the right place, offers carousel (prev/next/autoplay, featured-buy opens modal with brand at ₹2,000), Stackable Brands (3 rule cards + 9 white cards, no receipt), 4 How-it-works steps, footer (Explore/Account/Leave a review/support email). Calculator math checks out: Myntra default 5000 -> 400/230/630/4,370; 10000 both on -> 800/460/1,260/8,740; cashback off -> 800 total, 9,200 effective; presets, brand switch and clamp to 1,000,000 all work; Buy Gift Card opens the modal with the nearest denomination (Croma 4800 -> ₹5,000). Regression passed: receipt switcher, all 5 region tabs, buy modal save interest via sign-in gate (toast, item in Wallet), wallet banner (Sign in -> Open Wallet), wallet order claim, review pending badge -> admin approve -> shown publicly. Issues found: (1) MEDIUM: the mobile hamburger menu is pushed off-screen at 390/360px; (2) LOW: Explore category chips open the catalog with a text search, so counts can disagree (Fashion chip says 2, catalog shows 3); (3) LOW design: calculator store tiles cut off brand names on mobile; the logo's navy circle disappears on the navy footer.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Navbar mobile (<=390px)", "issue": "The hamburger (nav-mobile-menu) sits outside the navbar and the viewport: at 390px its right edge is at 418 while the navbar ends at 380; at 360px it ends at 417. Mobile users cannot see or reach the section links. Cause: the logo pill (147px) + wallet + region + Sign in (76px) + menu are wider than the 370px navbar. Fix: shrink the logo or the gaps on mobile, hide the region toggle below sm, or move Sign in into the menu.", "selector": "[data-testid='nav-mobile-menu']", "priority": "MEDIUM"},
+      {"component": "Explore category chips", "issue": "explore-category-{name} calls setCatalog({query: c}), which runs a text search over name + category instead of a category filter. The Fashion chip says '2' but the catalog shows 3 (Max Fashion, which is Clothing, matches by name). The category chip inside the catalog also stays on 'All'. Fix: pass a category to CatalogDialog and set cat instead of q.", "selector": "[data-testid='explore-category-fashion']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Savings calculator mobile 390px", "issues": ["The 5-column store grid cuts off the gift card names: 'Flipkar', 'igBaske', 'ookMySh', 'Apollo Pharmac'. Use 3-4 columns or a horizontal scroll on mobile."]},
+      {"screen": "Footer", "issues": ["Logo icon: the navy #172536 circle disappears on the navy footer, so only the white cart and dots show. Use a white or cream ring, or a light version of the icon."]},
+      {"screen": "Brands ticker", "issues": ["In non-stackable columns the gift card and cashback store are different brands (e.g. AJIO gift card above Pantaloons cashback). No connector is shown, but this can still confuse users next to the copy 'gift card sits right above its cashback store'. Optional."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix the mobile navbar so nav-mobile-menu fits inside the navbar at 360-390px",
+    "Make Explore category chips filter the catalog by category (not a text search), and set the catalog's category chip",
+    "Make the calculator store grid readable on mobile (fewer columns)",
+    "Make the footer logo icon visible on the navy background"
+  ],
+  "critical_code_review_comments": [
+    "SavingsCalculator: the non-stackable branches in pickBrand/toggle never run, because STORES = BRANDS.slice(0,10) are all stackable. calc() is called without the stackable argument, so if a non-stackable brand is ever added the math still relies only on the toggle logic.",
+    "SavingsCalculator: clearing the amount input sets it to 0 while the slider min is 500, so the slider shows 500 but the results show ₹0. Minor.",
+    "CatalogDialog query matching uses terms.some(), so a multi-word search is OR-matched. Fine for now.",
+    "BuyModal copy says 'Pine Labs': this is the payment provider, not the excluded Labs feature."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested (frontend only)", "frontend": "~93% (all requested flows work; one mobile navbar layout bug, one minor filter bug)"},
+  "seed_data_creation": "Created shopper 9678204629 (a seeded preview wallet came with it). Saved Nykaa selection was deleted. Order claim TEST_ORD_IT2 was left in place (no delete API). Review 'TEST_Iter2' (id e86cba4d-6ec1-4db9-b1ff-02769ad7bbb7) was approved during the test, then set to rejected via the admin API so it is no longer public.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Calculator testids: calculator-brand-{slug}, calculator-amount-input, calculator-preset-{n}, calculator-method-giftcard/cashback, calculator-{discount|cashback|total-saved|effective-cost}-result. Offers carousel autoplays every 4.5s; hover featured-next to pause, then pick a card that is in view before clicking featured-buy-{slug}. Leave-a-review triggers open the sign-in dialog when logged out (requireAuth). The admin token is not in plain localStorage under a JWT-like key; the token lookup in the cleanup script worked. No API exists to delete reviews or claims."
+}

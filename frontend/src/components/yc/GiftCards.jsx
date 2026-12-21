@@ -27,7 +27,7 @@ export default function GiftCards() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <p className="overline">Brands & stores</p>
         <h2 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Gift card stores and cashback stores, side by side</h2>
-        <p className="mt-3 max-w-2xl text-base text-[#475569]">Each stackable brand's gift card sits right above its cashback store, so you can see both savings together.</p>
+        <p className="mt-3 max-w-2xl text-base text-[#475569]">Stackable brands line up: the gift card sits right above the same store's cashback, joined by a green line.</p>
         <div className="mt-10"><Ticker /></div>
         <button data-testid="ticker-view-all-link" onClick={() => setCatalog({ open: true, query: "" })}
           className="mt-6 text-sm font-semibold text-[#A0552B] hover:underline">View all {BRANDS.length} brands →</button>

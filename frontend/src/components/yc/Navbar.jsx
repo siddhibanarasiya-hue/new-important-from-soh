@@ -46,13 +46,13 @@ export default function Navbar() {
             </a>
           ))}
         </div>
-        <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
           <button data-testid="nav-wallet-button" onClick={() => setWalletOpen(true)}
             className="flex items-center gap-1.5 rounded-full border border-[#F7B282]/60 bg-[#FFF4EA] px-3.5 py-2 text-sm font-semibold text-[#172536] transition-colors hover:bg-[#FDE7D3]">
             <Wallet className="h-4 w-4" /><span className="hidden sm:inline">Wallet</span>
           </button>
           <button data-testid="nav-region-highlight-toggle" onClick={toggleRegionMode} aria-pressed={regionMode}
-            className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-medium transition-colors ${
+            className={`hidden items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-medium transition-colors sm:flex ${
               regionMode ? "border-[#F7B282] bg-[#FFF1E6] text-[#172536]" : "border-[#E2DDD6] text-[#475569] hover:border-[#F7B282]"}`}>
             <Crosshair className="h-4 w-4" /><span className="hidden md:inline">Region Highlight</span>
           </button>
@@ -63,6 +63,9 @@ export default function Navbar() {
               {NAV_LINKS.map((l) => (
                 <DropdownMenuItem key={l.id} asChild><a href={l.href} data-testid={`mobile-nav-${l.id}`}>{l.label}</a></DropdownMenuItem>
               ))}
+              <DropdownMenuItem data-testid="mobile-nav-region-highlight" className="sm:hidden" onClick={toggleRegionMode}>
+                <Crosshair className="mr-2 h-4 w-4" />Region Highlight
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

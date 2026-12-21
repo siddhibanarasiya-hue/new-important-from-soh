@@ -52,7 +52,7 @@ export default function Explore() {
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
-            <button key={c} data-testid={`explore-category-${c.toLowerCase()}`} onClick={() => setCatalog({ open: true, query: c })}
+            <button key={c} data-testid={`explore-category-${c.toLowerCase()}`} onClick={() => setCatalog({ open: true, query: "", category: c })}
               className="flex items-center gap-2 rounded-full border border-[#E2DDD6] bg-white px-4 py-2 text-sm font-medium text-[#172536] transition-colors hover:border-[#172536]">
               {c}<span className="text-xs text-[#64748B]">{count(c)}</span>
             </button>
