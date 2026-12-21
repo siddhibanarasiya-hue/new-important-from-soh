@@ -25,7 +25,7 @@ export default function BrandsPage() {
       </div>
       <div className="mt-6"><CategoryChips value={cat} onChange={setCat} prefix="brands-page" /></div>
       {list.length ? (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-3">
           {list.map((b) => <BrandCard key={b.slug} b={b} prefix="brands-page" />)}
         </div>
       ) : (

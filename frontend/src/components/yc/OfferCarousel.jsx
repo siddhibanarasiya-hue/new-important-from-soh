@@ -7,7 +7,7 @@ import { StackPill } from "./Logo";
 import { GiftCardArt } from "./GiftCardArt";
 
 const Row = ({ k, v, cls = "" }) => (
-  <div className="flex justify-between text-sm"><span className="text-[#64748B]">{k}</span><span className={`font-semibold tabular-nums ${cls}`}>{v}</span></div>
+  <div className="flex justify-between gap-1 text-[11px] sm:text-sm"><span className="text-[#64748B]">{k}</span><span className={`font-semibold tabular-nums ${cls}`}>{v}</span></div>
 );
 
 const OfferCard = ({ slug }) => {
@@ -18,22 +18,22 @@ const OfferCard = ({ slug }) => {
   return (
     <div data-testid={`featured-card-${slug}`} className="overflow-hidden rounded-3xl border border-[#E2DDD6] bg-white">
       <div className="relative p-3 pb-0">
-        <GiftCardArt brand={b} className="h-36" />
-        <span className="absolute left-5 top-5"><StackPill stackable={b.stackable} /></span>
+        <GiftCardArt brand={b} className="h-24 sm:h-36" />
+        <span className="absolute left-4 top-4 sm:left-5 sm:top-5"><StackPill stackable={b.stackable} /></span>
       </div>
-      <div className="space-y-2 p-5">
-        <div className="flex items-baseline justify-between"><p className="font-display text-lg font-bold text-[#172536]">{b.name}</p><span className="text-xs text-[#64748B]">{b.category}</span></div>
+      <div className="space-y-1.5 p-3 sm:space-y-2 sm:p-5">
+        <div className="flex items-baseline justify-between"><p className="truncate font-display text-sm font-bold text-[#172536] sm:text-lg">{b.name}</p><span className="hidden text-xs sm:inline text-[#64748B]">{b.category}</span></div>
         <Row k="Price" v={inr(face)} cls="text-[#172536]" />
         <Row k={`Gift card ${b.gc}%`} v={`- ${inr(r.discount)}`} cls="text-[#172536]" />
         <Row k={`Cashback ${b.cb}%`} v={b.stackable ? `- ${inr(r.cashback)}` : "Not stacked"} cls="text-[#2E936A]" />
         <div className="flex items-center justify-between border-t border-dashed border-[#E2DDD6] pt-3">
-          <span className="text-sm font-medium text-[#172536]">Effective price</span>
-          <span className="font-display text-xl font-bold text-[#172536]">{inr(r.effective)}</span>
+          <span className="text-[11px] font-medium text-[#172536] sm:text-sm">Effective</span>
+          <span className="font-display text-base sm:text-xl font-bold text-[#172536]">{inr(r.effective)}</span>
         </div>
-        <div className="flex items-center justify-between pt-2">
-          <span className="rounded-full bg-[#F7B282] px-3 py-1 text-xs font-bold text-[#172536]">Save {inr(r.saved)}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <span className="rounded-full bg-[#F7B282] px-2 py-0.5 text-[10px] font-bold sm:px-3 sm:py-1 sm:text-xs text-[#172536]">Save {inr(r.saved)}</span>
           <button data-testid={`featured-buy-${slug}`} onClick={() => openBuy(b, face)}
-            className="rounded-full bg-[#172536] px-4 py-2 text-sm font-semibold text-white hover:bg-[#22364d]">Buy Gift Card</button>
+            className="rounded-full bg-[#172536] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#22364d] sm:px-4 sm:py-2 sm:text-sm">Buy Gift Card</button>
         </div>
       </div>
     </div>
@@ -66,9 +66,9 @@ export default function OfferCarousel() {
           </div>
         </div>
         <Carousel setApi={setEmb} opts={{ loop: true, align: "start", duration: 32 }} className="mt-10">
-          <CarouselContent className="-ml-5">
+          <CarouselContent className="-ml-3 sm:-ml-5">
             {FEATURED.map((slug) => (
-              <CarouselItem key={slug} className="basis-[85%] pl-5 sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"><OfferCard slug={slug} /></CarouselItem>
+              <CarouselItem key={slug} className="basis-1/2 pl-3 sm:pl-5 lg:basis-1/3 xl:basis-1/4"><OfferCard slug={slug} /></CarouselItem>
             ))}
           </CarouselContent>
         </Carousel>

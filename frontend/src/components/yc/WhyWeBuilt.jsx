@@ -17,13 +17,13 @@ export default function WhyWeBuilt() {
             <p className="font-semibold text-[#172536]">YuktiCart puts the smart way in one place: a discounted gift card, cashback on top, and your real price shown clearly before you pay.</p>
           </div>
         </div>
-        <div className="space-y-4 self-center">
+        <div className="grid grid-cols-3 gap-2 self-center sm:gap-4 lg:grid-cols-1">
           {POINTS.map((p, i) => (
-            <div key={p.t} data-testid={`why-point-${i}`} className="flex gap-4 rounded-3xl border border-[#E2DDD6] bg-white p-5">
+            <div key={p.t} data-testid={`why-point-${i}`} className="flex flex-col gap-2 rounded-2xl border border-[#E2DDD6] bg-white p-3 sm:rounded-3xl sm:p-5 lg:flex-row lg:gap-4">
               <span className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ background: i === 1 ? "#F7B282" : "#2E936A" }} />
               <div>
-                <p className="font-display text-lg font-bold text-[#172536]">{p.t}</p>
-                <p className="mt-1 text-sm text-[#475569]">{p.d}</p>
+                <p className="font-display text-sm font-bold text-[#172536] sm:text-lg">{p.t}</p>
+                <p className="mt-1 text-[11px] sm:text-sm text-[#475569]">{p.d}</p>
               </div>
             </div>
           ))}

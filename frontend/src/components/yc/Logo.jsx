@@ -31,7 +31,7 @@ export const BrandMark = ({ brand, size = "md" }) => {
 
 export const StackPill = ({ stackable, testId }) =>
   stackable ? (
-    <span data-testid={testId} className="inline-flex items-center rounded-full bg-[#E8F5EF] px-2.5 py-1 text-xs font-semibold text-[#2E936A]">Stackable</span>
+    <span data-testid={testId} className="inline-flex shrink-0 items-center rounded-full bg-[#E8F5EF] px-2 py-0.5 text-[10px] sm:px-2.5 sm:py-1 sm:text-xs font-semibold text-[#2E936A]">Stackable</span>
   ) : (
-    <span data-testid={testId} className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#64748B]">One offer at a time</span>
+    <span data-testid={testId} className="inline-flex shrink-0 items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] sm:px-2.5 sm:py-1 sm:text-xs font-semibold text-[#64748B]">One offer at a time</span>
   );

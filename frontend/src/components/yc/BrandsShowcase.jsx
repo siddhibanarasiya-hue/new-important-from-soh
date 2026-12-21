@@ -7,14 +7,14 @@ import { StackPill } from "./Logo";
 
 export const BrandCard = ({ b, prefix = "brand" }) => (
   <Link to={`/brands/${b.slug}`} data-testid={`${prefix}-card-${b.slug}`}
-    className="group flex flex-col rounded-[2rem] border border-[#E2DDD6] bg-white p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(23,37,54,0.25)]">
-    <GiftCardArt brand={b} className="h-36 rounded-3xl" />
-    <div className="mt-5 flex items-center justify-between gap-2">
-      <p className="font-display text-xl font-bold text-[#172536]">{b.name}</p>
+    className="group flex flex-col rounded-3xl border border-[#E2DDD6] bg-white p-3 sm:rounded-[2rem] sm:p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(23,37,54,0.25)]">
+    <GiftCardArt brand={b} className="h-24 rounded-2xl sm:h-36 sm:rounded-3xl" />
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-1.5 sm:mt-5 sm:gap-2">
+      <p className="font-display text-base font-bold sm:text-xl text-[#172536]">{b.name}</p>
       <StackPill stackable={b.stackable} />
     </div>
-    <p className="mt-1 text-sm text-[#475569]">{b.gc}% off gift card{b.stackable && <span className="font-semibold text-[#2E936A]"> + {b.cb}% cashback</span>}</p>
-    <div className="mt-4 flex items-center justify-between text-sm">
+    <p className="mt-1 text-xs text-[#475569] sm:text-sm">{b.gc}% off gift card{b.stackable && <span className="font-semibold text-[#2E936A]"> + {b.cb}% cashback</span>}</p>
+    <div className="mt-3 flex items-center justify-between gap-2 text-[11px] sm:mt-4 sm:text-sm">
       <span className="text-[#64748B]">Save up to {inr(calc(5000, b.gc, b.cb, b.stackable).saved)} on ₹5,000</span>
       <ArrowRight className="h-4 w-4 text-[#172536] transition-transform group-hover:translate-x-1" />
     </div>
@@ -37,7 +37,7 @@ export default function BrandsShowcase() {
             View all <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-3">
           {SHOWCASE.map((s) => <BrandCard key={s} b={brandBySlug(s)} prefix="showcase" />)}
         </div>
       </div>

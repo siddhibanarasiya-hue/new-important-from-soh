@@ -9,13 +9,13 @@ export const Stars = ({ n }) => (
 );
 
 const ReviewCard = ({ r, pending }) => (
-  <div data-testid={`review-card-${r.id}`} className="flex w-full flex-col rounded-3xl border border-[#E2DDD6] bg-white p-6">
+  <div data-testid={`review-card-${r.id}`} className="flex w-full flex-col rounded-3xl border border-[#E2DDD6] bg-white p-4 sm:p-6">
     <div className="flex items-center justify-between">
       <Stars n={r.rating} />
       {pending ? <span data-testid="review-pending-badge" className="rounded-full bg-[#F7B282]/40 px-2.5 py-1 text-xs font-semibold text-[#172536]">Pending approval</span>
         : <span className="rounded-full bg-[#FAF6F1] px-2.5 py-1 text-xs font-medium text-[#64748B]">{r.store}</span>}
     </div>
-    <p className="mt-4 flex-1 text-[15px] leading-relaxed text-[#172536]">“{r.comment}”</p>
+    <p className="mt-3 flex-1 text-xs leading-relaxed sm:mt-4 sm:text-[15px] text-[#172536]">“{r.comment}”</p>
     {r.savings && <p className="mt-4 text-sm font-bold text-[#2E936A]">{r.savings}</p>}
     <p className="mt-3 text-sm text-[#64748B]">{r.name}{r.city ? ` · ${r.city}` : ""}</p>
   </div>
@@ -56,7 +56,7 @@ export default function Reviews() {
         )}
         <div data-testid="reviews-grid" className="yc-ticker yc-ticker-slow relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_5%,#000_95%,transparent)]">
           <div className="yc-ticker-track items-stretch py-2">
-            {loop.map((r, i) => <div key={`${r.id}-${i}`} className="mr-5 flex w-[340px] shrink-0">{<ReviewCard r={r} />}</div>)}
+            {loop.map((r, i) => <div key={`${r.id}-${i}`} className="mr-3 flex w-[240px] shrink-0 sm:mr-5 sm:w-[340px]">{<ReviewCard r={r} />}</div>)}
           </div>
         </div>
         {user?.is_admin && <AdminModeration />}

@@ -7,12 +7,12 @@ const top3 = [...BRANDS].map((b) => ({ b, s: calc(5000, b.gc, b.cb, b.stackable)
 
 const Tile = ({ testId, icon: I, title, text, onClick, tint }) => (
   <button data-testid={testId} onClick={onClick}
-    className="group relative flex flex-col rounded-3xl border border-[#E2DDD6] p-5 text-left transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgba(23,37,54,0.3)]"
+    className="group relative flex flex-col rounded-2xl border border-[#E2DDD6] p-3 text-left sm:rounded-3xl sm:p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgba(23,37,54,0.3)]"
     style={{ background: tint }}>
-    <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#172536]"><I className="h-5 w-5" /></span>
-    <ArrowUpRight className="absolute right-5 top-5 h-4 w-4 text-[#64748B] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-    <p className="mt-5 font-display text-lg font-bold text-[#172536]">{title}</p>
-    <p className="mt-1 text-sm text-[#475569]">{text}</p>
+    <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#172536] sm:h-10 sm:w-10"><I className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+    <ArrowUpRight className="absolute right-3 top-3 h-4 w-4 sm:right-5 sm:top-5 text-[#64748B] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    <p className="mt-3 font-display text-sm font-bold text-[#172536] sm:mt-5 sm:text-lg">{title}</p>
+    <p className="mt-1 text-[11px] text-[#475569] sm:text-sm">{text}</p>
   </button>
 );
 
@@ -26,9 +26,9 @@ export default function Explore() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <p className="overline">How to save on</p>
         <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">How to save on everyday shopping</h2>
-        <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr_1fr] lg:grid-rows-2">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-[1.4fr_1fr_1fr] lg:grid-rows-2">
           <button data-testid="explore-biggest-savings" onClick={() => jump("offers")}
-            className="flex flex-col justify-between rounded-3xl bg-[#172536] p-6 text-left lg:row-span-2">
+            className="col-span-2 flex flex-col justify-between rounded-3xl bg-[#172536] p-4 text-left sm:p-6 lg:col-span-1 lg:row-span-2">
             <span className="grid h-11 w-11 place-items-center rounded-full bg-[#F7B282] text-[#172536]"><Flame className="h-5 w-5" /></span>
             <div className="my-6 space-y-2.5">
               {top3.map(({ b, s }, i) => (

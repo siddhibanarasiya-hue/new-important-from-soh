@@ -18,29 +18,29 @@ const OfferCard = ({ o }) => {
   const { openBuy } = useApp();
   return (
     <div data-testid={`spotlight-offer-${o.key}`} className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-[#E2DDD6] bg-white">
-      <div className="relative h-52 overflow-hidden p-6" style={{ background: o.bg }}>
+      <div className="relative h-36 overflow-hidden p-3 sm:h-52 sm:p-6" style={{ background: o.bg }}>
         <span className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/70" />
         <span className="absolute -bottom-16 left-1/3 h-32 w-32 rounded-full border-[14px] border-white/60" />
         <span className="absolute bottom-0 left-0 top-0 w-1.5" style={{ background: o.accent }} />
         <div className="relative flex items-center justify-between">
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-[#172536] shadow-sm"><o.I className="h-6 w-6" /></span>
-          <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-[#172536]">{o.tag}</span>
+          <span className="grid h-8 w-8 place-items-center rounded-xl bg-white text-[#172536] shadow-sm sm:h-12 sm:w-12 sm:rounded-2xl"><o.I className="h-4 w-4 sm:h-6 sm:w-6" /></span>
+          <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-semibold sm:px-3 sm:py-1 sm:text-xs text-[#172536]">{o.tag}</span>
         </div>
-        <div className="relative mt-7">
-          <p className="font-display text-5xl font-extrabold leading-none tracking-tight text-[#172536]">{o.value}</p>
-          <p className="mt-1 text-sm font-bold uppercase tracking-[0.2em] text-[#2E936A]">{o.unit}</p>
+        <div className="relative mt-4 sm:mt-7">
+          <p className="font-display text-2xl sm:text-5xl font-extrabold leading-none tracking-tight text-[#172536]">{o.value}</p>
+          <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#2E936A] sm:text-sm">{o.unit}</p>
         </div>
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="font-display text-xl font-bold text-[#172536]">{o.partner}</p>
-        <p className="mt-1 text-sm text-[#475569]">{o.line}</p>
-        <div className="mt-auto flex items-center justify-between gap-2 pt-5">
-          {o.link ? <Link to={o.link} data-testid={`spotlight-view-${o.key}`} className="text-sm font-semibold text-[#172536] hover:underline">View offer →</Link>
-            : <span className="text-xs text-[#64748B]">Terms shared at launch</span>}
+      <div className="flex flex-1 flex-col p-3 sm:p-6">
+        <p className="font-display text-sm sm:text-xl font-bold text-[#172536]">{o.partner}</p>
+        <p className="mt-1 text-[11px] text-[#475569] sm:text-sm">{o.line}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3 sm:pt-5">
+          {o.link ? <Link to={o.link} data-testid={`spotlight-view-${o.key}`} className="text-xs font-semibold text-[#172536] hover:underline sm:text-sm">View offer →</Link>
+            : <span className="text-[10px] text-[#64748B] sm:text-xs">Terms shared at launch</span>}
           {o.buy ? (
             <button data-testid={`spotlight-buy-${o.key}`} onClick={() => openBuy(brandBySlug(o.buy))}
-              className="rounded-full bg-[#172536] px-4 py-2 text-sm font-semibold text-white hover:bg-[#22364d]">Buy Gift Card</button>
-          ) : <span className="rounded-full bg-[#F7B282]/40 px-3 py-1.5 text-xs font-semibold text-[#172536]">Going live soon</span>}
+              className="rounded-full bg-[#172536] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#22364d] sm:px-4 sm:py-2 sm:text-sm">Buy Gift Card</button>
+          ) : <span className="rounded-full bg-[#F7B282]/40 px-2 py-1 text-[10px] font-semibold sm:px-3 sm:py-1.5 sm:text-xs text-[#172536]">Going live soon</span>}
         </div>
       </div>
     </div>
@@ -57,7 +57,7 @@ export default function SpotlightCarousel() {
     return () => clearInterval(t);
   }, [emb, paused]);
 
-  const arrow = "absolute top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#E2DDD6] bg-white text-[#172536] shadow-[0_10px_30px_-10px_rgba(23,37,54,0.35)] transition-colors hover:bg-[#172536] hover:text-white";
+  const arrow = "absolute top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 sm:h-12 sm:w-12 place-items-center rounded-full border border-[#E2DDD6] bg-white text-[#172536] shadow-[0_10px_30px_-10px_rgba(23,37,54,0.35)] transition-colors hover:bg-[#172536] hover:text-white";
   return (
     <section id="spotlight" data-testid="brand-spotlight-section" className="scroll-mt-24 py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -65,13 +65,13 @@ export default function SpotlightCarousel() {
         <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Top deals right now</h2>
         <p className="mt-3 max-w-2xl text-base text-[#475569]">Partner offers and the biggest stacked savings, in one place.</p>
         <div className="relative mt-10 sm:px-14" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <button data-testid="spotlight-prev" onClick={() => emb?.scrollPrev()} className={`${arrow} -left-2 sm:left-0`} aria-label="Previous offer"><ChevronLeft className="h-5 w-5" /></button>
+          <button data-testid="spotlight-prev" onClick={() => emb?.scrollPrev()} className={`${arrow} -left-3 sm:left-0`} aria-label="Previous offer"><ChevronLeft className="h-5 w-5" /></button>
           <Carousel setApi={setEmb} opts={{ loop: true, align: "start", duration: 30 }}>
-            <CarouselContent className="-ml-6">
-              {OFFERS.map((o) => <CarouselItem key={o.key} className="basis-[88%] pl-6 md:basis-1/2 lg:basis-1/3"><OfferCard o={o} /></CarouselItem>)}
+            <CarouselContent className="-ml-3 sm:-ml-6">
+              {OFFERS.map((o) => <CarouselItem key={o.key} className="basis-1/2 pl-3 sm:pl-6 lg:basis-1/3"><OfferCard o={o} /></CarouselItem>)}
             </CarouselContent>
           </Carousel>
-          <button data-testid="spotlight-next" onClick={() => emb?.scrollNext()} className={`${arrow} -right-2 sm:right-0`} aria-label="Next offer"><ChevronRight className="h-5 w-5" /></button>
+          <button data-testid="spotlight-next" onClick={() => emb?.scrollNext()} className={`${arrow} -right-3 sm:right-0`} aria-label="Next offer"><ChevronRight className="h-5 w-5" /></button>
         </div>
       </div>
     </section>
