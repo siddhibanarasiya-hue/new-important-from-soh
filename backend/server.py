@@ -1,93 +1,267 @@
 import asyncio
-from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo import ASCENDING, DESCENDING, IndexModel
 import os
-import logging
-from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+import re
 import uuid
-from datetime import datetime, timezone
+import logging
+import secrets
+from contextlib import suppress
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from typing import Optional, List
 
+from dotenv import load_dotenv
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, Header
+from motor.motor_asyncio import AsyncIOMotorClient
+from pydantic import BaseModel, Field, field_validator
+from pymongo import ASCENDING, DESCENDING, IndexModel
+from starlette.middleware.cors import CORSMiddleware
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
+client = AsyncIOMotorClient(os.environ['MONGO_URL'])
 db = client[os.environ['DB_NAME']]
+ADMIN_PHONES = {p.strip() for p in os.environ.get('ADMIN_PHONES', '').split(',') if p.strip()}
 
-# One entry per collection: every field a route filters, sorts or dedupes on. Add the index in the same edit as the query.
 INDEXES: dict[str, list[IndexModel]] = {
-    "status_checks": [
+    "otps": [IndexModel([("phone", ASCENDING)], name="phone", unique=True)],
+    "sessions": [IndexModel([("token", ASCENDING)], name="token", unique=True)],
+    "users": [IndexModel([("phone", ASCENDING)], name="phone", unique=True)],
+    "reviews": [
         IndexModel([("id", ASCENDING)], name="id", unique=True),
-        IndexModel([("timestamp", DESCENDING)], name="timestamp_desc"),
+        IndexModel([("status", ASCENDING), ("created_at", DESCENDING)], name="status_created"),
+        IndexModel([("user_phone", ASCENDING)], name="user_phone"),
     ],
+    "wallet_selections": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
+    "wallet_cashback": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
+    "order_claims": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
 }
 
 
 async def ensure_indexes() -> None:
     for collection, models in INDEXES.items():
-        for model in models:  # one at a time so a bad spec skips only itself
+        for model in models:
             try:
                 await db[collection].create_indexes([model])
-            except Exception as exc:  # never block boot on an index; the log line names what to fix
+            except Exception as exc:
                 logging.getLogger(__name__).error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
 
-# Create the main app without a prefix
+
+SEED_REVIEWS = [
+    {"name": "Ananya Sharma", "city": "Bengaluru", "store": "Myntra", "rating": 5, "savings": "₹820 saved on a festive haul",
+     "comment": "Bought an 8% off gift card and the cashback still tracked on top. I finally saw my real price before paying."},
+    {"name": "Rahul Venkatesh", "city": "Chennai", "store": "Croma", "rating": 5, "savings": "₹2,150 saved on a refrigerator",
+     "comment": "Big purchases are where this matters. The upfront gift card cut plus cashback felt like a proper discount, not a gimmick."},
+    {"name": "Pooja Mehta", "city": "Mumbai", "store": "Swiggy", "rating": 4, "savings": "₹340 saved on a family dinner",
+     "comment": "No juggling ten tabs or hunting for codes that expired yesterday. One screen showed exactly what I would save."},
+    {"name": "Imran Qureshi", "city": "Hyderabad", "store": "BigBasket", "rating": 5, "savings": "₹410 saved on monthly groceries",
+     "comment": "Monthly groceries are the same every time, so a steady 6–7% back adds up. My mother now asks me to check YuktiCart first."},
+]
+
+
+async def seed_reviews():
+    if await db.reviews.count_documents({"seed": True}) == 0:
+        now = datetime.now(timezone.utc)
+        docs = [{**r, "id": str(uuid.uuid4()), "status": "approved", "seed": True, "user_phone": None,
+                 "created_at": (now - timedelta(days=i + 2)).isoformat()} for i, r in enumerate(SEED_REVIEWS)]
+        await db.reviews.insert_many(docs)
+
+
 app = FastAPI()
-
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
+api = APIRouter(prefix="/api")
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+def now_iso():
+    return datetime.now(timezone.utc).isoformat()
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
 
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
-async def root():
-    return {"message": "Hello World"}
+def clean(doc):
+    doc.pop("_id", None)
+    return doc
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit).to_list(limit)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+# ---------- Auth (demo OTP) ----------
+class OtpRequest(BaseModel):
+    phone: str
 
-# Include the router in the main app
-app.include_router(api_router)
+    @field_validator("phone")
+    @classmethod
+    def valid_phone(cls, v):
+        v = re.sub(r"\D", "", v)
+        if not re.fullmatch(r"[6-9]\d{9}", v):
+            raise ValueError("Enter a valid 10-digit Indian mobile number")
+        return v
+
+
+class OtpVerify(OtpRequest):
+    otp: str
+
+
+async def current_user(authorization: Optional[str] = Header(None)):
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(401, "Sign in required")
+    session = await db.sessions.find_one({"token": authorization[7:]})
+    if not session:
+        raise HTTPException(401, "Session expired, please sign in again")
+    user = await db.users.find_one({"phone": session["phone"]}, {"_id": 0})
+    if not user:
+        raise HTTPException(401, "Sign in required")
+    user["is_admin"] = user["phone"] in ADMIN_PHONES
+    return user
+
+
+async def admin_user(user=Depends(current_user)):
+    if not user["is_admin"]:
+        raise HTTPException(403, "Admin only")
+    return user
+
+
+@api.post("/auth/otp/request")
+async def request_otp(body: OtpRequest):
+    otp = f"{secrets.randbelow(10000):04d}"
+    await db.otps.update_one({"phone": body.phone}, {"$set": {"otp": otp, "created_at": now_iso()}}, upsert=True)
+    return {"phone": body.phone, "demo_otp": otp}
+
+
+async def seed_wallet(phone: str):
+    now = datetime.now(timezone.utc)
+    entries = [
+        {"store": "Myntra", "amount": 92, "status": "Pending", "note": "Preview: tracked from a sample order"},
+        {"store": "BigBasket", "amount": 45, "status": "Confirmed", "note": "Preview: sample confirmed cashback"},
+    ]
+    await db.wallet_cashback.insert_many([{**e, "id": str(uuid.uuid4()), "user_phone": phone, "preview": True,
+                                           "created_at": (now - timedelta(days=i + 1)).isoformat()} for i, e in enumerate(entries)])
+
+
+@api.post("/auth/otp/verify")
+async def verify_otp(body: OtpVerify):
+    rec = await db.otps.find_one({"phone": body.phone})
+    if not rec or rec["otp"] != body.otp.strip():
+        raise HTTPException(400, "Incorrect OTP, please try again")
+    await db.otps.delete_one({"phone": body.phone})
+    existing = await db.users.find_one({"phone": body.phone})
+    if not existing:
+        await db.users.insert_one({"phone": body.phone, "created_at": now_iso()})
+        await seed_wallet(body.phone)
+    token = secrets.token_urlsafe(32)
+    await db.sessions.insert_one({"token": token, "phone": body.phone, "created_at": now_iso()})
+    return {"token": token, "user": {"phone": body.phone, "is_admin": body.phone in ADMIN_PHONES}}
+
+
+@api.get("/auth/me")
+async def me(user=Depends(current_user)):
+    return {"phone": user["phone"], "is_admin": user["is_admin"]}
+
+
+@api.post("/auth/logout")
+async def logout(authorization: Optional[str] = Header(None)):
+    if authorization and authorization.startswith("Bearer "):
+        await db.sessions.delete_one({"token": authorization[7:]})
+    return {"ok": True}
+
+
+# ---------- Reviews ----------
+class ReviewIn(BaseModel):
+    name: str = Field(min_length=2, max_length=60)
+    city: str = Field(default="", max_length=60)
+    store: str = Field(min_length=1, max_length=60)
+    rating: int = Field(ge=1, le=5)
+    savings: str = Field(default="", max_length=80)
+    comment: str = Field(min_length=10, max_length=600)
+
+
+@api.get("/reviews")
+async def list_reviews():
+    docs = await db.reviews.find({"status": "approved"}, {"_id": 0, "user_phone": 0}).sort("created_at", -1).to_list(100)
+    return docs
+
+
+@api.get("/reviews/mine")
+async def my_reviews(user=Depends(current_user)):
+    return await db.reviews.find({"user_phone": user["phone"]}, {"_id": 0}).sort("created_at", -1).to_list(50)
+
+
+@api.post("/reviews")
+async def create_review(body: ReviewIn, user=Depends(current_user)):
+    doc = {**body.model_dump(), "id": str(uuid.uuid4()), "status": "pending", "seed": False,
+           "user_phone": user["phone"], "created_at": now_iso()}
+    await db.reviews.insert_one(doc)
+    return clean(doc)
+
+
+@api.get("/admin/reviews")
+async def admin_reviews(status: str = "pending", user=Depends(admin_user)):
+    return await db.reviews.find({"status": status}, {"_id": 0}).sort("created_at", -1).to_list(200)
+
+
+@api.post("/admin/reviews/{review_id}/{action}")
+async def moderate_review(review_id: str, action: str, user=Depends(admin_user)):
+    if action not in ("approve", "reject"):
+        raise HTTPException(400, "Unknown action")
+    status = "approved" if action == "approve" else "rejected"
+    res = await db.reviews.update_one({"id": review_id}, {"$set": {"status": status, "moderated_at": now_iso()}})
+    if res.matched_count == 0:
+        raise HTTPException(404, "Review not found")
+    return {"id": review_id, "status": status}
+
+
+# ---------- Wallet ----------
+class SelectionIn(BaseModel):
+    brand: str = Field(min_length=1, max_length=60)
+    face_value: int = Field(gt=0, le=100000)
+    discount_pct: float = Field(ge=0, le=50)
+    cashback_pct: float = Field(ge=0, le=50)
+    stackable: bool = True
+
+
+class OrderClaimIn(BaseModel):
+    store: str = Field(min_length=1, max_length=60)
+    order_id: str = Field(min_length=4, max_length=60)
+    amount: float = Field(gt=0, le=1000000)
+
+
+@api.get("/wallet")
+async def wallet(user=Depends(current_user)):
+    q = {"user_phone": user["phone"]}
+    proj = {"_id": 0, "user_phone": 0}
+    cashback = await db.wallet_cashback.find(q, proj).sort("created_at", -1).to_list(200)
+    selections = await db.wallet_selections.find(q, proj).sort("created_at", -1).to_list(200)
+    claims = await db.order_claims.find(q, proj).sort("created_at", -1).to_list(200)
+    pending = sum(c["amount"] for c in cashback if c["status"] == "Pending")
+    confirmed = sum(c["amount"] for c in cashback if c["status"] == "Confirmed")
+    return {"pending_total": round(pending, 2), "confirmed_total": round(confirmed, 2),
+            "cashback": cashback, "selections": selections, "order_claims": claims}
+
+
+@api.post("/wallet/selections")
+async def add_selection(body: SelectionIn, user=Depends(current_user)):
+    pay = body.face_value * (1 - body.discount_pct / 100)
+    cb = round(pay * body.cashback_pct / 100, 2) if body.stackable else 0
+    doc = {**body.model_dump(), "id": str(uuid.uuid4()), "user_phone": user["phone"], "you_pay": round(pay, 2),
+           "est_cashback": cb, "status": "Saved · Pre-live", "created_at": now_iso()}
+    await db.wallet_selections.insert_one(doc)
+    doc.pop("user_phone")
+    return clean(doc)
+
+
+@api.delete("/wallet/selections/{sel_id}")
+async def delete_selection(sel_id: str, user=Depends(current_user)):
+    res = await db.wallet_selections.delete_one({"id": sel_id, "user_phone": user["phone"]})
+    if res.deleted_count == 0:
+        raise HTTPException(404, "Selection not found")
+    return {"ok": True}
+
+
+@api.post("/wallet/order-claims")
+async def add_claim(body: OrderClaimIn, user=Depends(current_user)):
+    doc = {**body.model_dump(), "id": str(uuid.uuid4()), "user_phone": user["phone"],
+           "status": "Under review", "created_at": now_iso()}
+    await db.order_claims.insert_one(doc)
+    doc.pop("user_phone")
+    return clean(doc)
+
+
+app.include_router(api)
 
 app.add_middleware(
     CORSMiddleware,
@@ -97,20 +271,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+
 
 @app.on_event("startup")
-async def start_index_build():
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
+async def startup():
+    app.state.index_task = asyncio.create_task(ensure_indexes())
+    await seed_reviews()
+
 
 @app.on_event("shutdown")
-async def shutdown_db_client():
-    app.state.index_task.cancel()  # stop a build still running before its client closes
+async def shutdown():
+    app.state.index_task.cancel()
     with suppress(asyncio.CancelledError):
         await app.state.index_task
     client.close()

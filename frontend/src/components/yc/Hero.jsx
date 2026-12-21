@@ -1,0 +1,41 @@
+import { useState } from "react";
+import { Search } from "lucide-react";
+import Receipt from "./Receipt";
+import { useApp, regionClass } from "@/context/AppContext";
+
+export default function Hero() {
+  const [q, setQ] = useState("");
+  const { setCatalog, region } = useApp();
+  const submit = (e) => { e.preventDefault(); setCatalog({ open: true, query: q.trim() }); };
+
+  return (
+    <section id="top" className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-36 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-40">
+      <div className="yc-rise">
+        <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#2E936A]">Gift cards + cashback, stacked</p>
+        <h1 data-testid="hero-tagline" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-[#172536] sm:text-5xl lg:text-6xl">
+          Don't just pay full price. <span className="relative whitespace-nowrap">Keep what<span className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-[#F7B282]/60" /></span> you earned.
+        </h1>
+        <p data-testid="hero-subheadline" className="mt-6 max-w-xl text-lg text-[#475569] sm:text-xl">
+          Buy discounted gift cards. Stack cashback on top. See your real price before checkout.
+        </p>
+        <p data-testid="hero-emotional-line" className="mt-4 font-display text-lg font-semibold text-[#172536]">Built for every rupee you worked hard for.</p>
+        <form onSubmit={submit} className="mt-9 flex max-w-xl items-center gap-2 rounded-full border border-[#E2DDD6] bg-white p-1.5 shadow-[0_8px_30px_rgba(23,37,54,0.06)]">
+          <Search className="ml-3 h-5 w-5 shrink-0 text-[#64748B]" />
+          <input data-testid="hero-search-input" value={q} onChange={(e) => setQ(e.target.value)}
+            placeholder="Search Flipkart, Myntra, gift cards, sneakers..."
+            className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-[#172536] outline-none placeholder:text-[#94A3B8]" />
+          <button data-testid="hero-find-savings-button" type="submit"
+            className="shrink-0 rounded-full bg-[#F7B282] px-5 py-3 text-sm font-bold text-[#172536] transition-colors hover:bg-[#F2A06A] sm:px-6">Find savings</button>
+        </form>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-[#64748B]">
+          <span><b className="text-[#172536]">18</b> brands live in preview</span>
+          <span><b className="text-[#172536]">8</b> shopping categories</span>
+          <span><b className="text-[#172536]">₹0</b> charged during pre-live</span>
+        </div>
+      </div>
+      <div id="region-receipt" className={`${regionClass(region, "receipt")} p-2`}>
+        <Receipt />
+      </div>
+    </section>
+  );
+}

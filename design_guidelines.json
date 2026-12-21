@@ -1,0 +1,556 @@
+{
+  "project_name": "YuktiCart",
+  "domain": "yukticart.com",
+  "archetype": "Organized Financial Utility with Warmth & Precision",
+  "design_philosophy": {
+    "core_concept": "Every single rupee represents hard work. YuktiCart breaks the single-discount barrier by letting Indian shoppers stack upfront discounted gift cards with post-checkout cashback.",
+    "emotional_tone": "Grounded, trustworthy, reassuring, non-gimmicky. Warmth of an Indian neighborhood ledger blended with modern fintech clarity.",
+    "anti_ai_rules": [
+      "No generic purple tech gradients or neon cyberpunk accents. Forbidden color: #7351B7.",
+      "Strictly no 3D spinning rings, floating coin animations, or fake card flips.",
+      "Strictly no receipt layout for Stackable Brands (must be clean elevated white cards).",
+      "Thermal receipt aesthetics reserved exclusively for Hero Savings Receipt with monospace font inside.",
+      "Generous spacing: 2x breathing room around containers. No text collisions with card borders."
+    ]
+  },
+  "brand_palette": {
+    "page_background": "#FAF6F1",
+    "page_background_name": "Warm Cream",
+    "midnight_navy": {
+      "hex": "#172536",
+      "usage": "Headings, primary buttons (Buy Gift Card, Sign in, Find Savings hover), logo icon background, card values, calculator results panel"
+    },
+    "emerald": {
+      "hex": "#2E936A",
+      "usage": "Stackable pill badges, +Cashback amounts, savings badges, positive delta highlights"
+    },
+    "mint_tint": {
+      "hex": "#E8F5EF",
+      "usage": "Background tint for Stackable pill badges and verified cashback labels"
+    },
+    "warm_peach": {
+      "hex": "#F7B282",
+      "usage": "Find savings button, Total savings figures, accent pill borders, decorative wheel in logo, attention callouts"
+    },
+    "pure_white": {
+      "hex": "#FFFFFF",
+      "usage": "Offer cards, floating navbar pill, modals, drawer surfaces, input backgrounds"
+    },
+    "cool_slate_dark": {
+      "hex": "#475569",
+      "usage": "Primary body text, subtitles, modal helper text, input labels"
+    },
+    "cool_slate_muted": {
+      "hex": "#64748B",
+      "usage": "Secondary labels, 'One offer at a time' restriction tags, timestamp text, subtle dividers"
+    },
+    "border_subtle": "#E2DDD6",
+    "header_scrim": "rgba(255, 255, 255, 0.88)"
+  },
+  "typography": {
+    "primary_font_family": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif",
+    "receipt_font_family": "'Courier Prime', 'Roboto Mono', 'Source Code Pro', Menlo, monospace",
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#172536] leading-[1.1]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#172536] leading-tight",
+      "h3": "text-xl sm:text-2xl font-bold text-[#172536]",
+      "h4": "text-lg sm:text-xl font-semibold text-[#172536]",
+      "body_large": "text-lg sm:text-xl text-[#475569] leading-relaxed",
+      "body_base": "text-base text-[#475569] leading-normal",
+      "body_small": "text-sm text-[#64748B]",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-[#2E936A]",
+      "mono_receipt": "font-mono text-sm leading-relaxed"
+    },
+    "rules": [
+      "Never use Inter or generic AI fonts for main hero display headings; maintain tight tracking on headlines.",
+      "Strictly preserve Monospace typography ONLY inside the thermal Savings Receipt component in the hero.",
+      "Headings must remain high contrast Midnight Navy (#172536) on Warm Cream (#FAF6F1) background."
+    ]
+  },
+  "logo_specification": {
+    "component_name": "YuktiCartLogo",
+    "description": "Circular Midnight Navy (#172536) icon housing a stylized white geometric 'Y' transitioning into a shopping cart basket, with two distinct wheels: left wheel in vibrant Emerald (#2E936A) and right wheel in Warm Peach (#F7B282). Accompanied by the high-contrast wordmark 'YuktiCart' with 'Yukti' in Midnight Navy and 'Cart' subtly highlighted or in solid Navy with a warm dot.",
+    "aspect_ratio": "Horizontal lockup for navbar & footer; icon-only variant for mobile / favicons"
+  },
+  "navigation_bar": {
+    "type": "Floating Pill Navbar",
+    "styling": "fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 bg-white/90 backdrop-blur-md border border-[#E2DDD6] shadow-[0_8px_30px_rgb(23,37,54,0.06)] rounded-full px-5 py-3 transition-all duration-300",
+    "left_slot": "YuktiCart circular cart logo + brand name 'YuktiCart'",
+    "center_links": [
+      { "label": "Brands", "href": "#discounted-gift-cards", "test_id": "nav-link-brands" },
+      { "label": "Stack & Save", "href": "#stackable-brands", "test_id": "nav-link-stack-save" },
+      { "label": "Calculator", "href": "#savings-calculator", "test_id": "nav-link-calculator" },
+      { "label": "How It Works", "href": "#how-it-works", "test_id": "nav-link-how-it-works" },
+      { "label": "Reviews", "href": "#shopper-reviews", "test_id": "nav-link-reviews" }
+    ],
+    "right_slot": [
+      {
+        "type": "button",
+        "label": "Wallet",
+        "badge": "₹0 Pending",
+        "icon": "WalletIcon",
+        "action": "open_wallet_drawer",
+        "test_id": "nav-wallet-button"
+      },
+      {
+        "type": "toggle",
+        "label": "Region Guide",
+        "icon": "CrosshairIcon",
+        "action": "toggle_region_highlight",
+        "test_id": "nav-region-highlight-toggle"
+      },
+      {
+        "type": "button",
+        "label": "Sign In",
+        "variant": "primary_navy",
+        "action": "open_signin_modal",
+        "test_id": "nav-signin-button"
+      }
+    ]
+  },
+  "sections_layout_and_specifications": [
+    {
+      "section_id": "hero-section",
+      "component_name": "HeroSection",
+      "title": "Hero Section & Static Savings Receipt",
+      "background": "#FAF6F1",
+      "padding": "pt-32 pb-20 px-4 sm:px-6 lg:px-8",
+      "content": {
+        "tagline": "Don't just pay full price. Keep what you earned.",
+        "subheadline": "Buy discounted gift cards. Stack cashback on top. See your real price before checkout.",
+        "emotional_line": "Built for every rupee you worked hard for.",
+        "search_bar": {
+          "placeholder": "Search brands like Swiggy, Myntra, Flipkart, Croma, Nykaa, Amazon...",
+          "button_label": "Find savings",
+          "button_color": "bg-[#F7B282] hover:bg-[#e89c67] text-[#172536] font-bold px-6 py-3 rounded-full transition-colors",
+          "test_id": "hero-search-input",
+          "button_test_id": "hero-find-savings-button"
+        },
+        "receipt_card": {
+          "style": "Thermal paper aesthetic in Pure White (#FFFFFF) with subtle serrated zigzag edge top and bottom, light dotted border dividers, realistic barcode graphic at bottom, and soft ambient shadow.",
+          "interaction_constraints": "Subtle fade and hover only. Strictly NO 3D card flips, NO spinning rings, NO heavy drop-down/slide-down receipt animations.",
+          "receipt_fields": [
+            "Store Name & Brand Logo",
+            "Voucher Face Value (e.g., ₹2,000)",
+            "Instant GC Discount (e.g., -₹160 @ 8% OFF)",
+            "You Pay at Checkout (e.g., ₹1,840)",
+            "+ Cashback on Top (Stacked) (e.g., +₹92 @ 5% in Emerald)",
+            "TOTAL SAVED (e.g., ₹252 in Warm Peach #F7B282)",
+            "EFFECTIVE REAL PRICE (e.g., ₹1,748 in bold Midnight Navy)",
+            "STACKING ALLOWED verified badge with lock icon",
+            "Real SVG / Canvas Barcode",
+            "Sample Switcher (< > arrows) supporting 6 popular stores: Swiggy, Myntra, Flipkart, Croma, Amazon Fresh, Nykaa",
+            "Primary Action Button: 'Buy Gift Card' (Navy)",
+            "Secondary Action Button: 'Grab Deal' (Mint outline)"
+          ],
+          "receipt_test_ids": {
+            "container": "hero-savings-receipt",
+            "prev_sample": "receipt-switcher-prev",
+            "next_sample": "receipt-switcher-next",
+            "buy_gc_button": "receipt-buy-gift-card-btn",
+            "grab_deal_button": "receipt-grab-deal-btn",
+            "effective_price": "receipt-effective-price-display"
+          }
+        }
+      }
+    },
+    {
+      "section_id": "region-highlight",
+      "component_name": "RegionHighlightBar",
+      "title": "Interactive Region Highlight Guide",
+      "description": "An intuitive floating interactive guide or banner allowing users to spotlight critical parts of the platform: Hero Receipt, Gift Cards, Stackable Brands, Calculator, Reviews. When selected, the page smoothly guides or rings that section with an active focus ring (#2E936A emerald or #F7B282 peach) and displays a concise explanation card of how this section maximizes shopper savings.",
+      "selectable_regions": [
+        { "key": "receipt", "label": "Hero Receipt", "explanation": "Inspect instant face-value cuts + post-checkout cashback before spending a single rupee." },
+        { "key": "giftcards", "label": "Gift Cards", "explanation": "Explore instant discounted digital vouchers across 8 Indian shopping categories." },
+        { "key": "stackable", "label": "Stackable Brands", "explanation": "Brands legally permitting both voucher discounts and cashback stacking on the same cart." },
+        { "key": "calculator", "label": "Savings Calculator", "explanation": "Input any cart value to calculate your upfront rupee cut vs wallet cashback earnings." },
+        { "key": "reviews", "label": "Shopper Reviews", "explanation": "Verified OTP-gated community reviews from real shoppers keeping what they earned." }
+      ],
+      "test_ids": {
+        "container": "region-highlight-container",
+        "tab_prefix": "region-highlight-tab-"
+      }
+    },
+    {
+      "section_id": "discounted-gift-cards",
+      "component_name": "GiftCardsCatalogSection",
+      "title": "Discounted Gift Cards Catalog",
+      "header_row": {
+        "title": "Discounted Gift Cards",
+        "subtitle": "Instant voucher codes with upfront markdowns delivered in seconds.",
+        "view_all_action": "View all → (opens comprehensive catalog modal/drawer with search & sort)",
+        "view_all_test_id": "view-all-gift-cards-btn"
+      },
+      "two_ticker_rows": {
+        "description": "Two infinite marquees running in the SAME direction slowly (speed ~35s), pausing on hover. Top row: Instant Gift Card Discounts. Bottom row: Cashback Partner Stores. Vertically aligned stackable partner pairs.",
+        "library": "react-fast-marquee"
+      },
+      "featured_carousel": {
+        "description": "Smooth horizontal carousel showing top featured Indian brands (Zomato, Swiggy, Myntra, Tata CLiQ, Croma, MakeMyTrip, BigBasket, Apollo Pharmacy).",
+        "library": "embla-carousel-react / shadcn carousel",
+        "test_id": "featured-brands-carousel"
+      },
+      "category_tabs": [
+        "All Brands",
+        "Beauty",
+        "Clothing",
+        "Finance",
+        "Electronics",
+        "Groceries",
+        "Fashion",
+        "Healthcare",
+        "Other"
+      ],
+      "grid_rules": "Strictly NO horizontal scroll for the main card grid on mobile/desktop. Use responsive grid: grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6.",
+      "card_anatomy": [
+        "Brand Logo & Verified Badge",
+        "Category Pill",
+        "Face Value Denominations (e.g. ₹500, ₹1000, ₹2500)",
+        "Instant Discount Badge (e.g. 'Up to 10% OFF')",
+        "Stackable compatibility indicator (Yes / Single-use)",
+        "Action: 'Buy Gift Card' primary Midnight Navy button",
+        "Action: 'View Terms' secondary link"
+      ]
+    },
+    {
+      "section_id": "stackable-brands",
+      "component_name": "StackableBrandsSection",
+      "title": "Stackable Brands (Double-Dip Savings)",
+      "critical_constraint": "DO NOT render Stackable Brands in a receipt layout! Render as clean, crisp, elevated White (#FFFFFF) cards with rounded corners, subtle border (#E2DDD6), and generous internal padding.",
+      "card_elements": [
+        "Stackable pill badge: Emerald text (#2E936A) on mint tint background (#E8F5EF)",
+        "Brand name, category, and clean SVG / Web icon",
+        "Gift Card Discount percentage (e.g. '8.5% Voucher Discount')",
+        "+Cashback percentage highlighted in Emerald #2E936A (e.g. '+6.0% Wallet Cashback')",
+        "Net Combined Savings calculation (e.g. 'Net 14.5% Total Cut')",
+        "Primary action: 'Buy Gift Card' Midnight Navy button (#172536)"
+      ],
+      "grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+      "test_ids": {
+        "section": "stackable-brands-section",
+        "card_prefix": "stackable-card-"
+      }
+    },
+    {
+      "section_id": "savings-calculator",
+      "component_name": "SavingsCalculatorSection",
+      "title": "Compact Real-Time Savings Calculator",
+      "layout_constraint": "Compact calculator fitting within one screen viewport without scrolling out. Interactive sliders and numeric inputs on left, Midnight Navy results panel on right.",
+      "inputs": [
+        "Cart / Purchase Amount in ₹ (Presets: ₹1,000, ₹2,500, ₹5,000, ₹10,000, ₹25,000 + Custom Input)",
+        "Gift Card Discount Rate % (Slider 1% to 20%, default 8%)",
+        "Cashback Rate % (Slider 0% to 12%, default 5%)",
+        "Quick Brand Preset selector (Swiggy, Myntra, Croma, BigBasket, MakeMyTrip)"
+      ],
+      "navy_results_panel": {
+        "background": "#172536",
+        "text_color": "#FFFFFF",
+        "total_savings_display": "Large bold figure in Warm Peach (#F7B282) e.g., '₹1,300 Total Saved'",
+        "cashback_amount_display": "Highlighted in Emerald (#2E936A) e.g., '+₹500 Direct to Wallet'",
+        "upfront_discount_display": "e.g., '₹800 Immediate Off at Purchase'",
+        "final_effective_price": "e.g., 'Effective Cost: ₹8,700 from ₹10,000'",
+        "bottom_callout": "Leave a review below result link + 'Test with a Gift Card' button"
+      },
+      "leave_a_review_trigger": {
+        "text": "Already saved using YuktiCart? Leave a verified review →",
+        "action": "open_review_submission_modal",
+        "test_id": "calculator-leave-review-trigger"
+      },
+      "test_ids": {
+        "amount_input": "calculator-amount-input",
+        "gc_slider": "calculator-gc-discount-slider",
+        "cb_slider": "calculator-cashback-slider",
+        "total_saved": "calculator-total-saved-result",
+        "effective_cost": "calculator-effective-cost-result"
+      }
+    },
+    {
+      "section_id": "how-it-works",
+      "component_name": "HowItWorksSection",
+      "title": "How It Works (Flat 4 Steps)",
+      "styling": "Clean 4-column horizontal progression (or stacked on mobile) with numbered badges 01 to 04 in Midnight Navy / Peach.",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Pick a Gift Card",
+          "description": "Select from 100+ top Indian merchants and choose your exact cart denomination."
+        },
+        {
+          "number": "02",
+          "title": "Pay Less Upfront",
+          "description": "Instant voucher markdown applied right at redemption. Never pay face value."
+        },
+        {
+          "number": "03",
+          "title": "Earn Cashback on Top",
+          "description": "YuktiCart tracks the merchant affiliate and stacks cashback straight into your wallet."
+        },
+        {
+          "number": "04",
+          "title": "Track Savings in Wallet",
+          "description": "Monitor pending vs confirmed payouts and withdraw or roll into your next gift card."
+        }
+      ],
+      "test_id": "how-it-works-section"
+    },
+    {
+      "section_id": "why-we-built",
+      "component_name": "WhyWeBuiltSection",
+      "title": "Why We Built YuktiCart (The Rupee Story)",
+      "emotional_copy": {
+        "heading": "Built for every rupee you worked hard for.",
+        "narrative": "In India, 'Yukti' means clever strategy and rightful wisdom. For years, shopping apps forced you to choose: either use a coupon code OR hope for a cashback reward that gets rejected later. Retailers pocketed the difference while you paid full price.\n\nWe built YuktiCart to guarantee the double-dip: buy a discounted gift card upfront so your savings are locked in before you even check out, then stack affiliate cashback on top. No gimmicks, no hidden fine print, no points expiring in 7 days. Just honest, mathematical savings.",
+        "trust_metrics": [
+          { "metric": "100%", "label": "Pre-Checkout Discount Certainty" },
+          { "metric": "₹0", "label": "Membership or Subscription Fees" },
+          { "metric": "Pine Labs", "label": "Institutional Issuance Partner" },
+          { "metric": "24h", "label": "Cashback Tracking Verification" }
+        ]
+      },
+      "test_id": "why-we-built-section"
+    },
+    {
+      "section_id": "shopper-reviews",
+      "component_name": "ShopperReviewsSection",
+      "title": "In Our Shoppers' Words",
+      "verification_flow": {
+        "sign_in_gate": "Requires phone verification (+91 10-digit mobile number + 4-digit OTP).",
+        "demo_otp_notice": "Displays demo OTP clearly on screen: 'Demo OTP: 4826' for frictionless testing.",
+        "moderation_rule": "User-submitted reviews immediately enter 'Under Admin Moderation' status and appear with an amber 'Pending Approval' badge before admin verification.",
+        "seed_reviews": [
+          {
+            "author": "Ananya Sharma",
+            "city": "Bengaluru",
+            "store": "Myntra",
+            "rating": 5,
+            "savings": "₹820 saved on Diwali haul",
+            "comment": "Used an 8% gift card and got 6% cashback tracked in my wallet within 4 hours. No other app allows this combo without rejecting the coupon."
+          },
+          {
+            "author": "Rahul Venkatesh",
+            "city": "Chennai",
+            "store": "Croma",
+            "rating": 5,
+            "savings": "₹2,150 saved on Refrigerator",
+            "comment": "Big ticket purchases are where YuktiCart shines. The upfront voucher cut was ₹1,400 and ₹750 cashback came directly into my bank."
+          },
+          {
+            "author": "Pooja Mehta",
+            "city": "Mumbai",
+            "store": "Swiggy Dineout",
+            "rating": 5,
+            "savings": "₹340 saved on Friday dinner",
+            "comment": "Instant voucher delivery on SMS and WhatsApp. Paid the bill right at the table and still got the cashback credit."
+          }
+        ]
+      },
+      "leave_review_button": {
+        "label": "Write a Shopper Review",
+        "test_id": "reviews-section-write-review-btn"
+      }
+    },
+    {
+      "section_id": "buy-gift-card-modal",
+      "component_name": "BuyGiftCardPreLiveModal",
+      "title": "Buy Gift Card (Pre-Live Experience)",
+      "disclaimer_banner": {
+        "text": "Notice: Pine Labs digital gift card issuance is going live shortly. No payment will be charged today.",
+        "badge": "Pre-Live Sandbox / Early Access"
+      },
+      "modal_content": [
+        "Selected Brand & Denomination (₹500 / ₹1,000 / ₹2,000 / ₹5,000)",
+        "Live Price Breakdown: Face Value, GC Discount, You Pay Today, Stacked Cashback",
+        "Delivery Channel options (WhatsApp / SMS / Email)",
+        "Actions:",
+        "1. Save My Interest / Notify on Live Launch (stores email or mobile)",
+        "2. Leave a Shopper Review (triggers review dialog)",
+        "3. Continue Browsing Other Brands"
+      ],
+      "test_ids": {
+        "modal_container": "buy-giftcard-modal",
+        "save_interest_btn": "buy-modal-save-interest-btn",
+        "leave_review_btn": "buy-modal-leave-review-btn",
+        "continue_browsing_btn": "buy-modal-continue-browsing-btn"
+      }
+    },
+    {
+      "section_id": "wallet-drawer",
+      "component_name": "WalletDrawer",
+      "title": "YuktiCart Shopper Wallet Drawer",
+      "features": [
+        "Balance Summary: Pending Cashback vs Confirmed Cashback",
+        "Recent Voucher Orders & Tracking Status (Tracked, Validated, Disbursed)",
+        "Order ID Fallback Claim Form: 'Missing cashback from a merchant? Enter your Merchant Order ID and invoice date for 24h manual claim resolution'",
+        "Saved Wishlist & Stacking Reminders",
+        "Mock Sign-In State: Toggle between Guest (prompt to sign in with +91) and Authenticated Shopper"
+      ],
+      "test_ids": {
+        "drawer_container": "wallet-drawer-container",
+        "pending_cashback": "wallet-pending-cashback-amount",
+        "confirmed_cashback": "wallet-confirmed-cashback-amount",
+        "order_id_input": "wallet-order-id-fallback-input",
+        "claim_submit_btn": "wallet-order-id-claim-submit-btn"
+      }
+    },
+    {
+      "section_id": "footer-section",
+      "component_name": "FooterSection",
+      "title": "Footer",
+      "background": "#172536",
+      "text_color": "#FAF6F1",
+      "content": [
+        "YuktiCart logo with circular cart icon + tagline 'Don't just pay full price. Keep what you earned.'",
+        "Quick links: Brands, Stack & Save, Savings Calculator, How It Works, Shopper Reviews",
+        "Direct Contact: support@yukticart.com",
+        "Leave a Review CTA button: 'Share Your Savings Story'",
+        "Pine Labs Partnership Disclaimer: Institutional gift card technology powered via Pine Labs APIs. Trademarks belong to respective merchants.",
+        "Copyright © 2026 YuktiCart (yukticart.com). All rights reserved."
+      ],
+      "test_ids": {
+        "footer_container": "footer-container",
+        "footer_support_email": "footer-support-email-link",
+        "footer_leave_review_btn": "footer-leave-review-btn"
+      }
+    }
+  ],
+  "image_urls": [
+    {
+      "category": "shopper_testimonial_avatar_1",
+      "description": "Smiling Indian woman holding camera in a vibrant outdoor market",
+      "url": "https://images.unsplash.com/photo-1780504862918-4af793b70852?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBzaG9wcGVyJTIwaGFwcHl8ZW58MHx8fHwxNzk3ODMxNDU0fDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "shopper_testimonial_avatar_2",
+      "description": "Indian shopper in traditional outfit walking with white shopping bag",
+      "url": "https://images.unsplash.com/photo-1780504863283-3157e6d141e1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBzaG9wcGVyJTIwaGFwcHl8ZW58MHx8fHwxNzk3ODMxNDU0fDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "shopper_testimonial_avatar_3",
+      "description": "Senior Indian shopper walking through lively retail street",
+      "url": "https://images.unsplash.com/photo-1762701522062-f316dd32f4bf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjBzaG9wcGVyJTIwaGFwcHl8ZW58MHx8fHwxNzk3ODMxNDU0fDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "shopping_lifestyle_bags_1",
+      "description": "Hand holding colorful shopping bags against light background",
+      "url": "https://images.unsplash.com/photo-1760565030346-4b947220fe3a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwxfHxzaG9wcGluZyUyMGJhZ3MlMjBoYW5kcyUyMHJldGFpbHxlbnwwfHx8fDE3OTc4MzE0NTh8MA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "shopping_lifestyle_bags_2",
+      "description": "Person holding vibrant retail gift and shopping bags",
+      "url": "https://images.unsplash.com/photo-1760565030243-c92ed557e8da?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwyfHxzaG9wcGluZyUyMGJhZ3MlMjBoYW5kcyUyMHJldGFpbHxlbnwwfHx8fDE3OTc4MzE0NTh8MA&ixlib=rb-4.1.0&q=85"
+    }
+  ],
+  "brand_assets_and_data": {
+    "supported_merchants": [
+      {
+        "id": "swiggy",
+        "name": "Swiggy",
+        "category": "Groceries",
+        "gc_discount": "7.0%",
+        "cashback": "4.5%",
+        "stackable": true,
+        "sample_voucher_face": 1000,
+        "badge_color": "#FC8019"
+      },
+      {
+        "id": "myntra",
+        "name": "Myntra",
+        "category": "Fashion",
+        "gc_discount": "8.5%",
+        "cashback": "6.0%",
+        "stackable": true,
+        "sample_voucher_face": 2000,
+        "badge_color": "#FF3F6C"
+      },
+      {
+        "id": "croma",
+        "name": "Croma",
+        "category": "Electronics",
+        "gc_discount": "4.0%",
+        "cashback": "3.5%",
+        "stackable": true,
+        "sample_voucher_face": 5000,
+        "badge_color": "#00E2B8"
+      },
+      {
+        "id": "flipkart",
+        "name": "Flipkart",
+        "category": "Other",
+        "gc_discount": "3.5%",
+        "cashback": "4.0%",
+        "stackable": true,
+        "sample_voucher_face": 1500,
+        "badge_color": "#2874F0"
+      },
+      {
+        "id": "nykaa",
+        "name": "Nykaa",
+        "category": "Beauty",
+        "gc_discount": "9.0%",
+        "cashback": "5.0%",
+        "stackable": true,
+        "sample_voucher_face": 1200,
+        "badge_color": "#FC2779"
+      },
+      {
+        "id": "amazon",
+        "name": "Amazon Fresh",
+        "category": "Groceries",
+        "gc_discount": "3.0%",
+        "cashback": "3.5%",
+        "stackable": false,
+        "sample_voucher_face": 2500,
+        "badge_color": "#FF9900"
+      },
+      {
+        "id": "tatacliq",
+        "name": "Tata CLiQ",
+        "category": "Clothing",
+        "gc_discount": "8.0%",
+        "cashback": "5.5%",
+        "stackable": true,
+        "sample_voucher_face": 3000,
+        "badge_color": "#000000"
+      },
+      {
+        "id": "apollo",
+        "name": "Apollo Pharmacy",
+        "category": "Healthcare",
+        "gc_discount": "10.0%",
+        "cashback": "4.0%",
+        "stackable": true,
+        "sample_voucher_face": 1000,
+        "badge_color": "#00914D"
+      },
+      {
+        "id": "cred",
+        "name": "CRED Pay",
+        "category": "Finance",
+        "gc_discount": "5.0%",
+        "cashback": "2.5%",
+        "stackable": false,
+        "sample_voucher_face": 5000,
+        "badge_color": "#172536"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Write code using modern React JavaScript (.js and .jsx) with Tailwind CSS.",
+    "Do not add any unrequested features such as Voice Challenge, Labs, Newsletter signup, or Subscription plans.",
+    "Strictly avoid any live payment processing; simulate up to Pine Labs pre-live modal confirmation with interest capture and review triggers.",
+    "Ensure all interactive buttons, inputs, tabs, and modals have explicit data-testid attributes matching this guideline.",
+    "Ensure the floating navbar has a non-transparent background (use white with backdrop blur) so text remains readable across all scroll states.",
+    "Build the static thermal-style savings receipt in the hero with a clean monospace font for receipt numbers, sample switcher (< >), barcode SVG, and high contrast prices.",
+    "Keep the calculator compact and fitted within one screen without excessive vertical scroll.",
+    "Seed real Indian stores (Swiggy, Myntra, Croma, Flipkart, Nykaa, Apollo, Tata CLiQ, BigBasket).",
+    "Integrate sonner for smooth toast notifications on simulated actions (e.g., 'Voucher interest saved', 'Demo OTP sent: 4826', 'Review submitted for moderation')."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "visual_depth": "Layered design with z-index hierarchy, crisp borders, and subtle diffuse shadows (0 8px 30px rgba(23,37,54,0.06)).",
+    "color_discipline": "Do not mix random SaaS blues or purples. Stay loyal to Warm Cream #FAF6F1, Midnight Navy #172536, Emerald #2E936A, Mint Tint #E8F5EF, and Warm Peach #F7B282.",
+    "spacing": "2x to 3x spacing scale. Generous padding inside bordered cards (p-6 or p-8).",
+    "responsive": "Mobile-first responsive design. Test that grid systems collapse gracefully without breaking.",
+    "transitions": "Add specific transitions (e.g. transition-colors duration-200) on interactive elements. Avoid universal transition: all.",
+    "toasts": "Use sonner for notifications via import { toast } from 'sonner'."
+  }
+}

@@ -1,0 +1,34 @@
+const POINTS = [
+  { t: "No ten tabs", d: "Gift card price, cashback and final cost on one screen." },
+  { t: "No expired codes", d: "Gift cards are value you already hold, not a code that may fail." },
+  { t: "No guesswork", d: "You see the effective price before you spend a rupee." },
+];
+
+export default function WhyWeBuilt() {
+  return (
+    <section data-testid="why-we-built-section" className="py-20">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2E936A]">Why we built YuktiCart</p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Every rupee has a story behind it.</h2>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-[#475569] sm:text-lg">
+            <p>A school bag, the weekly groceries, a gift for your mother, a phone you saved months for. Most of what we buy is ordinary, everyday shopping for the people we love, paid for with money we worked hard to earn.</p>
+            <p>Yet saving on it often means juggling ten tabs, copying codes that turn out to be expired, and guessing whether cashback will ever show up. Most people give up and simply pay full price.</p>
+            <p className="font-semibold text-[#172536]">YuktiCart puts the smart way in one place: a discounted gift card, cashback on top, and your real price shown clearly before you pay.</p>
+          </div>
+        </div>
+        <div className="space-y-4 self-center">
+          {POINTS.map((p, i) => (
+            <div key={p.t} data-testid={`why-point-${i}`} className="flex gap-4 rounded-3xl border border-[#E2DDD6] bg-white p-5">
+              <span className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ background: i === 1 ? "#F7B282" : "#2E936A" }} />
+              <div>
+                <p className="font-display text-lg font-bold text-[#172536]">{p.t}</p>
+                <p className="mt-1 text-sm text-[#475569]">{p.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
