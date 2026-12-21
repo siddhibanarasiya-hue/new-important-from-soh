@@ -51,7 +51,7 @@ export default function Reviews() {
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{mine.map((r) => <ReviewCard key={r.id} r={r} pending />)}</div>
           </div>
         )}
-        <div data-testid="reviews-grid" className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div data-testid="reviews-grid" className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((r) => <ReviewCard key={r.id} r={r} />)}
         </div>
         {user?.is_admin && <AdminModeration />}

@@ -1,0 +1,21 @@
+# YuktiCart PRD
+
+## Original problem statement
+Build YuktiCart (yukticart.com): single-page app for buying discounted gift cards + stacking cashback. Floating pill navbar, hero with static thermal savings receipt + switcher, Region Highlight, discounted gift card grid (8 categories) + View all catalog, same-direction slow ticker (stackable pairs vertically aligned), featured carousel, Stackable Brands cards (not receipt), compact calculator with navy results panel, flat 4-step How it works, Why We Built section, sign-in gated Reviews (+91 + OTP), Leave a review triggers (reviews, below calculator, buy modal, footer), pre-live Buy Gift Card modal (Pine Labs going live shortly, no payment), Wallet drawer (Pending/Confirmed, Order ID fallback, saved picks), footer. Excluded: Voice Challenge, Labs, Newsletter, Subscriptions, 3D flips, payment gateways.
+
+## User choices
+- Demo OTP shown on screen (no SMS)
+- Reviews appear only after admin approval (admin = phone in ADMIN_PHONES env, default 9999999999)
+- Wallet data saved to shopper account
+
+## Architecture
+- FastAPI + MongoDB: otps, sessions, users, reviews, wallet_cashback (preview seed), wallet_selections, order_claims
+- React (CRA + Tailwind + shadcn), components in src/components/yc, static brand catalog src/data/brands.js, AppContext for modals/auth
+
+## Implemented (Dec 2026)
+- All 11 sections above; demo OTP auth (10-min expiry, 5 attempts); review moderation panel for admin inside Reviews section; wallet APIs
+- Tested: backend 19/19, frontend all flows pass (iteration_1)
+
+## Backlog
+- P1: Real SMS OTP provider; live Pine Labs issuance + payment when available
+- P2: Session expiry; real cashback tracking feed; brand logos instead of initials

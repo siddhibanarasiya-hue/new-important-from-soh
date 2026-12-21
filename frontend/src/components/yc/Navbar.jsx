@@ -16,7 +16,7 @@ const AccountButton = () => {
   if (!user)
     return (
       <button data-testid="nav-signin-button" onClick={() => requireAuth(() => {})}
-        className="rounded-full bg-[#172536] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#22364d]">
+        className="whitespace-nowrap rounded-full bg-[#172536] px-4 py-2.5 text-sm sm:px-5 font-semibold text-white transition-colors hover:bg-[#22364d]">
         Sign in
       </button>
     );

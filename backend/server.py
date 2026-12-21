@@ -119,7 +119,7 @@ async def admin_user(user=Depends(current_user)):
 @api.post("/auth/otp/request")
 async def request_otp(body: OtpRequest):
     otp = f"{secrets.randbelow(10000):04d}"
-    await db.otps.update_one({"phone": body.phone}, {"$set": {"otp": otp, "created_at": now_iso()}}, upsert=True)
+    await db.otps.update_one({"phone": body.phone}, {"$set": {"otp": otp, "attempts": 0, "created_at": now_iso()}}, upsert=True)
     return {"phone": body.phone, "demo_otp": otp}
 
 
@@ -136,7 +136,11 @@ async def seed_wallet(phone: str):
 @api.post("/auth/otp/verify")
 async def verify_otp(body: OtpVerify):
     rec = await db.otps.find_one({"phone": body.phone})
-    if not rec or rec["otp"] != body.otp.strip():
+    if not rec or datetime.fromisoformat(rec["created_at"]) < datetime.now(timezone.utc) - timedelta(minutes=10) \
+            or rec.get("attempts", 0) >= 5:
+        raise HTTPException(400, "Code expired, please request a new OTP")
+    if rec["otp"] != body.otp.strip():
+        await db.otps.update_one({"phone": body.phone}, {"$inc": {"attempts": 1}})
         raise HTTPException(400, "Incorrect OTP, please try again")
     await db.otps.delete_one({"phone": body.phone})
     existing = await db.users.find_one({"phone": body.phone})
