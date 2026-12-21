@@ -51,3 +51,9 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 ## Iteration 7 (Dec 2026)
 - Repo imported: recreated missing backend/.env (MONGO_URL, DB_NAME, CORS_ORIGINS, ADMIN_PHONES) and frontend/.env (REACT_APP_BACKEND_URL, REACT_APP_WHATSAPP_NUMBER)
 - Tested iteration_6: backend 33/33, all frontend flows pass
+
+## Iteration 8 (Dec 2026)
+- Removed home Savings calculator (+ navbar link, component deleted; store calculator kept), removed Buy Gift Card / Grab Deal from hero receipt
+- Category tile Finance → Health & Personal Care (/brands?category=Healthcare)
+- How it works: center step coin and orbit icons centered (fixed inline transform overriding translate)
+- Fixed broken PharmEasy image. Tested iteration_7: all pass
