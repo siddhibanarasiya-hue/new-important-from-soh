@@ -4,7 +4,7 @@ export const api = axios.create({ baseURL: `${process.env.REACT_APP_BACKEND_URL}
 
 api.interceptors.request.use((config) => {
   const t = localStorage.getItem("yc_token");
-  if (t) config.headers.Authorization = `Bearer ${t}`;
+  if (t && !config.headers.Authorization) config.headers.Authorization = `Bearer ${t}`;
   return config;
 });
 

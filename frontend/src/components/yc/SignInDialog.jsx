@@ -4,6 +4,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 import { api, errMsg } from "@/lib/api";
 import { useApp } from "@/context/AppContext";
 import { LogoIcon } from "./Logo";
+import SignupDetailsForm from "./SignupDetailsForm";
 
 export default function SignInDialog() {
   const { signInOpen, closeSignIn, completeSignIn } = useApp();
@@ -12,8 +13,9 @@ export default function SignInDialog() {
   const [demo, setDemo] = useState(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(null);
 
-  useEffect(() => { if (signInOpen) { setOtp(""); setDemo(null); setErr(""); } }, [signInOpen]);
+  useEffect(() => { if (signInOpen) { setOtp(""); setDemo(null); setErr(""); setPending(null); } }, [signInOpen]);
 
   const send = async (e) => {
     e?.preventDefault();
@@ -26,7 +28,11 @@ export default function SignInDialog() {
   const verify = async (e) => {
     e.preventDefault();
     setBusy(true); setErr("");
-    try { const r = await api.post("/auth/otp/verify", { phone, otp }); completeSignIn(r.data.token, r.data.user); }
+    try {
+      const r = await api.post("/auth/otp/verify", { phone, otp });
+      if (r.data.user.profile_complete) completeSignIn(r.data.token, r.data.user);
+      else setPending(r.data.token);
+    }
     catch (x) { setErr(errMsg(x)); }
     setBusy(false);
   };
@@ -36,10 +42,12 @@ export default function SignInDialog() {
       <DialogContent data-testid="signin-dialog" className="max-w-md rounded-3xl bg-white p-7">
         <DialogHeader className="items-start text-left">
           <LogoIcon size={40} />
-          <DialogTitle className="pt-3 font-display text-2xl font-bold text-[#172536]">Sign in to YuktiCart</DialogTitle>
-          <DialogDescription className="text-[#64748B]">Use your mobile number. We'll verify it with a one-time code.</DialogDescription>
+          <DialogTitle className="pt-3 font-display text-2xl font-bold text-[#172536]">{pending ? "Complete your sign-up" : "Sign in to YuktiCart"}</DialogTitle>
+          <DialogDescription className="text-[#64748B]">{pending ? `+91 ${phone} is verified. Tell us a little about you to finish.` : "Use your mobile number. We'll verify it with a one-time code."}</DialogDescription>
         </DialogHeader>
-        {!demo ? (
+        {pending ? (
+          <SignupDetailsForm token={pending} onDone={(u) => completeSignIn(pending, u)} />
+        ) : !demo ? (
           <form onSubmit={send} className="space-y-4">
             <label className="text-sm font-medium text-[#172536]" htmlFor="signin-phone">Mobile number</label>
             <div className="flex items-center rounded-2xl border border-[#E2DDD6] px-4 focus-within:border-[#172536]">

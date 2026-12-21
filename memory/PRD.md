@@ -61,3 +61,7 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 ## Iteration 9 (Dec 2026)
 - Home Brands: 8 cards, 4 per row x 2 rows (added Swiggy, Croma to SHOWCASE)
 - Hero: removed 3 checkpoint lines, added "How it works" button below search (scrolls to section). Tested iteration_8
+
+## Iteration 10 (Dec 2026)
+- Removed home "How to save on everyday shopping" (Explore) and "Offers with the full math" (OfferCarousel) + navbar Stack & Save link; components deleted
+- First-time sign-up: after OTP verify, users without signup_completed_at fill name, email, age (13-100), gender, referral code (optional) via POST /api/auth/signup; profile page edits age & gender, shows referral code

@@ -171,12 +171,55 @@ async def verify_otp(body: OtpVerify):
     return {"token": token, "user": user_out(user)}
 
 
-PROFILE_FIELDS = ("name", "email", "city", "upi_id")
+PROFILE_FIELDS = ("name", "email", "city", "upi_id", "gender", "referral_code")
+GENDERS = ("Female", "Male", "Other", "Prefer not to say")
 
 
 def user_out(user):
     return {"phone": user["phone"], "is_admin": user["phone"] in ADMIN_PHONES,
-            **{k: user.get(k, "") for k in PROFILE_FIELDS}, "created_at": user.get("created_at")}
+            **{k: user.get(k, "") for k in PROFILE_FIELDS}, "age": user.get("age"),
+            "profile_complete": bool(user.get("signup_completed_at")), "created_at": user.get("created_at")}
+
+
+def check_email(v):
+    v = (v or "").strip()
+    if v and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", v):
+        raise ValueError("Enter a valid email address")
+    return v
+
+
+def check_gender(v):
+    if v is not None and v not in GENDERS:
+        raise ValueError("Choose a gender option")
+    return v
+
+
+class SignupIn(BaseModel):
+    name: str = Field(min_length=2, max_length=60)
+    email: str = Field(max_length=120)
+    age: int = Field(ge=13, le=100)
+    gender: str
+    referral_code: Optional[str] = Field(default="", max_length=20)
+
+    @field_validator("email")
+    @classmethod
+    def valid_email(cls, v):
+        if not (v or "").strip():
+            raise ValueError("Enter a valid email address")
+        return check_email(v)
+
+    @field_validator("gender")
+    @classmethod
+    def valid_gender(cls, v):
+        return check_gender(v)
+
+    @field_validator("referral_code")
+    @classmethod
+    def valid_ref(cls, v):
+        v = (v or "").strip().upper()
+        if v and not re.fullmatch(r"[A-Z0-9]{4,20}", v):
+            raise ValueError("Referral code should be 4-20 letters or numbers")
+        return v
 
 
 class ProfileIn(BaseModel):
@@ -184,14 +227,18 @@ class ProfileIn(BaseModel):
     email: Optional[str] = Field(default=None, max_length=120)
     city: Optional[str] = Field(default=None, max_length=60)
     upi_id: Optional[str] = Field(default=None, max_length=60)
+    age: Optional[int] = Field(default=None, ge=13, le=100)
+    gender: Optional[str] = None
 
     @field_validator("email")
     @classmethod
     def valid_email(cls, v):
-        v = (v or "").strip()
-        if v and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", v):
-            raise ValueError("Enter a valid email address")
-        return v
+        return check_email(v)
+
+    @field_validator("gender")
+    @classmethod
+    def valid_gender(cls, v):
+        return check_gender(v)
 
     @field_validator("upi_id")
     @classmethod
@@ -207,9 +254,18 @@ async def me(user=Depends(current_user)):
     return user_out(user)
 
 
+@api.post("/auth/signup")
+async def complete_signup(body: SignupIn, user=Depends(current_user)):
+    if user.get("signup_completed_at"):
+        raise HTTPException(400, "Sign-up already completed")
+    data = {**body.model_dump(), "name": body.name.strip(), "signup_completed_at": now_iso()}
+    await db.users.update_one({"phone": user["phone"]}, {"$set": data})
+    return user_out({**user, **data})
+
+
 @api.put("/profile")
 async def update_profile(body: ProfileIn, user=Depends(current_user)):
-    data = {k: (v or "").strip() for k, v in body.model_dump(exclude_unset=True).items()}
+    data = {k: v if k == "age" else (v or "").strip() for k, v in body.model_dump(exclude_unset=True).items()}
     await db.users.update_one({"phone": user["phone"]}, {"$set": {**data, "updated_at": now_iso()}})
     return user_out({**user, **data})
 

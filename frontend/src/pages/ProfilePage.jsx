@@ -9,6 +9,7 @@ import BackButton from "@/components/yc/BackButton";
 const FIELDS = [
   { k: "name", label: "Full name", ph: "Your name", type: "text" },
   { k: "email", label: "Email", ph: "you@example.com", type: "email" },
+  { k: "age", label: "Age", ph: "25", type: "number" },
   { k: "city", label: "City", ph: "e.g. Pune", type: "text" },
   { k: "upi_id", label: "UPI ID for withdrawals", ph: "name@okaxis", type: "text" },
 ];
@@ -16,11 +17,11 @@ const input = "w-full rounded-xl border border-[#E2DDD6] bg-white px-4 py-3 text
 
 export default function ProfilePage() {
   const { user, setUser, requireAuth, signOut } = useApp();
-  const [f, setF] = useState({ name: "", email: "", city: "", upi_id: "" });
+  const [f, setF] = useState({ name: "", email: "", age: "", gender: "", city: "", upi_id: "" });
   const [busy, setBusy] = useState(false);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
-  useEffect(() => { if (user) setF({ name: user.name || "", email: user.email || "", city: user.city || "", upi_id: user.upi_id || "" }); }, [user]);
+  useEffect(() => { if (user) setF({ name: user.name || "", email: user.email || "", age: user.age ?? "", gender: user.gender || "", city: user.city || "", upi_id: user.upi_id || "" }); }, [user]);
 
   if (!user)
     return (
@@ -34,7 +35,7 @@ export default function ProfilePage() {
   const save = async (e) => {
     e.preventDefault();
     setBusy(true);
-    try { const r = await api.put("/profile", f); setUser(r.data); toast.success("Profile updated"); }
+    try { const r = await api.put("/profile", { ...f, age: f.age === "" ? null : Number(f.age), gender: f.gender || null }); setUser(r.data); toast.success("Profile updated"); }
     catch (x) { toast.error(errMsg(x)); }
     setBusy(false);
   };
@@ -69,6 +70,14 @@ export default function ProfilePage() {
                 onChange={(e) => setF({ ...f, [k]: e.target.value })} className={`${input} mt-1.5`} />
             </div>
           ))}
+          <div>
+            <label htmlFor="profile-gender" className="text-sm font-medium text-[#172536]">Gender</label>
+            <select id="profile-gender" data-testid="profile-gender-select" value={f.gender} onChange={(e) => setF({ ...f, gender: e.target.value })} className={`${input} mt-1.5`}>
+              <option value="">Select</option>
+              {["Female", "Male", "Other", "Prefer not to say"].map((g) => <option key={g} value={g}>{g}</option>)}
+            </select>
+          </div>
+          {user.referral_code && <p data-testid="profile-referral-code" className="text-sm text-[#64748B]">Joined with referral code <b className="text-[#172536]">{user.referral_code}</b></p>}
           <button data-testid="profile-save-btn" disabled={busy} className="w-full rounded-full bg-[#172536] py-3.5 text-sm font-semibold text-white disabled:opacity-50">{busy ? "Saving…" : "Save changes"}</button>
         </form>
       </div>
