@@ -9,17 +9,21 @@ export default function Hero() {
   const submit = (e) => { e.preventDefault(); setCatalog({ open: true, query: q.trim() }); };
 
   return (
-    <section id="top" className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-36 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-40">
+    <section id="top" data-testid="hero-section" className="relative overflow-hidden bg-[#111B30]">
+      <span aria-hidden className="pointer-events-none absolute -left-40 bottom-[-10rem] h-[32rem] w-[32rem] rounded-full bg-[#2A4F8A]/45 blur-[120px]" />
+      <span aria-hidden className="pointer-events-none absolute -right-32 top-1/3 h-[30rem] w-[30rem] rounded-full bg-[#8A5A3C]/35 blur-[130px]" />
+      <span aria-hidden className="pointer-events-none absolute left-1/3 -top-40 h-[24rem] w-[24rem] rounded-full bg-[#1E2E4D]/70 blur-[110px]" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-36 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-40">
       <div className="yc-rise">
-        <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#2E936A]">Gift cards + cashback, stacked</p>
-        <h1 data-testid="hero-tagline" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-[#172536] sm:text-5xl lg:text-6xl">
-          Don't just pay full price. <span className="relative whitespace-nowrap">Keep what<span className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-[#F7B282]/60" /></span> you earned.
+        <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#F7B282]">Gift cards + cashback, stacked</p>
+        <h1 data-testid="hero-tagline" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Don't just pay full price. <span className="relative isolate whitespace-nowrap text-[#F7B282]">Keep what<span className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-[#F7B282]/20" /></span> you earned.
         </h1>
-        <p data-testid="hero-subheadline" className="mt-6 max-w-xl text-lg text-[#475569] sm:text-xl">
+        <p data-testid="hero-subheadline" className="mt-6 max-w-xl text-lg text-slate-300 sm:text-xl">
           Buy discounted gift cards. Stack cashback on top. See your real price before checkout.
         </p>
-        <p data-testid="hero-emotional-line" className="mt-4 font-display text-lg font-semibold text-[#172536]">Built for every rupee you worked hard for.</p>
-        <form onSubmit={submit} className="mt-9 flex max-w-xl items-center gap-2 rounded-full border border-[#E2DDD6] bg-white p-1.5 shadow-[0_8px_30px_rgba(23,37,54,0.06)]">
+        <p data-testid="hero-emotional-line" className="mt-4 font-display text-lg font-semibold text-white">Built for every rupee you worked hard for.</p>
+        <form onSubmit={submit} className="mt-9 flex max-w-xl items-center gap-2 rounded-full border border-white/10 bg-white p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
           <Search className="ml-3 h-5 w-5 shrink-0 text-[#64748B]" />
           <input data-testid="hero-search-input" value={q} onChange={(e) => setQ(e.target.value)}
             placeholder="Search Flipkart, Myntra, gift cards, sneakers..."
@@ -27,7 +31,7 @@ export default function Hero() {
           <button data-testid="hero-find-savings-button" type="submit"
             className="shrink-0 rounded-full bg-[#F7B282] px-5 py-3 text-sm font-bold text-[#172536] transition-colors hover:bg-[#F2A06A] sm:px-6">Find savings</button>
         </form>
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#475569]">
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
           {["Every rate shown upfront", "Stacking rules checked", "₹0 charged during pre-live"].map((t) => (
             <span key={t} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-[#2E936A]" />{t}</span>
           ))}
@@ -35,6 +39,7 @@ export default function Hero() {
       </div>
       <div id="region-receipt" className={`${regionClass(region, "receipt")} p-2`}>
         <Receipt />
+      </div>
       </div>
     </section>
   );

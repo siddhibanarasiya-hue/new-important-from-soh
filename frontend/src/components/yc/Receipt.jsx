@@ -75,7 +75,7 @@ export default function Receipt() {
         <div className="flex gap-1.5">
           {RECEIPT_SAMPLES.map((s, i) => (
             <button key={s.slug} data-testid={`receipt-dot-${i}`} onClick={() => setIdx(i)} aria-label={`Sample ${i + 1}`}
-              className={`h-2 rounded-full transition-[width,background-color] duration-300 ${i === idx ? "w-6 bg-[#172536]" : "w-2 bg-[#CBD5E1]"}`} />
+              className={`h-2 rounded-full transition-[width,background-color] duration-300 ${i === idx ? "w-6 bg-[#F7B282]" : "w-2 bg-white/30"}`} />
           ))}
         </div>
         <button data-testid="receipt-switcher-next" onClick={() => go(1)} aria-label="Next sample"
