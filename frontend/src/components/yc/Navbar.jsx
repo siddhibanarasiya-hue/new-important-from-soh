@@ -16,7 +16,7 @@ const AccountButton = () => {
   if (!user)
     return (
       <button data-testid="nav-signin-button" onClick={() => requireAuth(() => {})}
-        className="whitespace-nowrap rounded-full bg-[#172536] px-4 py-2.5 text-sm sm:px-5 font-semibold text-white transition-colors hover:bg-[#22364d]">
+        className="whitespace-nowrap rounded-full bg-[#172536] px-3.5 py-2.5 text-sm sm:px-5 font-semibold text-white transition-colors hover:bg-[#22364d]">
         Sign in
       </button>
     );
@@ -37,8 +37,8 @@ const AccountButton = () => {
 export default function Navbar() {
   return (
     <header className="fixed left-1/2 top-4 z-50 w-[95%] max-w-7xl -translate-x-1/2">
-      <nav data-testid="main-navbar" className="flex items-center justify-between gap-3 rounded-full border border-[#E2DDD6] bg-white/90 py-2 pl-2 pr-3 shadow-[0_8px_30px_rgba(23,37,54,0.07)] backdrop-blur-md sm:pr-4">
-        <div className="keep-light rounded-full bg-[#FAF6F1] py-1.5 pl-1.5 pr-4"><Logo testId="nav-logo" size={34} /></div>
+      <nav data-testid="main-navbar" className="flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-[#E2DDD6] bg-white/90 py-2 pl-2 pr-3 shadow-[0_8px_30px_rgba(23,37,54,0.07)] backdrop-blur-md sm:pr-4">
+        <div className="keep-light min-w-0 rounded-full bg-[#FAF6F1] py-1.5 pl-1.5 pr-3 sm:pr-4"><Logo testId="nav-logo" size={34} /></div>
         <div className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((l) => (
             <a key={l.id} href={l.href} data-testid={`nav-link-${l.id}`}
@@ -50,7 +50,7 @@ export default function Navbar() {
           <div className="flex items-center gap-1 sm:gap-2">
           <ThemeToggle />
           <Link to="/wallet" data-testid="nav-wallet-button"
-            className="flex items-center gap-1.5 rounded-full border border-[#F7B282]/60 bg-[#FFF4EA] px-3.5 py-2 text-sm font-semibold text-[#172536] transition-colors hover:bg-[#FDE7D3]">
+            className="flex items-center gap-1.5 rounded-full border border-[#F7B282]/60 bg-[#FFF4EA] px-2.5 sm:px-3.5 py-2 text-sm font-semibold text-[#172536] transition-colors hover:bg-[#FDE7D3]">
             <Wallet className="h-4 w-4" /><span className="hidden sm:inline">Wallet</span>
           </Link>
           <AccountButton />

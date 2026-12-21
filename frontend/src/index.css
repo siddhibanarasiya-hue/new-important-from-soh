@@ -155,3 +155,4 @@ html.dark { color-scheme: dark; }
 .dark .yc-cat-tile { background: var(--d-card) !important; }
 .dark .yc-cat-fade { background: linear-gradient(90deg, #141E31 30%, #141E31cc 55%, transparent) !important; }
 .dark [role="dialog"].bg-white, .dark select.bg-white { background-color: var(--d-card); }
+.dark button.bg-\[\#172536\]:disabled:not(.keep-light *) { background-color: #2A3A54; color: #7C8BA3; opacity: 1; }
