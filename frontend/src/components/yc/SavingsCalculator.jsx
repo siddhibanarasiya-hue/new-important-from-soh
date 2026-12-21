@@ -32,7 +32,7 @@ export default function SavingsCalculator() {
   const pct = amount ? (r.saved / amount) * 100 : 0;
 
   return (
-    <section id="calculator" className="scroll-mt-24 py-16">
+    <section id="calculator" className="scroll-mt-24 py-14 sm:py-20">
       <div id="region-calculator" className={`${regionClass(region, "calculator")} mx-auto max-w-7xl px-5 sm:px-8`}>
         <p className="overline">Savings calculator</p>
         <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">See the real price before you shop</h2>

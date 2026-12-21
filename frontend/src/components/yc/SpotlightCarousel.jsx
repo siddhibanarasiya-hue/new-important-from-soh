@@ -59,7 +59,7 @@ export default function SpotlightCarousel() {
 
   const arrow = "absolute top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 sm:h-12 sm:w-12 place-items-center rounded-full border border-[#E2DDD6] bg-white text-[#172536] shadow-[0_10px_30px_-10px_rgba(23,37,54,0.35)] transition-colors hover:bg-[#172536] hover:text-white";
   return (
-    <section id="spotlight" data-testid="brand-spotlight-section" className="scroll-mt-24 py-20">
+    <section id="spotlight" data-testid="brand-spotlight-section" className="scroll-mt-24 py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <p className="overline">Brand Spotlight</p>
         <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Top deals right now</h2>

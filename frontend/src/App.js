@@ -7,6 +7,7 @@ import Footer from "@/components/yc/Footer";
 import CatalogDialog from "@/components/yc/CatalogDialog";
 import BuyModal from "@/components/yc/BuyModal";
 import Loader from "@/components/yc/Loader";
+import WhatsAppButton from "@/components/yc/WhatsAppButton";
 import ReviewDialog from "@/components/yc/ReviewDialog";
 import SignInDialog from "@/components/yc/SignInDialog";
 import Home from "@/pages/Home";
@@ -34,6 +35,7 @@ function App() {
           <ReviewDialog />
           <SignInDialog />
           <Toaster position="top-center" richColors />
+          <WhatsAppButton />
           <Loader />
         </div>
       </AppProvider>

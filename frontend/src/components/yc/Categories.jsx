@@ -16,7 +16,7 @@ const TILES = [
 
 export default function Categories() {
   return (
-    <section id="categories" data-testid="categories-section" className="scroll-mt-24 pb-20">
+    <section id="categories" data-testid="categories-section" className="scroll-mt-24 pb-14 sm:pb-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <p className="overline">Categories</p>
         <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Shop by category</h2>

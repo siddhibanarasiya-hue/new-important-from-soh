@@ -33,7 +33,7 @@ export default function HowYuktiCartWorks() {
 
   const S = STEPS[step];
   return (
-    <section id="how-it-works" data-testid="how-it-works-section" className="scroll-mt-24 overflow-hidden py-24">
+    <section id="how-it-works" data-testid="how-it-works-section" className="scroll-mt-24 overflow-hidden py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="overline">How YuktiCart works</p>

@@ -6,7 +6,7 @@ const POINTS = [
 
 export default function WhyWeBuilt() {
   return (
-    <section data-testid="why-we-built-section" className="py-20">
+    <section data-testid="why-we-built-section" className="py-14 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <p className="overline">Why we built YuktiCart</p>

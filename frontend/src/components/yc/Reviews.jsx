@@ -36,7 +36,7 @@ export default function Reviews() {
   const loop = [...base, ...base];
 
   return (
-    <section id="reviews" className="scroll-mt-24 bg-white/60 py-20">
+    <section id="reviews" className="scroll-mt-24 bg-white/60 py-14 sm:py-20">
       <div id="region-reviews" className={`${regionClass(region, "reviews")} mx-auto max-w-7xl px-5 py-2 sm:px-8`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

@@ -24,7 +24,7 @@ export default function Explore() {
   const count = (c) => BRANDS.filter((b) => b.category === c).length;
 
   return (
-    <section data-testid="explore-section" className="py-20">
+    <section data-testid="explore-section" className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <p className="overline">How to save on</p>
         <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">How to save on everyday shopping</h2>

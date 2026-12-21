@@ -52,7 +52,7 @@ export default function OfferCarousel() {
 
   const arrow = "grid h-11 w-11 place-items-center rounded-full border border-[#E2DDD6] bg-white text-[#172536] transition-colors hover:bg-[#172536] hover:text-white";
   return (
-    <section id="offers" className="scroll-mt-24 py-20">
+    <section id="offers" className="scroll-mt-24 py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8" data-testid="featured-brands-carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
