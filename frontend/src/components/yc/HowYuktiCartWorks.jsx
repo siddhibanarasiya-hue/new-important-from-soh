@@ -57,17 +57,17 @@ export default function HowYuktiCartWorks() {
                 return (
                   <div key={t} className="absolute" style={{ left: `${POS[i][0]}%`, top: `${POS[i][1]}%`, transformStyle: "preserve-3d" }}>
                     <button data-testid={`how-step-${i + 1}`} aria-label={`Step ${i + 1}: ${t}`} onClick={() => setStep(i)} onMouseEnter={() => setStep(i)}
-                      className={`grid h-14 w-14 -translate-x-1/2 -translate-y-full place-items-center rounded-2xl border-2 shadow-lg transition-[transform,background-color,border-color,color] duration-300 ${
+                      className={`grid h-14 w-14 place-items-center rounded-2xl border-2 shadow-lg transition-[transform,background-color,border-color,color] duration-300 ${
                         on ? "border-[#172536] bg-[#172536] text-[#F7B282]" : "border-[#E2DDD6] bg-white text-[#94A3B8]"}`}
-                      style={{ transformOrigin: "50% 100%", transform: `translateZ(${on ? 46 : 14}px) scale(${on ? 1.15 : 1}) rotateX(-${TILT}deg)` }}>
+                      style={{ transformOrigin: "50% 100%", transform: `translate(-50%, -100%) translateZ(${on ? 46 : 14}px) scale(${on ? 1.15 : 1}) rotateX(-${TILT}deg)` }}>
                       <I className="h-6 w-6" />
                     </button>
                   </div>
                 );
               })}
               <div className="absolute left-1/2 top-1/2" style={{ transformStyle: "preserve-3d" }}>
-                <div data-testid="how-step-coin" className="grid h-28 w-28 -translate-x-1/2 -translate-y-[55%] place-items-center rounded-full border-4 border-[#F7B282] bg-white text-center shadow-[0_10px_24px_rgba(23,37,54,0.12)]"
-                  style={{ transformOrigin: "50% 100%", transform: `translateZ(30px) rotateX(-${TILT}deg)` }}>
+                <div data-testid="how-step-coin" className="grid h-28 w-28 place-items-center rounded-full border-4 border-[#F7B282] bg-white text-center shadow-[0_10px_24px_rgba(23,37,54,0.12)]"
+                  style={{ transformOrigin: "50% 50%", transform: `translate(-50%, calc(-50% + 30px)) translateZ(30px) rotateX(-${TILT}deg)` }}>
                   <div>
                     <p className="text-[11px] font-semibold text-[#2E936A]">Step {step + 1}/5</p>
                     <S.I className="mx-auto mt-1 h-7 w-7 text-[#172536]" />

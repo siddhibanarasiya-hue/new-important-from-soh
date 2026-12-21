@@ -47,7 +47,7 @@ export default function Explore() {
               <p className="mt-1 text-sm text-slate-300">Stores ranked by total saving on a ₹5,000 order.</p>
             </div>
           </button>
-          <Tile testId="explore-earn-cashback" icon={Coins} title="Earn cashback" text="Shop via YuktiCart and track money back in your Wallet." onClick={() => jump("calculator")} tint="#FFFFFF" />
+          <Tile testId="explore-earn-cashback" icon={Coins} title="Earn cashback" text="Shop via YuktiCart and track money back in your Wallet." onClick={() => jump("how-it-works")} tint="#FFFFFF" />
           <Tile testId="explore-gift-cards" icon={Gift} title="Discounted gift cards" text="Pay less than face value, instantly." onClick={() => navigate("/brands")} tint="#E8F5EF" />
           <Tile testId="explore-stack-save" icon={Layers} title="Stack & save double" text="Gift card plus cashback where the store allows." onClick={() => jump("offers")} tint="#FFF4EA" />
           <Tile testId="explore-all-brands" icon={Store} title="All brands A–Z" text={`Every store on YuktiCart, ${BRANDS.length} so far.`} onClick={() => setCatalog({ open: true, query: "" })} tint="#FFFFFF" />

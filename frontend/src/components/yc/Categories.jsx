@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Heart, Sparkles, Shirt, Landmark, ShoppingBasket, Laptop, CreditCard, ArrowUpRight } from "lucide-react";
+import { Heart, Sparkles, Shirt, HeartPulse, ShoppingBasket, Laptop, CreditCard, ArrowUpRight } from "lucide-react";
 import { BRANDS, MOST_LOVED } from "@/data/brands";
 import { IMG } from "@/data/images";
 
@@ -9,7 +9,7 @@ const TILES = [
   { key: "most-loved", img: IMG.family, name: "Most Loved", sub: "Top picks shoppers save on most", n: MOST_LOVED.length, I: Heart, bg: "#172536", dark: true, to: "/brands?category=Most%20Loved", wide: true },
   { key: "beauty", img: IMG.beauty2, name: "Beauty", sub: "Skincare, makeup & more", n: count("Beauty"), I: Sparkles, bg: "#FBF1E8", to: "/brands?category=Beauty" },
   { key: "fashion", img: IMG.fashion, name: "Fashion", sub: "Clothes, shoes & accessories", n: count("Fashion"), I: Shirt, bg: "#EEF6F1", to: "/brands?category=Fashion" },
-  { key: "finance", img: IMG.finance, name: "Finance", sub: "Pay, wallets & vouchers", n: count("Finance"), I: Landmark, bg: "#F1F3F6", to: "/brands?category=Finance" },
+  { key: "health-personal-care", img: IMG.health, name: "Health & Personal Care", sub: "Medicines, wellness & self-care", n: count("Healthcare"), I: HeartPulse, bg: "#F1F3F6", to: "/brands?category=Healthcare" },
   { key: "grocery", img: IMG.grocery2, name: "Grocery", sub: "Daily needs, delivered", n: count("Groceries"), I: ShoppingBasket, bg: "#EEF6F1", to: "/brands?category=Groceries" },
   { key: "electronics", img: IMG.electronics, name: "Electronics", sub: "Phones, laptops & appliances", n: count("Electronics"), I: Laptop, bg: "#FBF1E8", to: "/brands?category=Electronics" },
   { key: "finance-credit-cards", img: IMG.card, name: "Finance & Credit Cards", sub: "Card offers like SBI Cashback & Zet", n: count("Finance") + 2, I: CreditCard, bg: "#F1F3F6", to: "/brands?category=Finance&cards=1" },

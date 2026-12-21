@@ -7,7 +7,6 @@ import BrandsShowcase from "@/components/yc/BrandsShowcase";
 import HowYuktiCartWorks from "@/components/yc/HowYuktiCartWorks";
 import Explore from "@/components/yc/Explore";
 import OfferCarousel from "@/components/yc/OfferCarousel";
-import Calculator from "@/components/yc/SavingsCalculator";
 import WalletBanner from "@/components/yc/WalletBanner";
 import WhyWeBuilt from "@/components/yc/WhyWeBuilt";
 import Reviews from "@/components/yc/Reviews";
@@ -29,7 +28,6 @@ export default function Home() {
       <HowYuktiCartWorks />
       <Explore />
       <OfferCarousel />
-      <Calculator />
       <WalletBanner />
       <WhyWeBuilt />
       <Reviews />

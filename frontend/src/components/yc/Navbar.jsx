@@ -7,7 +7,6 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 export const NAV_LINKS = [
   { label: "Brands", href: "/#brands", id: "brands" },
   { label: "Stack & Save", href: "/#offers", id: "stack-save" },
-  { label: "Calculator", href: "/#calculator", id: "calculator" },
   { label: "How it works", href: "/#how-it-works", id: "how-it-works" },
   { label: "Reviews", href: "/#reviews", id: "reviews" },
 ];

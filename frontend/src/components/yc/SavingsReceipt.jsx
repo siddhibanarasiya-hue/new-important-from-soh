@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Percent, IndianRupee, ShieldCheck } from "lucide-react";
-import { toast } from "sonner";
 import { brandBySlug, calc, inr } from "@/data/brands";
-import { useApp } from "@/context/AppContext";
-import { api, errMsg } from "@/lib/api";
 
 const FACE = 2000;
 const RECEIPT_ID = "YC-21-12-2442";
@@ -39,18 +36,10 @@ const Chip = ({ side, icon: I, title, value, testId, delay }) => (
 );
 
 export default function SavingsReceipt() {
-  const { openBuy, requireAuth, bumpWallet } = useApp();
   const brand = brandBySlug("nykaa");
   const r = calc(FACE, brand.gc, brand.cb, brand.stackable);
   const [base] = useState(BASE);
 
-  const grabDeal = () => requireAuth(async () => {
-    try {
-      await api.post("/wallet/selections", { brand: brand.name, face_value: FACE, discount_pct: brand.gc, cashback_pct: brand.cb, stackable: true });
-      bumpWallet();
-      toast.success("Nykaa deal saved to your Wallet");
-    } catch (e) { toast.error(errMsg(e)); }
-  });
 
   return (
     <div className="relative mx-auto w-full max-w-[380px] pt-16 lg:pt-0">
@@ -89,12 +78,6 @@ export default function SavingsReceipt() {
             <p className="text-[11px] font-bold">{inr(r.saved)}</p>
           </div>
         </motion.div>
-        <div className="mt-5 grid grid-cols-2 gap-2.5">
-          <button data-testid="receipt-buy-gift-card-btn" onClick={() => openBuy(brand, FACE)}
-            className="rounded-full bg-[#172536] py-3 text-sm font-semibold text-white transition-colors hover:bg-[#22364d]">Buy Gift Card</button>
-          <button data-testid="receipt-grab-deal-btn" onClick={grabDeal}
-            className="rounded-full border-2 border-[#2E936A] py-3 text-sm font-semibold text-[#2E936A] transition-colors hover:bg-[#E8F5EF]">Grab Deal</button>
-        </div>
       </motion.div>
     </div>
   );
