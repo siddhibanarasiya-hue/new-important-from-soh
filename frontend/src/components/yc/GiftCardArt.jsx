@@ -1,12 +1,21 @@
-export const GiftCardArt = ({ brand, className = "h-28", compact = false }) => (
-  <div className={`relative overflow-hidden rounded-2xl ${className}`} style={{ background: "#172536" }}>
-    <span className="absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/10" />
-    <span className="absolute -bottom-10 right-10 h-20 w-20 rounded-full bg-white/5" />
-    <span className="absolute inset-y-0 left-[12%] w-1.5 bg-[#2E936A]" />
-    {!compact && <span className="absolute inset-x-0 bottom-[14%] h-1.5 bg-[#F7B282]" />}
-    <div className="relative flex h-full flex-col items-center justify-center px-3 text-center text-white">
-      <p className={`font-display font-extrabold leading-none tracking-tight ${compact ? "text-sm" : "text-xl"}`}>{brand.name}</p>
-      {!compact && <p className="mt-1.5 text-[10px] font-semibold tracking-[0.3em] text-white/80">GIFT CARD</p>}
+const TINTS = [
+  { bg: "#EEF6F1", band: "#BFE0CF" },
+  { bg: "#FBF1E8", band: "#F3D2B8" },
+  { bg: "#F1F3F6", band: "#D5DBE3" },
+];
+
+export const tintFor = (brand) => TINTS[[...brand.slug].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length];
+
+export const GiftCardArt = ({ brand, className = "h-28", compact = false }) => {
+  const t = tintFor(brand);
+  return (
+    <div className={`relative overflow-hidden rounded-2xl border border-[#172536]/5 ${className}`} style={{ background: t.bg }}>
+      <span className="absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/60" />
+      <span className="absolute inset-y-0 left-[12%] w-1.5" style={{ background: t.band }} />
+      <div className="relative flex h-full flex-col items-center justify-center px-3 text-center text-[#172536]">
+        <p className={`font-display font-bold leading-none tracking-tight ${compact ? "text-sm" : "text-xl"}`}>{brand.name}</p>
+        {!compact && <p className="mt-1.5 text-[10px] font-semibold tracking-[0.3em] text-[#64748B]">GIFT CARD</p>}
+      </div>
     </div>
-  </div>
-);
+  );
+};

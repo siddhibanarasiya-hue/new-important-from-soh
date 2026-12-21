@@ -6,6 +6,7 @@ import Hero from "@/components/yc/Hero";
 import RegionHighlight from "@/components/yc/RegionHighlight";
 import GiftCards from "@/components/yc/GiftCards";
 import Explore from "@/components/yc/Explore";
+import Spotlight from "@/components/yc/Spotlight";
 import OfferCarousel from "@/components/yc/OfferCarousel";
 import StackableBrands from "@/components/yc/StackableBrands";
 import Calculator from "@/components/yc/SavingsCalculator";
@@ -27,8 +28,9 @@ function App() {
         <Navbar />
         <main>
           <Hero />
-          <GiftCards />
+          <Spotlight />
           <Explore />
+          <GiftCards />
           <OfferCarousel />
           <StackableBrands />
           <Calculator />

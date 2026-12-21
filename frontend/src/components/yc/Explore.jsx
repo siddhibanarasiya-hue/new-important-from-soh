@@ -24,8 +24,8 @@ export default function Explore() {
   return (
     <section data-testid="explore-section" className="py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="overline">Explore YuktiCart</p>
-        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Start with how you want to save</h2>
+        <p className="overline">How to save on</p>
+        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">How to save on everyday shopping</h2>
         <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr_1fr] lg:grid-rows-2">
           <button data-testid="explore-biggest-savings" onClick={() => jump("offers")}
             className="flex flex-col justify-between rounded-3xl bg-[#172536] p-6 text-left lg:row-span-2">

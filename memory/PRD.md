@@ -21,6 +21,10 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 - Layout restructured after reference pocketa-save.emergent.host: Brands & stores ticker with gift card art, Explore bento, Offers carousel with full math, Stack rule cards, new store-based Savings Calculator, Wallet banner, footer columns
 - Tested iteration_2: all flows pass; mobile navbar + category filter fixes applied
 
+## Iteration 3 (Dec 2026)
+- Dark navy hero background only; Brand Spotlight section (Emergent × YuktiCart, SBI Cashback Card × Emergent partner cards marked Coming soon + top 4 stacked deals); Explore retitled "How to save on"; order: Hero → Spotlight → How to save on → Brands & stores
+- Gift card art + brand marks switched to soft mint/peach/grey tints (placeholders until real brand cards)
+
 ## Backlog
 - P1: Real SMS OTP provider; live Pine Labs issuance + payment when available
 - P2: Session expiry; real cashback tracking feed; brand logos instead of initials
