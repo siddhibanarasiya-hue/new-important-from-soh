@@ -11,6 +11,7 @@ def login():
     phone = f"9{random.randint(100000000, 999999999)}"
     otp = requests.post(f"{BASE_URL}/api/auth/otp/request", json={"phone": phone}).json()["demo_otp"]
     tok = requests.post(f"{BASE_URL}/api/auth/otp/verify", json={"phone": phone, "otp": otp}).json()["token"]
+    requests.post(f"{BASE_URL}/api/auth/signup", json={"name": "Test User", "email": "t@example.com", "age": 25, "gender": "Other"}, headers={"Authorization": f"Bearer {tok}"})
     return {"Authorization": f"Bearer {tok}"}
 
 

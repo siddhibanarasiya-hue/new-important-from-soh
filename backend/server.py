@@ -98,7 +98,7 @@ class OtpVerify(OtpRequest):
     otp: str
 
 
-async def current_user(authorization: Optional[str] = Header(None)):
+async def session_user(authorization: Optional[str] = Header(None)):
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(401, "Sign in required")
     session = await db.sessions.find_one({"token": authorization[7:]})
@@ -108,6 +108,12 @@ async def current_user(authorization: Optional[str] = Header(None)):
     if not user:
         raise HTTPException(401, "Sign in required")
     user["is_admin"] = user["phone"] in ADMIN_PHONES
+    return user
+
+
+async def current_user(user=Depends(session_user)):
+    if not user.get("signup_completed_at"):
+        raise HTTPException(403, "Please complete sign-up first")
     return user
 
 
@@ -197,7 +203,7 @@ def check_gender(v):
 class SignupIn(BaseModel):
     name: str = Field(min_length=2, max_length=60)
     email: str = Field(max_length=120)
-    age: int = Field(ge=13, le=100)
+    age: int
     gender: str
     referral_code: Optional[str] = Field(default="", max_length=20)
 
@@ -212,6 +218,13 @@ class SignupIn(BaseModel):
     @classmethod
     def valid_gender(cls, v):
         return check_gender(v)
+
+    @field_validator("age")
+    @classmethod
+    def valid_age(cls, v):
+        if not 13 <= v <= 100:
+            raise ValueError("Age must be between 13 and 100")
+        return v
 
     @field_validator("referral_code")
     @classmethod
@@ -250,12 +263,12 @@ class ProfileIn(BaseModel):
 
 
 @api.get("/auth/me")
-async def me(user=Depends(current_user)):
+async def me(user=Depends(session_user)):
     return user_out(user)
 
 
 @api.post("/auth/signup")
-async def complete_signup(body: SignupIn, user=Depends(current_user)):
+async def complete_signup(body: SignupIn, user=Depends(session_user)):
     if user.get("signup_completed_at"):
         raise HTTPException(400, "Sign-up already completed")
     data = {**body.model_dump(), "name": body.name.strip(), "signup_completed_at": now_iso()}

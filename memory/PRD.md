@@ -65,3 +65,4 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 ## Iteration 10 (Dec 2026)
 - Removed home "How to save on everyday shopping" (Explore) and "Offers with the full math" (OfferCarousel) + navbar Stack & Save link; components deleted
 - First-time sign-up: after OTP verify, users without signup_completed_at fill name, email, age (13-100), gender, referral code (optional) via POST /api/auth/signup; profile page edits age & gender, shows referral code
+- Users who haven't completed sign-up get 403 on all endpoints except /auth/me, /auth/signup, logout; incomplete sessions are dropped on app load. Backend tests updated (48/48), tested iteration_9

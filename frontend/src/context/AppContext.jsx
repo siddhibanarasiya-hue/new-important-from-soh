@@ -19,7 +19,7 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     if (!localStorage.getItem("yc_token")) return;
-    api.get("/auth/me").then((r) => setUser(r.data)).catch(() => localStorage.removeItem("yc_token"));
+    api.get("/auth/me").then((r) => (r.data.profile_complete ? setUser(r.data) : localStorage.removeItem("yc_token"))).catch(() => localStorage.removeItem("yc_token"));
   }, []);
 
   const requireAuth = useCallback((fn) => {

@@ -18,7 +18,10 @@ def login(phone):
     otp = r.json()["demo_otp"]
     v = requests.post(f"{BASE_URL}/api/auth/otp/verify", json={"phone": phone, "otp": otp})
     assert v.status_code == 200, v.text
-    return v.json()
+    d = v.json()
+    if not d["user"]["profile_complete"]:
+        requests.post(f"{BASE_URL}/api/auth/signup", json={"name": "Test User", "email": "t@example.com", "age": 25, "gender": "Other"}, headers={"Authorization": f"Bearer {d['token']}"})
+    return d
 
 
 def hdr(tok):

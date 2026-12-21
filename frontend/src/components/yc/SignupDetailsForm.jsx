@@ -9,7 +9,7 @@ export default function SignupDetailsForm({ token, onDone }) {
   const [f, setF] = useState({ name: "", email: "", age: "", gender: "", referral_code: "" });
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
-  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const set = (k) => (e) => { setErr(""); setF({ ...f, [k]: e.target.value }); };
   const ready = f.name.trim().length >= 2 && f.email.trim() && f.age && f.gender;
 
   const submit = async (e) => {
@@ -31,7 +31,7 @@ export default function SignupDetailsForm({ token, onDone }) {
       <div className="grid grid-cols-[0.7fr_1.3fr] gap-3">
         <div><Label htmlFor="su-age">Age</Label>
           <input id="su-age" data-testid="signup-age-input" inputMode="numeric" maxLength={3} value={f.age}
-            onChange={(e) => setF({ ...f, age: e.target.value.replace(/\D/g, "") })} placeholder="25" className={input} /></div>
+            onChange={(e) => { setErr(""); setF({ ...f, age: e.target.value.replace(/\D/g, "") }); }} placeholder="25" className={input} /></div>
         <div><Label htmlFor="su-gender">Gender</Label>
           <select id="su-gender" data-testid="signup-gender-select" value={f.gender} onChange={set("gender")} className={input}>
             <option value="" disabled>Select</option>
@@ -39,7 +39,7 @@ export default function SignupDetailsForm({ token, onDone }) {
           </select></div>
       </div>
       <div><Label htmlFor="su-ref">Referral code <span className="font-normal text-[#94A3B8]">(optional)</span></Label>
-        <input id="su-ref" data-testid="signup-referral-input" value={f.referral_code} onChange={(e) => setF({ ...f, referral_code: e.target.value.toUpperCase() })} placeholder="e.g. YUKTI100" className={input} /></div>
+        <input id="su-ref" data-testid="signup-referral-input" value={f.referral_code} onChange={(e) => { setErr(""); setF({ ...f, referral_code: e.target.value.toUpperCase() }); }} placeholder="e.g. YUKTI100" className={input} /></div>
       {err && <p data-testid="signup-error" className="text-sm text-red-600">{err}</p>}
       <button data-testid="signup-submit-btn" disabled={busy || !ready}
         className="w-full rounded-full bg-[#172536] py-3.5 text-sm font-semibold text-white transition-opacity disabled:opacity-50">{busy ? "Creating account…" : "Create my account"}</button>

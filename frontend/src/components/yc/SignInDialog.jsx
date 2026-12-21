@@ -66,7 +66,7 @@ export default function SignInDialog() {
               Demo mode: no SMS is sent. Your code is <b className="font-receipt text-lg tracking-[0.3em]">{demo}</b>
             </div>
             <p className="text-sm text-[#475569]">Enter the 4-digit code sent to +91 {phone} <button type="button" data-testid="signin-change-number" onClick={() => setDemo(null)} className="font-semibold text-[#2E936A]">Change</button></p>
-            <InputOTP data-testid="signin-otp-input" maxLength={4} value={otp} onChange={setOtp}>
+            <InputOTP data-testid="signin-otp-input" autoFocus maxLength={4} value={otp} onChange={setOtp}>
               <InputOTPGroup className="gap-2">
                 {[0, 1, 2, 3].map((i) => <InputOTPSlot key={i} index={i} className="h-12 w-12 rounded-xl border text-lg font-bold text-[#172536]" />)}
               </InputOTPGroup>

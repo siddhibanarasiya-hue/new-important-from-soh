@@ -21,6 +21,7 @@ def tok():
     u = v.json()["user"]
     for k in ("name", "email", "city", "upi_id"):
         assert u[k] == ""
+    requests.post(f"{BASE_URL}/api/auth/signup", json={"name": "Test User", "email": "t@example.com", "age": 25, "gender": "Other"}, headers={"Authorization": f"Bearer {v.json()['token']}"})
     return {"h": {"Authorization": f"Bearer {v.json()['token']}"}, "phone": phone}
 
 
