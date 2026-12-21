@@ -11,6 +11,8 @@ import StoreCalculator from "@/components/yc/StoreCalculator";
 import CashbackDialog, { CASHBACK_STEPS } from "@/components/yc/CashbackDialog";
 
 const EXAMPLE = 5000;
+const an = (name) => (/^[aeiou]/i.test(name) ? "an" : "a");
+const GC_STEPS = ["Pick a card value above", "Pay less than its face value", "Find the card in Wallet → My gift card orders", "Pay with it at checkout"];
 
 const giftCardTerms = (b) => [
   `Gift card is delivered digitally and is valid for 12 months from issue.`,
@@ -72,7 +74,7 @@ export default function StorePage() {
         <div>
           <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#64748B]">{b.category}</span><StackPill stackable={b.stackable} /></div>
           <h1 data-testid="brand-page-name" className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#172536] sm:text-5xl">{b.name}</h1>
-          <p className="mt-2 text-xs text-[#475569] sm:text-lg">Save with a {b.name} gift card{b.stackable ? " and earn cashback on top" : " or earn cashback"}. YuktiCart shows the best way for your order.</p>
+          <p className="mt-2 text-xs text-[#475569] sm:text-lg">Save with {an(b.name)} {b.name} gift card{b.stackable ? " and earn cashback on top" : " or earn cashback"}. YuktiCart shows the best way for your order.</p>
           {SPOTLIGHT_NOTES[b.slug] && <p data-testid="brand-page-spotlight" className="mt-3 rounded-2xl bg-[#F7B282]/30 px-4 py-2.5 text-xs font-medium text-[#172536] sm:text-sm">{SPOTLIGHT_NOTES[b.slug]}</p>}
         </div>
       </div>
@@ -98,6 +100,14 @@ export default function StorePage() {
                 className="rounded-full border border-[#E2DDD6] px-3 py-1.5 text-xs font-semibold text-[#172536] hover:border-[#172536]">{inr(d)} · pay {inr(d - Math.round((d * b.gc) / 100))}</button>
             ))}
           </div>
+          <p className="mt-5 text-xs font-bold uppercase tracking-wider text-[#64748B]">How it works</p>
+          <ol data-testid="brand-giftcard-steps" className="mt-2 grid grid-cols-2 gap-2">
+            {GC_STEPS.map((t, i) => (
+              <li key={t} className="flex items-start gap-2 rounded-2xl bg-[#FAF6F1] p-3 text-xs text-[#172536] sm:text-sm">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#172536] text-[11px] font-bold text-[#F7B282]">{i + 1}</span>{t}
+              </li>
+            ))}
+          </ol>
           <p className="mt-5 text-xs font-bold uppercase tracking-wider text-[#64748B]">Gift card terms</p>
           <div className="mt-2"><Terms items={giftCardTerms(b)} testId="brand-giftcard-terms" /></div>
           <div className="mt-auto pt-6">
@@ -139,8 +149,7 @@ export default function StorePage() {
       </p>
 
       <div className="mt-10">
-        <StoreCalculator brand={b} cb={cb} categoryLabel={rates ? rates[cat][0] : ""} />
-        {rates && <p className="mt-2 text-xs text-[#64748B]">Pick a category in the cashback list above to change the cashback rate used here.</p>}
+        <StoreCalculator brand={b} cb={cb} rates={rates} cat={cat} setCat={setCat} />
       </div>
 
       <div className="mt-8 flex items-center gap-2 text-sm text-[#475569]">

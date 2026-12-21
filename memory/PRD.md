@@ -39,6 +39,11 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 - /wallet page (withdrawable, pending, confirmed, saved picks, cashback activity, Order ID claims, disabled withdraw) and /profile page (name, email, city, UPI; PUT /api/profile partial-safe)
 - Tested iteration_4: backend 29/29, frontend 100%
 
+## Iteration 6 (Dec 2026)
+- Bronze receipt stamp; Wallet "My gift card orders" (preview seeded Myntra delivered + Nykaa issuing, View card dialog w/ number/PIN copy)
+- Store page (/brands/:slug, StorePage.jsx): facts (gift card % + ₹, cashback up to % + ₹, tracking Amazon 58h / others 5 min, confirmation 45 days), gift card offer + steps + T&Cs, cashback offer + category rates (Amazon/Flipkart) + tracking rules + retailer terms + Get cashback now dialog (pre-live toast), retailer-report note, store calculator with best purchase way & stacking; Back button top-left on brands/store/wallet/profile
+- Tested iteration_5; fixed seeding race, checkbox reset
+
 ## Backlog
 - P1: Real SMS OTP provider; live Pine Labs issuance + payment when available
 - P2: Session expiry; real cashback tracking feed; brand logos instead of initials

@@ -139,7 +139,6 @@ async def seed_giftcard_orders(phone: str):
     await db.giftcard_orders.insert_many([{**o, "id": str(uuid.uuid4()), "order_ref": f"YC-GC-{secrets.randbelow(900000) + 100000}",
                                            "user_phone": phone, "preview": True, "created_at": (now - timedelta(days=i + 1)).isoformat()}
                                           for i, o in enumerate(orders)])
-    await db.users.update_one({"phone": phone}, {"$set": {"gc_seeded": True}})
 
 
 async def seed_wallet(phone: str):
@@ -290,7 +289,9 @@ async def wallet(user=Depends(current_user)):
     selections = await db.wallet_selections.find(q, proj).sort("created_at", -1).to_list(200)
     claims = await db.order_claims.find(q, proj).sort("created_at", -1).to_list(200)
     if not user.get("gc_seeded"):
-        await seed_giftcard_orders(user["phone"])
+        claim = await db.users.update_one({"phone": user["phone"], "gc_seeded": {"$ne": True}}, {"$set": {"gc_seeded": True}})
+        if claim.modified_count == 1:
+            await seed_giftcard_orders(user["phone"])
     orders = await db.giftcard_orders.find(q, proj).sort("created_at", -1).to_list(200)
     pending = sum(c["amount"] for c in cashback if c["status"] == "Pending")
     confirmed = sum(c["amount"] for c in cashback if c["status"] == "Confirmed")

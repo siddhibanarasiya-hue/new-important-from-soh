@@ -17,6 +17,7 @@ export default function CashbackDialog({ brand, cb, open, onOpenChange }) {
   const [agree, setAgree] = useState(false);
   const go = () => {
     toast.success(`Tracked ${brand.name} visits go live at launch. Your up to ${cb}% cashback rate is noted.`);
+    setAgree(false);
     onOpenChange(false);
   };
   return (

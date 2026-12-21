@@ -17,7 +17,8 @@ export const bestPath = (amount, gc, cb, stackable) => {
   return { options, best };
 };
 
-export default function StoreCalculator({ brand, cb, categoryLabel }) {
+export default function StoreCalculator({ brand, cb, rates, cat, setCat }) {
+  const categoryLabel = rates ? rates[cat][0] : "";
   const [amount, setAmount] = useState(5000);
   const { options, best } = bestPath(amount, brand.gc, cb, brand.stackable);
 
@@ -29,7 +30,7 @@ export default function StoreCalculator({ brand, cb, categoryLabel }) {
         <label htmlFor="store-amount" className="mt-6 block text-sm font-semibold text-[#172536]">Order amount</label>
         <div className="mt-2 flex items-center rounded-2xl border border-[#E2DDD6] px-4 focus-within:border-[#172536]">
           <span className="font-display text-xl font-bold text-[#172536]">₹</span>
-          <input id="store-amount" data-testid="store-calc-amount-input" type="number" min="0" value={amount}
+          <input id="store-amount" data-testid="store-calc-amount-input" type="number" min="0" placeholder="Enter amount" value={amount || ""}
             onChange={(e) => setAmount(Math.max(0, Math.min(1000000, Number(e.target.value))))}
             className="w-full bg-transparent px-2 py-3 font-display text-xl font-bold text-[#172536] outline-none" />
         </div>
@@ -39,6 +40,17 @@ export default function StoreCalculator({ brand, cb, categoryLabel }) {
               className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${amount === p ? "border-[#172536] bg-[#172536] text-white" : "border-[#E2DDD6] text-[#475569] hover:border-[#172536]"}`}>{inr(p)}</button>
           ))}
         </div>
+        {rates && (
+          <div className="mt-5">
+            <p className="text-sm font-semibold text-[#172536]">Product category</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {rates.map(([label, r], i) => (
+                <button key={label} data-testid={`store-calc-category-${i}`} onClick={() => setCat(i)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${i === cat ? "border-[#2E936A] bg-[#E8F5EF] text-[#2E936A]" : "border-[#E2DDD6] text-[#475569] hover:border-[#2E936A]"}`}>{label} · {r}%</button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="mt-6 space-y-2 text-sm">
           <div className="flex justify-between"><span className="text-[#64748B]">Gift card discount</span><span className="font-semibold text-[#172536]">{brand.gc}%</span></div>
           <div className="flex justify-between"><span className="text-[#64748B]">Cashback{categoryLabel ? ` · ${categoryLabel}` : ""}</span><span className="font-semibold text-[#2E936A]">up to {cb}%</span></div>
@@ -74,8 +86,8 @@ export default function StoreCalculator({ brand, cb, categoryLabel }) {
           <p className="text-xs text-slate-300">Best purchase way</p>
           <p className="mt-1 font-display text-lg font-bold text-[#F7B282]">{best.label}: save {inr(best.saved)}</p>
           <p className="mt-1 text-xs text-slate-300">
-            {best.key === "stacked" ? `Buy a ${brand.name} gift card first, then tap “Get cashback now” and pay with the card.`
-              : best.key === "giftcard" ? `Buy a ${brand.name} gift card and pay with it.` : `Tap “Get cashback now” and shop as usual.`}
+            {best.key === "stacked" ? `Buy the ${brand.name} gift card first, then tap “Get cashback now” and pay with the card.`
+              : best.key === "giftcard" ? `Buy the ${brand.name} gift card and pay with it.` : `Tap “Get cashback now” and shop as usual.`}
           </p>
         </div>
       </div>

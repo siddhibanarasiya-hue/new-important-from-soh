@@ -1,0 +1,41 @@
+{
+  "summary": "Iteration 5: tested StorePage (/brands/:slug) for Amazon, Myntra and AJIO, the StoreCalculator, the cashback dialog flow (signed out and signed in), the gift card buy section, back buttons, the wallet 'My gift card orders' list and its View card dialog, and the brand page at 390px mobile. Pytest: 32/33 pass. The new test_giftcard_orders.py found a race: concurrent first GET /api/wallet calls seed the preview gift card orders twice (4 orders instead of 2). Almost every requested frontend behaviour works. Problems found: two requested data-testids do not exist (brand-giftcard-steps, store-calc-category-5), and the cashback agree checkbox does not reset after Continue.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/wallet", "issue": "seed_giftcard_orders has a race condition. The check `if not user.get('gc_seeded')` is not atomic. Four parallel first calls for a new user produced 4 giftcard_orders instead of 2 (reproduced in test_giftcard_orders.py::test_giftcard_orders_concurrent_first_load). The frontend runs under React.StrictMode in dev, and WalletPage's effect can run twice, so a real user can hit this. Fix: claim the flag atomically first, e.g. `res = await db.users.update_one({'phone': p, 'gc_seeded': {'$ne': True}}, {'$set': {'gc_seeded': True}})`, and seed only if res.modified_count == 1. Alternatively, add a unique index on (user_phone, order_ref) or seed during sign-up. Check seed_wallet for the same pattern."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "CashbackDialog", "issue": "The agree checkbox state is not reset when the dialog is closed with Continue. go() calls onOpenChange(false) directly and skips the wrapper that runs setAgree(false). Reopening the dialog shows the checkbox already ticked and Continue already enabled. Fix: call setAgree(false) inside go(). Closing with Esc or X does reset it.", "selector": "[data-testid=cashback-continue-btn]", "priority": "LOW"},
+      {"component": "StorePage gift card section", "issue": "The requested data-testid 'brand-giftcard-steps' does not exist. There is no 'how to use the gift card' steps list, only brand-giftcard-terms.", "selector": "[data-testid=brand-giftcard-steps]", "priority": "MEDIUM"},
+      {"component": "StoreCalculator", "issue": "The requested 'store-calc-category-5' does not exist. The calculator has no category picker of its own. The category is chosen through brand-rate-{i} in the cashback card, and that does update the calculator correctly (Mobiles: cashback ₹50, stacked ₹199). Either add the category chips inside the calculator with store-calc-category-{i}, or update the spec.", "selector": "[data-testid=store-calc-category-5]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/brands/amazon desktop", "issues": ["The gift card card stretches to match the taller cashback card, which leaves a large empty gap between the gift card terms and the Buy Gift Card button.", "Grammar: 'Buy a Amazon gift card' and 'Buy a AJIO gift card' should read 'an' (StoreCalculator best-way text). The hero has the same issue: 'Save with a Amazon gift card'.", "Amazon's category chip shows 'Other'."]},
+      {"screen": "StoreCalculator", "issue_note": "", "issues": ["Clearing the amount input forces the value to 0, so the field can never be empty while the user types a new number."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_giftcard_orders.py", "/app/backend/tests/test_yukticart_api.py", "/app/backend/tests/test_profile_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Make the gift card order seeding in GET /api/wallet atomic, so concurrent first loads cannot double-seed. Check seed_wallet as well.",
+    "Add the brand-giftcard-steps section, with steps for buying and using the gift card, to StorePage.",
+    "Reset the 'agree' state in CashbackDialog.go().",
+    "(Optional) Add category chips inside the calculator using data-testid store-calc-category-{i}, or keep brand-rate-{i} and update the spec.",
+    "(Minor) Fix 'a Amazon' / 'a AJIO' grammar. Fix the empty gap in the gift card card on desktop."
+  ],
+  "critical_code_review_comments": [
+    "server.py seed_giftcard_orders/wallet: the check-then-insert is not idempotent under concurrency (confirmed).",
+    "StorePage passes cb={upTo} to CashbackDialog, so the dialog always says 'up to 5%' even when a 1% category is selected. This is fine for 'up to' wording, but consider passing the selected category rate.",
+    "GiftCardOrders brandFor() falls back to Myntra art for unknown brand names, which would show the wrong card art. Look up the brand by slug or name and use a neutral fallback.",
+    "Verified: the calculator maths are correct. Amazon ₹5000 Fashion: GC ₹150, CB ₹250, stacked ₹393. Mobiles: CB ₹50, stacked ₹199. AJIO: stacked '—', best is Gift card only ₹450."
+  ],
+  "updated_files": ["/app/backend/tests/test_giftcard_orders.py (new)"],
+  "success_rate": {"backend": "97% (32/33; 1 race condition)", "frontend": "~92% (all core flows pass; 2 requested testids missing, 1 minor state bug)"},
+  "seed_data_creation": "UI test user 7299192884 was created, then deleted by exact phone from users, sessions, wallet_cashback and giftcard_orders. Random-phone users created by pytest remain in the database (same as in earlier iterations).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Wait for [data-testid=app-loader] to detach before clicking. Sign-in: signin-phone-input, then signin-send-otp-btn; read the \\d{4} from signin-demo-otp; fill signin-otp-input (it auto-verifies). After sign-in from Get cashback now, the cashback dialog opens automatically. The category is chosen with brand-rate-{i}. Wallet order rows use wallet-order-view-{uuid}; the first is Myntra Delivered, the last is Nykaa Issuing."
+}
