@@ -24,11 +24,11 @@ export default function Categories() {
         <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
           {TILES.map(({ key, img, name, sub, n, I, bg, dark, to, wide }) => (
             <Link key={key} to={to} data-testid={`category-tile-${key}`}
-              className={`group relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-3xl border p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(23,37,54,0.3)] sm:min-h-[168px] sm:rounded-[2rem] sm:p-6 ${wide ? "col-span-2" : ""} ${dark ? "border-transparent text-white" : "border-[#E2DDD6] text-[#172536]"}`}
+              className={`group relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-3xl border p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(23,37,54,0.3)] sm:min-h-[168px] sm:rounded-[2rem] sm:p-6 ${wide ? "col-span-2" : ""} ${dark ? "border-transparent text-white" : "yc-cat-tile border-[#E2DDD6] text-[#172536]"}`}
               style={{ background: bg }}>
               <img src={img} alt="" loading="lazy" className={`absolute inset-y-0 right-0 h-full object-cover transition-transform duration-500 group-hover:scale-105 ${wide ? "w-3/5" : "w-[70%]"}`}
                 style={{ WebkitMaskImage: "linear-gradient(90deg, transparent, #000 55%)", maskImage: "linear-gradient(90deg, transparent, #000 55%)" }} />
-              <span className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${bg} 30%, ${bg}cc 55%, transparent)` }} />
+              <span className={`absolute inset-0 ${dark ? "" : "yc-cat-fade"}`} style={{ background: `linear-gradient(90deg, ${bg} 30%, ${bg}cc 55%, transparent)` }} />
               <div className="relative flex items-start justify-between">
                 <span className={`grid h-10 w-10 place-items-center rounded-2xl sm:h-12 sm:w-12 ${dark ? "bg-[#F7B282] text-[#172536]" : "bg-white text-[#172536]"}`}><I className="h-5 w-5 sm:h-6 sm:w-6" /></span>
                 <ArrowUpRight className={`h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${dark ? "text-slate-300" : "text-[#64748B]"}`} />

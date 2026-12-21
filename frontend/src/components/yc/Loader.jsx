@@ -22,7 +22,7 @@ export default function Loader() {
   if (phase === "gone") return null;
   return (
     <div data-testid="app-loader" aria-label="Loading YuktiCart" role="status"
-      className={`fixed inset-0 z-[100] grid place-items-center bg-[#FAF6F1] transition-opacity duration-500 ${phase === "hide" ? "opacity-0" : "opacity-100"}`}>
+      className={`keep-light fixed inset-0 z-[100] grid place-items-center bg-[#FAF6F1] transition-opacity duration-500 ${phase === "hide" ? "opacity-0" : "opacity-100"}`}>
       <div className="flex flex-col items-center">
         <div className="yc-loader-ride">
           <svg width="112" height="112" viewBox="0 0 40 40" aria-hidden="true">

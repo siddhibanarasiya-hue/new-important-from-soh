@@ -23,7 +23,7 @@ export const GiftCardArt = ({ brand, className = "h-28", compact = false }) => {
       </div>
     );
   return (
-    <div className={`relative overflow-hidden rounded-2xl border border-[#172536]/5 ${className}`} style={{ background: t.bg }}>
+    <div className={`keep-light relative overflow-hidden rounded-2xl border border-[#172536]/5 ${className}`} style={{ background: t.bg }}>
       <span className="absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/60" />
       <span className="absolute inset-y-0 left-[12%] w-1.5" style={{ background: t.band }} />
       <div className="relative flex h-full flex-col items-center justify-center px-3 text-center text-[#172536]">

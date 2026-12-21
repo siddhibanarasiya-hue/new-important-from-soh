@@ -18,7 +18,7 @@ const OfferCard = ({ o }) => {
   const { openBuy } = useApp();
   return (
     <div data-testid={`spotlight-offer-${o.key}`} className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-[#E2DDD6] bg-white">
-      <div className="relative h-36 overflow-hidden p-3 sm:h-52 sm:p-6" style={{ background: o.bg }}>
+      <div className="keep-light relative h-36 overflow-hidden p-3 sm:h-52 sm:p-6" style={{ background: o.bg }}>
         <span className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/70" />
         <span className="absolute -bottom-16 left-1/3 h-32 w-32 rounded-full border-[14px] border-white/60" />
         <span className="absolute bottom-0 left-0 top-0 w-1.5" style={{ background: o.accent }} />

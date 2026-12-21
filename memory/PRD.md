@@ -66,3 +66,6 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 - Removed home "How to save on everyday shopping" (Explore) and "Offers with the full math" (OfferCarousel) + navbar Stack & Save link; components deleted
 - First-time sign-up: after OTP verify, users without signup_completed_at fill name, email, age (13-100), gender, referral code (optional) via POST /api/auth/signup; profile page edits age & gender, shows referral code
 - Users who haven't completed sign-up get 403 on all endpoints except /auth/me, /auth/signup, logout; incomplete sessions are dropped on app load. Backend tests updated (48/48), tested iteration_9
+
+## Iteration 11 (Dec 2026)
+- Dark theme: navbar sun/moon toggle (theme-toggle-btn), saved in localStorage yc_theme, applied pre-render in index.html. Implemented as `html.dark` CSS overrides in index.css; `.keep-light` keeps logo pill, receipt, loader, gift card art, spotlight art in original light colors

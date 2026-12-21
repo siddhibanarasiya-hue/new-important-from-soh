@@ -46,7 +46,7 @@ export default function SavingsReceipt() {
       <Chip side="left" icon={Percent} title="Gift card discount" value={`${brand.gc}% off · −${inr(r.discount)}`} testId="receipt-discount-chip" delay={base + 0.45} />
       <Chip side="right" icon={IndianRupee} title="Cashback stacked" value={`+${brand.cb}% · +${inr(r.cashback)}`} testId="receipt-cashback-chip" delay={base + 0.75} />
       <motion.div data-testid="hero-savings-receipt" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: base, duration: 0.6 }}
-        className="receipt-paper relative px-7 py-9 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]">
+        className="receipt-paper keep-light relative px-7 py-9 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]">
         <div className="font-receipt text-[13.5px] leading-relaxed text-[#172536]">
           <div className="text-center">
             <p className="text-xs tracking-[0.3em] text-[#64748B]">YUKTICART · SAVINGS RECEIPT</p>

@@ -92,7 +92,7 @@ export default function HowYuktiCartWorks() {
               <ul className="mt-3 space-y-1.5 text-sm">
                 {ROWS.map(([k, v, c], i) => (
                   <motion.li key={k} className="flex items-center justify-between rounded-lg px-2 py-1" style={{ transformOrigin: "50% 0%" }}
-                    animate={{ opacity: i <= step ? 1 : 0.25, rotateX: i <= step ? 0 : -70, backgroundColor: i === step ? "#FBF1E8" : "rgba(0,0,0,0)" }}
+                    animate={{ opacity: i <= step ? 1 : 0.25, rotateX: i <= step ? 0 : -70, backgroundColor: i === step ? "rgba(247,178,130,0.18)" : "rgba(247,178,130,0)" }}
                     transition={{ duration: 0.45 }}>
                     <span className="text-[#475569]">{k}</span><span className={`font-semibold tabular-nums ${c}`}>{v}</span>
                   </motion.li>

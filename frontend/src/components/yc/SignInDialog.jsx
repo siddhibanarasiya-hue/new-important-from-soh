@@ -41,7 +41,7 @@ export default function SignInDialog() {
     <Dialog open={signInOpen} onOpenChange={(o) => !o && closeSignIn()}>
       <DialogContent data-testid="signin-dialog" className="max-w-md rounded-3xl bg-white p-7">
         <DialogHeader className="items-start text-left">
-          <LogoIcon size={40} />
+          <span className="rounded-full dark:ring-2 dark:ring-white/20"><LogoIcon size={40} /></span>
           <DialogTitle className="pt-3 font-display text-2xl font-bold text-[#172536]">{pending ? "Complete your sign-up" : "Sign in to YuktiCart"}</DialogTitle>
           <DialogDescription className="text-[#64748B]">{pending ? `+91 ${phone} is verified. Tell us a little about you to finish.` : "Use your mobile number. We'll verify it with a one-time code."}</DialogDescription>
         </DialogHeader>
