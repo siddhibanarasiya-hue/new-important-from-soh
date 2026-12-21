@@ -57,3 +57,7 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 - Category tile Finance → Health & Personal Care (/brands?category=Healthcare)
 - How it works: center step coin and orbit icons centered (fixed inline transform overriding translate)
 - Fixed broken PharmEasy image. Tested iteration_7: all pass
+
+## Iteration 9 (Dec 2026)
+- Home Brands: 8 cards, 4 per row x 2 rows (added Swiggy, Croma to SHOWCASE)
+- Hero: removed 3 checkpoint lines, added "How it works" button below search (scrolls to section). Tested iteration_8

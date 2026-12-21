@@ -1,0 +1,14 @@
+{
+  "summary": "Frontend-only check of the home Brands grid, the hero 'How it works' button and the removal of the 3 hero points. Everything requested passes. Brands: brands-showcase-section has exactly 8 showcase cards (amazon, flipkart, myntra, nykaa, ajio, swiggy, croma, emergent). At 1920 and 1024 they sit in 4 columns x 2 rows (same y per row; 1024 ys = 371 x4, 629 x4). At 768 and 390 they are 2 columns x 4 rows. Each card links to /brands/:slug: emergent and croma were clicked and opened the right page. brands-view-all-btn goes to /brands. Hero: the texts 'Every rate shown upfront', 'Stacking rules checked' and '₹0 charged during pre-live' have 0 matches. hero-how-it-works-btn sits 24px below the search form and is left-aligned with it on desktop and on 390px. Clicking it scrolls #how-it-works to top = 96px (desktop) and 95.7px (mobile). No horizontal overflow at 390 (scrollWidth 390). Regression: typing 'myntra' and clicking Find savings opens the All gift cards catalog filtered to Myntra. No console errors or page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [],
+  "action_items": ["Carry-over from iteration 7 (optional): replace the broken pexels image 51929 (IMG.health2) and delete the unused SavingsCalculator.jsx"],
+  "critical_code_review_comments": ["Hero.jsx: the How-it-works button uses scrollIntoView directly, which is fine. Nothing critical in Hero.jsx or BrandsShowcase.jsx."],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Iteration 8: verified the 4x2 brands showcase grid (lg:grid-cols-4, 2 columns below), removal of the hero checkpoints, and hero-how-it-works-btn scrolling to #how-it-works. A splash screen shows for about 1-2s on load, so wait for hero-how-it-works-btn before taking screenshots. Card y offsets of about 4px come from the hover translate."
+}
