@@ -5,8 +5,11 @@ import Navbar from "@/components/yc/Navbar";
 import Hero from "@/components/yc/Hero";
 import RegionHighlight from "@/components/yc/RegionHighlight";
 import GiftCards from "@/components/yc/GiftCards";
+import Explore from "@/components/yc/Explore";
+import OfferCarousel from "@/components/yc/OfferCarousel";
 import StackableBrands from "@/components/yc/StackableBrands";
-import Calculator from "@/components/yc/Calculator";
+import Calculator from "@/components/yc/SavingsCalculator";
+import WalletBanner from "@/components/yc/WalletBanner";
 import HowItWorks from "@/components/yc/HowItWorks";
 import WhyWeBuilt from "@/components/yc/WhyWeBuilt";
 import Reviews from "@/components/yc/Reviews";
@@ -25,8 +28,11 @@ function App() {
         <main>
           <Hero />
           <GiftCards />
+          <Explore />
+          <OfferCarousel />
           <StackableBrands />
           <Calculator />
+          <WalletBanner />
           <HowItWorks />
           <WhyWeBuilt />
           <Reviews />

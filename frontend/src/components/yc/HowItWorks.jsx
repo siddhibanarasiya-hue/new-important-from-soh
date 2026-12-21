@@ -11,8 +11,8 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" data-testid="how-it-works-section" className="scroll-mt-24 bg-white/60 py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2E936A]">How it works</p>
-        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Four simple steps</h2>
+        <p className="overline">How it works</p>
+        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Pay less upfront, get more back later</h2>
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(({ n, t, d, I }) => (
             <li key={n} data-testid={`how-step-${n}`} className="rounded-3xl border border-[#E2DDD6] bg-white p-6">

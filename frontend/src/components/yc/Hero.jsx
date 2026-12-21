@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Search, CheckCircle2 } from "lucide-react";
 import Receipt from "./Receipt";
 import { useApp, regionClass } from "@/context/AppContext";
 
@@ -27,10 +27,10 @@ export default function Hero() {
           <button data-testid="hero-find-savings-button" type="submit"
             className="shrink-0 rounded-full bg-[#F7B282] px-5 py-3 text-sm font-bold text-[#172536] transition-colors hover:bg-[#F2A06A] sm:px-6">Find savings</button>
         </form>
-        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-[#64748B]">
-          <span><b className="text-[#172536]">18</b> brands live in preview</span>
-          <span><b className="text-[#172536]">8</b> shopping categories</span>
-          <span><b className="text-[#172536]">₹0</b> charged during pre-live</span>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#475569]">
+          {["Every rate shown upfront", "Stacking rules checked", "₹0 charged during pre-live"].map((t) => (
+            <span key={t} className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-[#2E936A]" />{t}</span>
+          ))}
         </div>
       </div>
       <div id="region-receipt" className={`${regionClass(region, "receipt")} p-2`}>

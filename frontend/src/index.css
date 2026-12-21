@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&family=Poppins:wght@700&family=Courier+Prime:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -16,7 +16,9 @@ body {
 html { scroll-behavior: smooth; }
 ::selection { background: #F7B282; color: #172536; }
 
-.font-display { font-family: 'Bricolage Grotesque', 'Figtree', sans-serif; }
+.font-display { font-family: 'Outfit', 'Figtree', sans-serif; }
+.font-logo { font-family: 'Poppins', 'Outfit', sans-serif; }
+.overline { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #A0552B; }
 .font-receipt { font-family: 'Courier Prime', 'Roboto Mono', Menlo, monospace; }
 
 .receipt-paper {

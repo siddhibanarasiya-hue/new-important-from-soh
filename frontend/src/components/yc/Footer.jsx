@@ -17,10 +17,16 @@ export default function Footer() {
             <MessageSquarePlus className="h-4 w-4" /> Leave a review
           </button>
         </div>
-        <div className="grid grid-cols-2 gap-3 content-start">
-          {NAV_LINKS.map((l) => <a key={l.id} href={l.href} data-testid={`footer-link-${l.id}`} className={link}>{l.label}</a>)}
-          <button data-testid="footer-link-wallet" onClick={() => setWalletOpen(true)} className={`${link} text-left`}>Wallet</button>
-          {!user && <button data-testid="footer-link-signin" onClick={() => requireAuth(() => {})} className={`${link} text-left`}>Sign in</button>}
+        <div className="grid grid-cols-2 gap-8">
+          <div className="flex flex-col gap-3">
+            <p className="text-sm font-semibold">Explore</p>
+            {NAV_LINKS.map((l) => <a key={l.id} href={l.href} data-testid={`footer-link-${l.id}`} className={link}>{l.label}</a>)}
+          </div>
+          <div className="flex flex-col items-start gap-3">
+            <p className="text-sm font-semibold">Account</p>
+            <button data-testid="footer-link-wallet" onClick={() => setWalletOpen(true)} className={link}>Wallet</button>
+            {!user && <button data-testid="footer-link-signin" onClick={() => requireAuth(() => {})} className={link}>Sign in</button>}
+          </div>
         </div>
         <div>
           <p className="text-sm font-semibold">Support</p>

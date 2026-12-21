@@ -9,7 +9,7 @@ export default function WhyWeBuilt() {
     <section data-testid="why-we-built-section" className="py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2E936A]">Why we built YuktiCart</p>
+          <p className="overline">Why we built YuktiCart</p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Every rupee has a story behind it.</h2>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-[#475569] sm:text-lg">
             <p>A school bag, the weekly groceries, a gift for your mother, a phone you saved months for. Most of what we buy is ordinary, everyday shopping for the people we love, paid for with money we worked hard to earn.</p>

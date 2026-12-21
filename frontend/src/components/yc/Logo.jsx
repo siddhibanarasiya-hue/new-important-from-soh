@@ -1,18 +1,20 @@
 export const LogoIcon = ({ size = 36 }) => (
   <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
     <circle cx="20" cy="20" r="20" fill="#172536" />
-    <path d="M12 9.5 L19.5 17.5 L27 9.5 M19.5 17.5 V20.5" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    <path d="M10.5 20.5 H29 L26.6 26.5 H13 Z" fill="#fff" />
-    <circle cx="15.2" cy="30" r="2.6" fill="#2E936A" />
-    <circle cx="24.6" cy="30" r="2.6" fill="#F7B282" />
+    <g stroke="#fff" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" fill="none">
+      <path d="M11.2 12.4 H13.2 L16.6 25 H27.6" />
+      <path d="M14.9 15.6 Q16.9 21.4 21.3 21.4 Q25.9 21.4 27.3 13.4 H28.9" />
+    </g>
+    <circle cx="17.6" cy="30.2" r="2.3" fill="#2E936A" />
+    <circle cx="23.4" cy="30.2" r="2.3" fill="#F7B282" />
   </svg>
 );
 
-export const Logo = ({ testId = "brand-logo", light = false }) => (
-  <a href="#top" data-testid={testId} className="flex items-center gap-2.5 shrink-0">
-    <LogoIcon />
-    <span className={`font-display text-xl font-extrabold tracking-tight ${light ? "text-white" : "text-[#172536]"}`}>
-      Yukti<span className="text-[#2E936A]">Cart</span>
+export const Logo = ({ testId = "brand-logo", light = false, size = 36 }) => (
+  <a href="#top" data-testid={testId} className="flex shrink-0 items-center gap-2.5">
+    <LogoIcon size={size} />
+    <span className={`font-logo text-[22px] font-bold leading-none tracking-tight ${light ? "text-white" : "text-[#172536]"}`}>
+      Yukti<span className={light ? "text-[#F7B282]" : "text-[#A0552B]"}>Cart</span>
     </span>
   </a>
 );

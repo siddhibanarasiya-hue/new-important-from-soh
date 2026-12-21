@@ -37,7 +37,7 @@ export default function Reviews() {
       <div id="region-reviews" className={`${regionClass(region, "reviews")} mx-auto max-w-7xl px-5 py-2 sm:px-8`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2E936A]">Reviews</p>
+            <p className="overline">Reviews</p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">In Our Shoppers' Words</h2>
           </div>
           <button data-testid="reviews-section-leave-review-btn" onClick={openReview}

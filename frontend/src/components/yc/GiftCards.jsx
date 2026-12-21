@@ -4,7 +4,6 @@ import { BRANDS, CATEGORIES } from "@/data/brands";
 import { useApp, regionClass } from "@/context/AppContext";
 import GiftCardTile from "./GiftCardTile";
 import Ticker from "./Ticker";
-import FeaturedCarousel from "./FeaturedCarousel";
 
 export const CategoryChips = ({ value, onChange, prefix }) => (
   <div className="flex flex-wrap gap-2">
@@ -26,12 +25,16 @@ export default function GiftCards() {
   return (
     <section id="brands" className="scroll-mt-24 py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mb-10"><Ticker /></div>
-        <div id="region-giftcards" className={`${regionClass(region, "giftcards")} p-1`}>
+        <p className="overline">Brands & stores</p>
+        <h2 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Gift card stores and cashback stores, side by side</h2>
+        <p className="mt-3 max-w-2xl text-base text-[#475569]">Each stackable brand's gift card sits right above its cashback store, so you can see both savings together.</p>
+        <div className="mt-10"><Ticker /></div>
+        <button data-testid="ticker-view-all-link" onClick={() => setCatalog({ open: true, query: "" })}
+          className="mt-6 text-sm font-semibold text-[#A0552B] hover:underline">View all {BRANDS.length} brands →</button>
+        <div id="region-giftcards" className={`${regionClass(region, "giftcards")} mt-16 p-1`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2E936A]">Brands</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Discounted Gift Cards</h2>
+              <h3 className="font-display text-2xl font-bold tracking-tight text-[#172536] sm:text-3xl">Discounted Gift Cards</h3>
               <p className="mt-2 text-base text-[#475569]">Pay less than face value at India's favourite stores.</p>
             </div>
             <button data-testid="view-all-gift-cards-btn" onClick={() => setCatalog({ open: true, query: "" })}
@@ -44,7 +47,6 @@ export default function GiftCards() {
             {list.map((b) => <GiftCardTile key={b.slug} brand={b} />)}
           </div>
         </div>
-        <div className="mt-16"><FeaturedCarousel /></div>
       </div>
     </section>
   );
