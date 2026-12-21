@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Search, CheckCircle2 } from "lucide-react";
-import Receipt from "./Receipt";
-import { useApp, regionClass } from "@/context/AppContext";
+import SavingsReceipt from "./SavingsReceipt";
+import { useApp } from "@/context/AppContext";
 
 export default function Hero() {
   const [q, setQ] = useState("");
-  const { setCatalog, region } = useApp();
+  const { setCatalog } = useApp();
   const submit = (e) => { e.preventDefault(); setCatalog({ open: true, query: q.trim() }); };
 
   return (
@@ -15,12 +15,12 @@ export default function Hero() {
       <span aria-hidden className="pointer-events-none absolute left-1/3 -top-40 h-[24rem] w-[24rem] rounded-full bg-[#1E2E4D]/70 blur-[110px]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-36 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-40">
       <div className="yc-rise">
-        <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#F7B282]">Gift cards + cashback, stacked</p>
+        <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#F7B282]">Best savings path, calculated</p>
         <h1 data-testid="hero-tagline" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Don't just pay full price. <span className="relative isolate whitespace-nowrap text-[#F7B282]">Keep what<span className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-[#F7B282]/20" /></span> you earned.
+          Find the best savings path. <span className="relative isolate whitespace-nowrap text-[#F7B282]">Every rupee<span className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-[#F7B282]/20" /></span> matters.
         </h1>
         <p data-testid="hero-subheadline" className="mt-6 max-w-xl text-lg text-slate-300 sm:text-xl">
-          Buy discounted gift cards. Stack cashback on top. See your real price before checkout.
+          YuktiCart compares gift card discounts and cashback, then calculates the path that gives you the highest saving, before you pay.
         </p>
         <p data-testid="hero-emotional-line" className="mt-4 font-display text-lg font-semibold text-white">Built for every rupee you worked hard for.</p>
         <form onSubmit={submit} className="mt-9 flex max-w-xl items-center gap-2 rounded-full border border-white/10 bg-white p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
@@ -37,8 +37,8 @@ export default function Hero() {
           ))}
         </div>
       </div>
-      <div id="region-receipt" className={`${regionClass(region, "receipt")} p-2`}>
-        <Receipt />
+      <div id="region-receipt" className="p-2">
+        <SavingsReceipt />
       </div>
       </div>
     </section>

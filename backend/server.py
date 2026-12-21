@@ -149,12 +149,51 @@ async def verify_otp(body: OtpVerify):
         await seed_wallet(body.phone)
     token = secrets.token_urlsafe(32)
     await db.sessions.insert_one({"token": token, "phone": body.phone, "created_at": now_iso()})
-    return {"token": token, "user": {"phone": body.phone, "is_admin": body.phone in ADMIN_PHONES}}
+    user = await db.users.find_one({"phone": body.phone}, {"_id": 0})
+    return {"token": token, "user": user_out(user)}
+
+
+PROFILE_FIELDS = ("name", "email", "city", "upi_id")
+
+
+def user_out(user):
+    return {"phone": user["phone"], "is_admin": user["phone"] in ADMIN_PHONES,
+            **{k: user.get(k, "") for k in PROFILE_FIELDS}, "created_at": user.get("created_at")}
+
+
+class ProfileIn(BaseModel):
+    name: str = Field(default="", max_length=60)
+    email: str = Field(default="", max_length=120)
+    city: str = Field(default="", max_length=60)
+    upi_id: str = Field(default="", max_length=60)
+
+    @field_validator("email")
+    @classmethod
+    def valid_email(cls, v):
+        v = v.strip()
+        if v and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", v):
+            raise ValueError("Enter a valid email address")
+        return v
+
+    @field_validator("upi_id")
+    @classmethod
+    def valid_upi(cls, v):
+        v = v.strip()
+        if v and not re.fullmatch(r"[\w.\-]{2,}@[a-zA-Z]{2,}", v):
+            raise ValueError("Enter a valid UPI ID, e.g. name@okaxis")
+        return v
 
 
 @api.get("/auth/me")
 async def me(user=Depends(current_user)):
-    return {"phone": user["phone"], "is_admin": user["is_admin"]}
+    return user_out(user)
+
+
+@api.put("/profile")
+async def update_profile(body: ProfileIn, user=Depends(current_user)):
+    data = {k: v.strip() for k, v in body.model_dump().items()}
+    await db.users.update_one({"phone": user["phone"]}, {"$set": {**data, "updated_at": now_iso()}})
+    return user_out({**user, **data})
 
 
 @api.post("/auth/logout")

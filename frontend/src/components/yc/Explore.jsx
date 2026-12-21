@@ -1,5 +1,6 @@
 import { ArrowUpRight, Flame, Coins, Gift, Layers, Store } from "lucide-react";
 import { BRANDS, CATEGORIES, calc, inr } from "@/data/brands";
+import { useNavigate } from "react-router-dom";
 import { useApp } from "@/context/AppContext";
 import { BrandMark } from "./Logo";
 
@@ -18,6 +19,7 @@ const Tile = ({ testId, icon: I, title, text, onClick, tint }) => (
 
 export default function Explore() {
   const { setCatalog } = useApp();
+  const navigate = useNavigate();
   const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   const count = (c) => BRANDS.filter((b) => b.category === c).length;
 
@@ -46,8 +48,8 @@ export default function Explore() {
             </div>
           </button>
           <Tile testId="explore-earn-cashback" icon={Coins} title="Earn cashback" text="Shop via YuktiCart and track money back in your Wallet." onClick={() => jump("calculator")} tint="#FFFFFF" />
-          <Tile testId="explore-gift-cards" icon={Gift} title="Discounted gift cards" text="Pay less than face value, instantly." onClick={() => jump("stores")} tint="#E8F5EF" />
-          <Tile testId="explore-stack-save" icon={Layers} title="Stack & save double" text="Gift card plus cashback where the store allows." onClick={() => jump("stack-save")} tint="#FFF4EA" />
+          <Tile testId="explore-gift-cards" icon={Gift} title="Discounted gift cards" text="Pay less than face value, instantly." onClick={() => navigate("/brands")} tint="#E8F5EF" />
+          <Tile testId="explore-stack-save" icon={Layers} title="Stack & save double" text="Gift card plus cashback where the store allows." onClick={() => jump("offers")} tint="#FFF4EA" />
           <Tile testId="explore-all-brands" icon={Store} title="All brands A–Z" text={`Every store on YuktiCart, ${BRANDS.length} so far.`} onClick={() => setCatalog({ open: true, query: "" })} tint="#FFFFFF" />
         </div>
         <div className="mt-5 flex flex-wrap gap-2">

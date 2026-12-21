@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { BRANDS } from "@/data/brands";
-import { CategoryChips } from "@/components/yc/GiftCards";
+import { CategoryChips } from "@/components/yc/CategoryChips";
 import { BrandCard } from "@/components/yc/BrandsShowcase";
 
 export default function BrandsPage() {

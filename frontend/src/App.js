@@ -6,12 +6,14 @@ import Navbar from "@/components/yc/Navbar";
 import Footer from "@/components/yc/Footer";
 import CatalogDialog from "@/components/yc/CatalogDialog";
 import BuyModal from "@/components/yc/BuyModal";
-import WalletDrawer from "@/components/yc/WalletDrawer";
+import Loader from "@/components/yc/Loader";
 import ReviewDialog from "@/components/yc/ReviewDialog";
 import SignInDialog from "@/components/yc/SignInDialog";
 import Home from "@/pages/Home";
 import BrandsPage from "@/pages/BrandsPage";
 import BrandPage from "@/pages/BrandPage";
+import WalletPage from "@/pages/WalletPage";
+import ProfilePage from "@/pages/ProfilePage";
 
 function App() {
   return (
@@ -23,14 +25,16 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/brands" element={<BrandsPage />} />
             <Route path="/brands/:slug" element={<BrandPage />} />
+            <Route path="/wallet" element={<WalletPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
           </Routes>
           <Footer />
           <CatalogDialog />
           <BuyModal />
-          <WalletDrawer />
           <ReviewDialog />
           <SignInDialog />
           <Toaster position="top-center" richColors />
+          <Loader />
         </div>
       </AppProvider>
     </BrowserRouter>

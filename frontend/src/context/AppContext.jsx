@@ -59,7 +59,7 @@ export function AppProvider({ children }) {
   };
 
   const value = {
-    user, signInOpen, closeSignIn, completeSignIn, signOut, requireAuth,
+    user, setUser, signInOpen, closeSignIn, completeSignIn, signOut, requireAuth,
     reviewOpen, setReviewOpen, openReview,
     buy, setBuy, openBuy,
     walletOpen, setWalletOpen, walletVersion, bumpWallet,

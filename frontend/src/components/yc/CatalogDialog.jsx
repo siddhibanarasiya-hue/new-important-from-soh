@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { BRANDS } from "@/data/brands";
 import { useApp } from "@/context/AppContext";
-import { CategoryChips } from "./GiftCards";
+import { CategoryChips } from "./CategoryChips";
 import GiftCardTile from "./GiftCardTile";
 
 export default function CatalogDialog() {
