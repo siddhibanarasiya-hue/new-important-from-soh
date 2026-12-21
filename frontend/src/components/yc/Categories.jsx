@@ -1,0 +1,44 @@
+import { Link } from "react-router-dom";
+import { Heart, Sparkles, Shirt, Landmark, ShoppingBasket, Laptop, CreditCard, ArrowUpRight } from "lucide-react";
+import { BRANDS, MOST_LOVED } from "@/data/brands";
+
+const count = (c) => BRANDS.filter((b) => b.category === c).length;
+
+const TILES = [
+  { key: "most-loved", name: "Most Loved", sub: "Top picks shoppers save on most", n: MOST_LOVED.length, I: Heart, bg: "#172536", dark: true, to: "/brands?category=Most%20Loved", wide: true },
+  { key: "beauty", name: "Beauty", sub: "Skincare, makeup & more", n: count("Beauty"), I: Sparkles, bg: "#FBF1E8", to: "/brands?category=Beauty" },
+  { key: "fashion", name: "Fashion", sub: "Clothes, shoes & accessories", n: count("Fashion"), I: Shirt, bg: "#EEF6F1", to: "/brands?category=Fashion" },
+  { key: "finance", name: "Finance", sub: "Pay, wallets & vouchers", n: count("Finance"), I: Landmark, bg: "#F1F3F6", to: "/brands?category=Finance" },
+  { key: "grocery", name: "Grocery", sub: "Daily needs, delivered", n: count("Groceries"), I: ShoppingBasket, bg: "#EEF6F1", to: "/brands?category=Groceries" },
+  { key: "electronics", name: "Electronics", sub: "Phones, laptops & appliances", n: count("Electronics"), I: Laptop, bg: "#FBF1E8", to: "/brands?category=Electronics" },
+  { key: "finance-credit-cards", name: "Finance & Credit Cards", sub: "Card offers like SBI Cashback & Zet", n: count("Finance") + 2, I: CreditCard, bg: "#F1F3F6", to: "/brands?category=Finance&cards=1" },
+];
+
+export default function Categories() {
+  return (
+    <section id="categories" data-testid="categories-section" className="scroll-mt-24 pb-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <p className="overline">Categories</p>
+        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Shop by category</h2>
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
+          {TILES.map(({ key, name, sub, n, I, bg, dark, to, wide }) => (
+            <Link key={key} to={to} data-testid={`category-tile-${key}`}
+              className={`group relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-3xl border p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(23,37,54,0.3)] sm:min-h-[168px] sm:rounded-[2rem] sm:p-6 ${wide ? "col-span-2" : ""} ${dark ? "border-transparent text-white" : "border-[#E2DDD6] text-[#172536]"}`}
+              style={{ background: bg }}>
+              <span className={`absolute -right-8 -top-10 h-32 w-32 rounded-full ${dark ? "bg-white/5" : "bg-white/70"}`} />
+              <div className="relative flex items-start justify-between">
+                <span className={`grid h-10 w-10 place-items-center rounded-2xl sm:h-12 sm:w-12 ${dark ? "bg-[#F7B282] text-[#172536]" : "bg-white text-[#172536]"}`}><I className="h-5 w-5 sm:h-6 sm:w-6" /></span>
+                <ArrowUpRight className={`h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${dark ? "text-slate-300" : "text-[#64748B]"}`} />
+              </div>
+              <div className="relative mt-4">
+                <p className="font-display text-base font-bold leading-tight sm:text-2xl">{name}</p>
+                <p className={`mt-1 text-[11px] sm:text-sm ${dark ? "text-slate-300" : "text-[#475569]"}`}>{sub}</p>
+                <p className={`mt-2 text-[11px] font-semibold sm:text-xs ${dark ? "text-[#F7B282]" : "text-[#2E936A]"}`}>{n} {n === 1 ? "offer" : "offers"}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

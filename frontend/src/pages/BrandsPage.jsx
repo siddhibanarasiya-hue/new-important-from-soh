@@ -1,17 +1,21 @@
 import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
-import { BRANDS } from "@/data/brands";
+import { useSearchParams } from "react-router-dom";
+import { Search, CreditCard } from "lucide-react";
+import { BRANDS, CATEGORIES, MOST_LOVED } from "@/data/brands";
 import { CategoryChips } from "@/components/yc/CategoryChips";
 import { BrandCard } from "@/components/yc/BrandsShowcase";
 import BackButton from "@/components/yc/BackButton";
 
 export default function BrandsPage() {
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState("All");
+  const [params] = useSearchParams();
+  const initial = params.get("category");
+  const [cat, setCat] = useState(initial === "Most Loved" || CATEGORIES.includes(initial) ? initial : "All");
+  const showCards = params.get("cards") === "1" && cat === "Finance";
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const term = q.trim().toLowerCase();
-  const list = BRANDS.filter((b) => (cat === "All" || b.category === cat) && (!term || `${b.name} ${b.category}`.toLowerCase().includes(term)))
+  const list = BRANDS.filter((b) => (cat === "All" || (cat === "Most Loved" ? MOST_LOVED.includes(b.slug) : b.category === cat)) && (!term || `${b.name} ${b.category}`.toLowerCase().includes(term)))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
@@ -25,7 +29,18 @@ export default function BrandsPage() {
         <input data-testid="brands-page-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search brands or categories"
           className="flex-1 bg-transparent text-sm text-[#172536] outline-none" />
       </div>
-      <div className="mt-6"><CategoryChips value={cat} onChange={setCat} prefix="brands-page" /></div>
+      <div className="mt-6"><CategoryChips value={cat} onChange={setCat} prefix="brands-page" extra={["Most Loved"]} /></div>
+      {showCards && (
+        <div data-testid="brands-page-card-offers" className="mt-8 grid gap-3 sm:grid-cols-2">
+          {[["SBI Cashback Card", "₹1,200 cashback"], ["Zet FD-based Credit Card", "Flat ₹2,500 cashback on FD funding above ₹50,000"]].map(([n, o]) => (
+            <div key={n} className="flex items-center gap-3 rounded-3xl border border-[#E2DDD6] bg-white p-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#EEF6F1] text-[#2E936A]"><CreditCard className="h-5 w-5" /></span>
+              <div className="min-w-0 flex-1"><p className="font-semibold text-[#172536]">{n}</p><p className="text-xs text-[#475569] sm:text-sm">{o}</p></div>
+              <span className="shrink-0 rounded-full bg-[#F7B282]/40 px-2.5 py-1 text-[10px] font-semibold text-[#172536] sm:text-xs">Going live soon</span>
+            </div>
+          ))}
+        </div>
+      )}
       {list.length ? (
         <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-3">
           {list.map((b) => <BrandCard key={b.slug} b={b} prefix="brands-page" />)}

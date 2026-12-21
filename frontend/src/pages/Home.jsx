@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Hero from "@/components/yc/Hero";
 import SpotlightCarousel from "@/components/yc/SpotlightCarousel";
+import Categories from "@/components/yc/Categories";
 import BrandsShowcase from "@/components/yc/BrandsShowcase";
 import HowYuktiCartWorks from "@/components/yc/HowYuktiCartWorks";
 import Explore from "@/components/yc/Explore";
@@ -23,6 +24,7 @@ export default function Home() {
     <main>
       <Hero />
       <SpotlightCarousel />
+      <Categories />
       <BrandsShowcase />
       <HowYuktiCartWorks />
       <Explore />

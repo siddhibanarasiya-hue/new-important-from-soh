@@ -43,6 +43,8 @@ export const CATEGORY_RATES = {
 export const trackingTime = (slug) => (slug === "amazon" ? "58 hours" : "5 minutes");
 export const CONFIRMATION_DAYS = 45;
 
+export const MOST_LOVED = ["amazon", "flipkart", "myntra", "nykaa", "swiggy", "bigbasket", "croma", "emergent"];
+
 export const SHOWCASE = ["amazon", "flipkart", "myntra", "nykaa", "ajio", "emergent"];
 
 export const brandBySlug = (slug) => BRANDS.find((x) => x.slug === slug);
