@@ -12,10 +12,10 @@ const STEPS = [
 
 const ROWS = [
   ["Store · Flipkart", "₹5,000 order", ""],
-  ["Gift card (3% off)", "− ₹150", "text-[#2E936A]"],
+  ["Gift card (5% off)", "− ₹250", "text-[#2E936A]"],
   ["Order tracked via YuktiCart", "✓", "text-[#2E936A]"],
-  ["Cashback 5% · pending → confirmed", "− ₹243", "text-[#2E936A]"],
-  ["Withdrawn to UPI", "₹243", "text-[#172536]"],
+  ["Cashback 3% · pending → confirmed", "− ₹143", "text-[#2E936A]"],
+  ["Withdrawn to UPI", "₹143", "text-[#172536]"],
 ];
 
 const POS = [[50, 8], [89.94, 37.02], [74.69, 83.98], [25.31, 83.98], [10.06, 37.02]];
@@ -33,7 +33,7 @@ export default function HowYuktiCartWorks() {
 
   const S = STEPS[step];
   return (
-    <section id="how-it-works" data-testid="how-it-works-section" className="scroll-mt-24 py-24">
+    <section id="how-it-works" data-testid="how-it-works-section" className="scroll-mt-24 overflow-hidden py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="overline">How YuktiCart works</p>
@@ -100,7 +100,7 @@ export default function HowYuktiCartWorks() {
               </ul>
               <div className="mt-3 flex items-center justify-between border-t border-dashed border-[#E2DDD6] pt-3">
                 <span className="text-sm font-medium text-[#172536]">Total saved</span>
-                <span data-testid="how-receipt-total" className="font-display text-xl font-bold text-[#172536]">{step >= 3 ? "₹393" : step >= 1 ? "₹150" : "₹0"}</span>
+                <span data-testid="how-receipt-total" className="font-display text-xl font-bold text-[#172536]">{step >= 3 ? "₹393" : step >= 1 ? "₹250" : "₹0"}</span>
               </div>
             </div>
           </div>

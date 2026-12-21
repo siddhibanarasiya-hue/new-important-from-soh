@@ -1,0 +1,33 @@
+{
+  "summary": "Frontend-only Playwright test (1920 desktop + 390 mobile) of the new Spotlight carousel, Brands showcase, /brands and /brands/:slug pages, the orbit 'How YuktiCart works', the review marquee, navbar routing, plus regression. Everything requested passed. 1) Home section order is exactly hero(#top) -> #spotlight -> #brands -> #how-it-works -> explore -> #stores -> #offers -> #stack-save -> #calculator -> wallet-banner -> why-we-built -> #reviews -> footer. 2) Spotlight: the 6 offers are in order (emergent, sbi, timesprime, zet, swiggy, myntra) and the copy matches the request (100% / ₹1,200 / ₹400 / Flat ₹2,500 on FD funding above ₹50,000 / Swiggy 11% / Myntra 13%). Next and prev slide and loop. spotlight-buy-swiggy opens the buy modal at Swiggy ₹2,000. spotlight-view-emergent goes to /brands/emergent and shows the spotlight note. 3) The showcase has 6 cards with the right /brands/{slug} hrefs. AJIO opens its page scrolled to the top. View all goes to /brands. 4) /brands: 22 cards. Search 'nyk' shows only Nykaa, 'zzzz' shows the empty state, and the Fashion chip shows AJIO and Myntra. Cards open the brand page. 5) Brand page: Myntra rows are correct (500->460/+23/63 ... 5000->4600/+230/630). AJIO (not stackable) shows '—' for cashback. brand-page-buy-5000 opens the modal at ₹5,000 and brand-page-buy-btn opens it too. Back goes to /brands. timesprime shows its spotlight note. An unknown slug shows brand-not-found. 6) How it works: clicking steps 1-5 shows the right titles and totals ₹0/₹150/₹150/₹393/₹393. Hovering pauses autoplay; after mouse-out it moves on within about 3.2s. All 5 step buttons can be clicked despite the 3D transforms. 7) Reviews: the yc-ticker marquee is 120s with 16 cards, moves, and pauses on hover (animationPlayState paused). Leave a review opens sign-in when logged out. 8) Navbar: from /brands/myntra, Calculator goes to /#calculator and scrolls to it. From /brands, Brands goes to /#brands. The logo goes to /. 9) Regression: buy modal -> save interest -> demo OTP sign-in -> toast -> Nykaa ₹2,000 shows in Wallet Saved (then removed). Calculator Myntra 10000 -> 800/460/1,260/8,740. No page errors. The earlier mobile hamburger overflow is fixed. One new issue: horizontal overflow on mobile caused by the orbit.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "HowYuktiCartWorks orbit (mobile 390px)", "issue": "At 390px document.scrollWidth is 424, so the page scrolls sideways by about 34px. Cause: the rotating .yc-orbit square (its rotated bounding box reaches right=414), the tilted orbit wrapper and how-step-2 (at left 89.94%, right=394) go past the viewport, and #how-it-works has no overflow clipping. Fix: add overflow-x-hidden (or overflow-hidden) to the #how-it-works section or the circle wrapper, or add some inner padding / shrink max-w on mobile.", "selector": "[data-testid='how-it-works-circle']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Spotlight carousel desktop", "issues": ["The prev/next arrows (-left-4/-right-4) sit over the edge of the first and last visible cards, partly covering the card border. Optional: move them a bit further out or add more px padding."]},
+      {"screen": "Spotlight Emergent / TimesPrime cards", "issues": ["These cards show the 'Going live soon' badge, but their brand pages have a working Buy Gift Card button. The two messages disagree slightly. Optional."]},
+      {"screen": "How it works receipt vs hero receipt", "issues": ["The How-it-works sample receipt uses Flipkart at 3% gift card + 5% cashback, while the hero receipt and the data use Flipkart at 5% gift card + 3% cashback. Both totals happen to be ₹393, but the rates swap places for the same store. It is labelled 'sample rates', but consider matching data/brands.js."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Stop the mobile horizontal overflow from the how-it-works orbit (add overflow-x-hidden to #how-it-works or its circle wrapper)",
+    "Optional: line up the Flipkart rates in the How-it-works sample receipt with brand data (5% gift card / 3% cashback)",
+    "Optional: move the spotlight arrows off the card edges"
+  ],
+  "critical_code_review_comments": [
+    "Navbar NAV_LINKS use plain <a href='/#x'>, so every click from /brands does a full page reload instead of a SPA navigation. It works, but it reloads the app and refetches reviews. Consider Link with a hash, or navigate('/#x').",
+    "Home hash scroll uses a fixed 300ms timeout. That is fine now, but can miss on slow loads.",
+    "Reviews marquee duplicates items to at least 8 and then doubles them, so the same review card id is rendered several times. Keys are made unique by index, but data-testid review-card-{id} is duplicated (16 nodes), which makes tests ambiguous.",
+    "SpotlightCarousel autoplays every 5s and only pauses on mouse hover. On touch devices it never pauses while the user reads. Minor."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested (frontend only)", "frontend": "~97% (all requested flows pass; one mobile overflow layout bug)"},
+  "seed_data_creation": "Signed in as shopper 9678204630 (new number, created by OTP sign-in). Saved the Nykaa ₹2,000 pick and then removed it through wallet-remove. No reviews or claims were created.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Spotlight: to find visible cards, compare card rects with the '#spotlight .relative.mt-10' container. Hover spotlight-next to pause autoplay. how-step-N buttons are 3D transformed but clicks work (force=True is fine). Reviews marquee track: '[data-testid=reviews-grid] .yc-ticker-track'. Nav links do full reloads to /#id. Demo OTP is read from signin-demo-otp text."
+}

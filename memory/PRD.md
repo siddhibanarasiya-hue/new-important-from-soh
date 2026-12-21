@@ -25,6 +25,12 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 - Dark navy hero background only; Brand Spotlight section (Emergent × YuktiCart, SBI Cashback Card × Emergent partner cards marked Coming soon + top 4 stacked deals); Explore retitled "How to save on"; order: Hero → Spotlight → How to save on → Brands & stores
 - Gift card art + brand marks switched to soft mint/peach/grey tints (placeholders until real brand cards)
 
+## Iteration 4 (Dec 2026)
+- Routing added: / (home), /brands (all brands, search + categories), /brands/:slug (brand page with values table, buy, similar brands)
+- Home order: Hero → Brand Spotlight carousel (6 offers: Emergent 100%, SBI Cashback ₹1,200, TimesPrime ₹400, Zet FD card flat ₹2,500 on FD > ₹50k, Swiggy, Myntra; arrows both sides) → Brands (6 cards + View all) → How YuktiCart works (tilted orbit animation copied from reference, per user request) → Explore → Stores ticker/grid → Offers → Stackable → Calculator → Wallet → Why → Reviews marquee → Footer
+- Brands added: Amazon, Emergent, TimesPrime, VZY (sample rates). SBI/Zet offers are display-only (Going live soon)
+- Tested iteration_3: all flows pass; mobile overflow fixed
+
 ## Backlog
 - P1: Real SMS OTP provider; live Pine Labs issuance + payment when available
 - P2: Session expiry; real cashback tracking feed; brand logos instead of initials

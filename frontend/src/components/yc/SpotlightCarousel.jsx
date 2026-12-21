@@ -6,9 +6,9 @@ import { brandBySlug } from "@/data/brands";
 import { useApp } from "@/context/AppContext";
 
 const OFFERS = [
-  { key: "emergent", partner: "Emergent", value: "100%", unit: "cashback", line: "On Emergent, when you go via YuktiCart", tag: "Partner offer", I: Sparkles, bg: "#EEF6F1", accent: "#2E936A", link: "/brands/emergent" },
+  { key: "emergent", partner: "Emergent", value: "100%", unit: "cashback", line: "On Emergent, when you go via YuktiCart", tag: "Partner offer", I: Sparkles, bg: "#EEF6F1", accent: "#2E936A", link: "/brands/emergent", buy: "emergent" },
   { key: "sbi", partner: "SBI Cashback Card", value: "₹1,200", unit: "cashback", line: "When you get and use an SBI Cashback Card", tag: "Card offer", I: CreditCard, bg: "#FBF1E8", accent: "#F7B282" },
-  { key: "timesprime", partner: "TimesPrime", value: "₹400", unit: "cashback", line: "On a TimesPrime membership", tag: "Membership", I: Crown, bg: "#F1F3F6", accent: "#172536", link: "/brands/timesprime" },
+  { key: "timesprime", partner: "TimesPrime", value: "₹400", unit: "cashback", line: "On a TimesPrime membership", tag: "Membership", I: Crown, bg: "#F1F3F6", accent: "#172536", link: "/brands/timesprime", buy: "timesprime" },
   { key: "zet", partner: "Zet FD-based Credit Card", value: "Flat ₹2,500", unit: "cashback", line: "On FD funding above ₹50,000", tag: "Card offer", I: Landmark, bg: "#EEF6F1", accent: "#2E936A" },
   { key: "swiggy", partner: "Swiggy", value: "11%", unit: "saved", line: "6% off gift card + 5% cashback, stacked", tag: "Stackable", I: UtensilsCrossed, bg: "#FBF1E8", accent: "#F7B282", buy: "swiggy", link: "/brands/swiggy" },
   { key: "myntra", partner: "Myntra", value: "13%", unit: "saved", line: "8% off gift card + 5% cashback, stacked", tag: "Stackable", I: Shirt, bg: "#F1F3F6", accent: "#172536", buy: "myntra", link: "/brands/myntra" },
@@ -38,7 +38,7 @@ const OfferCard = ({ o }) => {
           {o.link ? <Link to={o.link} data-testid={`spotlight-view-${o.key}`} className="text-sm font-semibold text-[#172536] hover:underline">View offer →</Link>
             : <span className="text-xs text-[#64748B]">Terms shared at launch</span>}
           {o.buy ? (
-            <button data-testid={`spotlight-buy-${o.key}`} onClick={() => openBuy(brandBySlug(o.buy), 2000)}
+            <button data-testid={`spotlight-buy-${o.key}`} onClick={() => openBuy(brandBySlug(o.buy))}
               className="rounded-full bg-[#172536] px-4 py-2 text-sm font-semibold text-white hover:bg-[#22364d]">Buy Gift Card</button>
           ) : <span className="rounded-full bg-[#F7B282]/40 px-3 py-1.5 text-xs font-semibold text-[#172536]">Going live soon</span>}
         </div>
@@ -64,14 +64,14 @@ export default function SpotlightCarousel() {
         <p className="overline">Brand Spotlight</p>
         <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Top deals right now</h2>
         <p className="mt-3 max-w-2xl text-base text-[#475569]">Partner offers and the biggest stacked savings, in one place.</p>
-        <div className="relative mt-10 sm:px-8" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <button data-testid="spotlight-prev" onClick={() => emb?.scrollPrev()} className={`${arrow} -left-2 sm:-left-4`} aria-label="Previous offer"><ChevronLeft className="h-5 w-5" /></button>
+        <div className="relative mt-10 sm:px-14" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          <button data-testid="spotlight-prev" onClick={() => emb?.scrollPrev()} className={`${arrow} -left-2 sm:left-0`} aria-label="Previous offer"><ChevronLeft className="h-5 w-5" /></button>
           <Carousel setApi={setEmb} opts={{ loop: true, align: "start", duration: 30 }}>
             <CarouselContent className="-ml-6">
               {OFFERS.map((o) => <CarouselItem key={o.key} className="basis-[88%] pl-6 md:basis-1/2 lg:basis-1/3"><OfferCard o={o} /></CarouselItem>)}
             </CarouselContent>
           </Carousel>
-          <button data-testid="spotlight-next" onClick={() => emb?.scrollNext()} className={`${arrow} -right-2 sm:-right-4`} aria-label="Next offer"><ChevronRight className="h-5 w-5" /></button>
+          <button data-testid="spotlight-next" onClick={() => emb?.scrollNext()} className={`${arrow} -right-2 sm:right-0`} aria-label="Next offer"><ChevronRight className="h-5 w-5" /></button>
         </div>
       </div>
     </section>
