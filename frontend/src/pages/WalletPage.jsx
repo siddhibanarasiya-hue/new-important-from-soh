@@ -6,6 +6,7 @@ import { api, errMsg } from "@/lib/api";
 import { inr } from "@/data/brands";
 import { useApp } from "@/context/AppContext";
 import OrderClaimForm from "@/components/yc/OrderClaimForm";
+import GiftCardOrders from "@/components/yc/GiftCardOrders";
 
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
@@ -84,6 +85,7 @@ export default function WalletPage() {
           </div>
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
             <div className="space-y-6">
+              <GiftCardOrders orders={w.giftcard_orders} />
               <Panel title="Cashback activity" testId="wallet-cashback-panel">
                 <div className="mb-3 flex items-center gap-2 text-xs text-[#64748B]">
                   <span className="rounded-full bg-[#F7B282]/40 px-2 py-0.5 font-semibold text-[#172536]">Pending</span><ArrowRight className="h-3 w-3" />

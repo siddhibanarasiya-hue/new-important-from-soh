@@ -34,6 +34,7 @@ INDEXES: dict[str, list[IndexModel]] = {
     ],
     "wallet_selections": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
     "wallet_cashback": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
+    "giftcard_orders": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
     "order_claims": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
 }
 
@@ -121,6 +122,24 @@ async def request_otp(body: OtpRequest):
     otp = f"{secrets.randbelow(10000):04d}"
     await db.otps.update_one({"phone": body.phone}, {"$set": {"otp": otp, "attempts": 0, "created_at": now_iso()}}, upsert=True)
     return {"phone": body.phone, "demo_otp": otp}
+
+
+def card_code():
+    return " ".join(f"{secrets.randbelow(10000):04d}" for _ in range(4))
+
+
+async def seed_giftcard_orders(phone: str):
+    now = datetime.now(timezone.utc)
+    orders = [
+        {"brand": "Myntra", "face_value": 2000, "paid": 1840, "discount_pct": 8, "cashback": 92, "status": "Delivered",
+         "card_number": card_code(), "pin": f"{secrets.randbelow(1000000):06d}", "valid_till": (now + timedelta(days=365)).date().isoformat()},
+        {"brand": "Nykaa", "face_value": 1000, "paid": 930, "discount_pct": 7, "cashback": 47, "status": "Issuing at launch",
+         "card_number": None, "pin": None, "valid_till": None},
+    ]
+    await db.giftcard_orders.insert_many([{**o, "id": str(uuid.uuid4()), "order_ref": f"YC-GC-{secrets.randbelow(900000) + 100000}",
+                                           "user_phone": phone, "preview": True, "created_at": (now - timedelta(days=i + 1)).isoformat()}
+                                          for i, o in enumerate(orders)])
+    await db.users.update_one({"phone": phone}, {"$set": {"gc_seeded": True}})
 
 
 async def seed_wallet(phone: str):
@@ -270,10 +289,13 @@ async def wallet(user=Depends(current_user)):
     cashback = await db.wallet_cashback.find(q, proj).sort("created_at", -1).to_list(200)
     selections = await db.wallet_selections.find(q, proj).sort("created_at", -1).to_list(200)
     claims = await db.order_claims.find(q, proj).sort("created_at", -1).to_list(200)
+    if not user.get("gc_seeded"):
+        await seed_giftcard_orders(user["phone"])
+    orders = await db.giftcard_orders.find(q, proj).sort("created_at", -1).to_list(200)
     pending = sum(c["amount"] for c in cashback if c["status"] == "Pending")
     confirmed = sum(c["amount"] for c in cashback if c["status"] == "Confirmed")
     return {"pending_total": round(pending, 2), "confirmed_total": round(confirmed, 2),
-            "cashback": cashback, "selections": selections, "order_claims": claims}
+            "cashback": cashback, "selections": selections, "order_claims": claims, "giftcard_orders": orders}
 
 
 @api.post("/wallet/selections")

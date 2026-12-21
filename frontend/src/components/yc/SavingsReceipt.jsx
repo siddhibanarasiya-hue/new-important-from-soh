@@ -82,7 +82,7 @@ export default function SavingsReceipt() {
         </div>
         <motion.div data-testid="receipt-stamp" aria-label={`Saved ${inr(r.saved)}`}
           initial={{ opacity: 0, scale: 2.2, rotate: -30 }} animate={{ opacity: 0.85, scale: 1, rotate: -14 }} transition={{ delay: base + 1.25, type: "spring", stiffness: 260, damping: 14 }}
-          className="pointer-events-none absolute right-3 top-[66%] grid h-20 w-20 bg-white/40 place-items-center rounded-full border-[3px] border-double border-[#2E936A] text-center font-receipt text-[#2E936A]">
+          className="pointer-events-none absolute right-3 top-[66%] grid h-20 w-20 bg-white/40 place-items-center rounded-full border-[3px] border-double border-[#A0552B] text-center font-receipt text-[#A0552B]">
           <div className="leading-tight">
             <p className="text-[9px] font-bold tracking-[0.2em]">YUKTICART</p>
             <p className="text-base font-bold">SAVED</p>
