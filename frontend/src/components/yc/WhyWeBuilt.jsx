@@ -1,3 +1,4 @@
+import { IMG } from "@/data/images";
 const POINTS = [
   { t: "No ten tabs", d: "Gift card price, cashback and final cost on one screen." },
   { t: "No expired codes", d: "Gift cards are value you already hold, not a code that may fail." },
@@ -17,7 +18,10 @@ export default function WhyWeBuilt() {
             <p className="font-semibold text-[#172536]">YuktiCart puts the smart way in one place: a discounted gift card, cashback on top, and your real price shown clearly before you pay.</p>
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-2 self-center sm:gap-4 lg:grid-cols-1">
+        <div className="space-y-3 self-center sm:space-y-4">
+          <img data-testid="why-we-built-image" src={IMG.family2} alt="A family shopping together at a market" loading="lazy"
+            className="h-48 w-full rounded-3xl object-cover object-[center_15%] sm:h-64 sm:rounded-[2rem]" />
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-1">
           {POINTS.map((p, i) => (
             <div key={p.t} data-testid={`why-point-${i}`} className="flex flex-col gap-2 rounded-2xl border border-[#E2DDD6] bg-white p-3 sm:rounded-3xl sm:p-5 lg:flex-row lg:gap-4">
               <span className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ background: i === 1 ? "#F7B282" : "#2E936A" }} />
@@ -27,6 +31,7 @@ export default function WhyWeBuilt() {
               </div>
             </div>
           ))}
+        </div>
         </div>
       </div>
     </section>

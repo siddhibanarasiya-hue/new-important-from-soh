@@ -1,3 +1,4 @@
+import { brandImage } from "@/data/images";
 const TINTS = [
   { bg: "#EEF6F1", band: "#BFE0CF" },
   { bg: "#FBF1E8", band: "#F3D2B8" },
@@ -8,6 +9,19 @@ export const tintFor = (brand) => TINTS[[...brand.slug].reduce((a, c) => a + c.c
 
 export const GiftCardArt = ({ brand, className = "h-28", compact = false }) => {
   const t = tintFor(brand);
+  if (!compact)
+    return (
+      <div data-testid={`giftcard-art-${brand.slug}`} className={`relative overflow-hidden rounded-2xl bg-[#172536] ${className}`}>
+        <img src={brandImage(brand.slug)} alt={`${brand.name} shopping`} loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <span className="absolute inset-0 bg-gradient-to-t from-[#172536]/85 via-[#172536]/35 to-transparent" />
+        <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: t.band }} />
+        <div className="absolute inset-x-0 bottom-0 px-3 pb-2.5 text-white sm:px-4 sm:pb-3">
+          <p className="font-display text-base font-bold leading-none tracking-tight sm:text-xl">{brand.name}</p>
+          <p className="mt-1 text-[8px] font-semibold tracking-[0.25em] text-white/80 sm:text-[10px] sm:tracking-[0.3em]">GIFT CARD</p>
+        </div>
+      </div>
+    );
   return (
     <div className={`relative overflow-hidden rounded-2xl border border-[#172536]/5 ${className}`} style={{ background: t.bg }}>
       <span className="absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/60" />
