@@ -11,7 +11,7 @@ import ReviewDialog from "@/components/yc/ReviewDialog";
 import SignInDialog from "@/components/yc/SignInDialog";
 import Home from "@/pages/Home";
 import BrandsPage from "@/pages/BrandsPage";
-import BrandPage from "@/pages/BrandPage";
+import StorePage from "@/pages/StorePage";
 import WalletPage from "@/pages/WalletPage";
 import ProfilePage from "@/pages/ProfilePage";
 
@@ -24,7 +24,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/brands" element={<BrandsPage />} />
-            <Route path="/brands/:slug" element={<BrandPage />} />
+            <Route path="/brands/:slug" element={<StorePage />} />
             <Route path="/wallet" element={<WalletPage />} />
             <Route path="/profile" element={<ProfilePage />} />
           </Routes>

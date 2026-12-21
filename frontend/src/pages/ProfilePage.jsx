@@ -4,6 +4,7 @@ import { UserRound, LogOut, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "@/lib/api";
 import { useApp } from "@/context/AppContext";
+import BackButton from "@/components/yc/BackButton";
 
 const FIELDS = [
   { k: "name", label: "Full name", ph: "Your name", type: "text" },
@@ -40,8 +41,9 @@ export default function ProfilePage() {
 
   const initials = (user.name || "Y C").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   return (
-    <main data-testid="profile-page" className="mx-auto max-w-4xl px-5 pb-24 pt-32 sm:px-8">
-      <p className="overline">Profile</p>
+    <main data-testid="profile-page" className="mx-auto max-w-4xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
+      <BackButton />
+      <p className="overline mt-6">Profile</p>
       <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#172536] sm:text-5xl">Your details</h1>
       <div className="mt-8 grid gap-6 md:grid-cols-[0.8fr_1.2fr]">
         <aside className="h-fit rounded-[2rem] bg-[#172536] p-6 text-white">

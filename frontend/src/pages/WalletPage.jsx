@@ -7,6 +7,7 @@ import { inr } from "@/data/brands";
 import { useApp } from "@/context/AppContext";
 import OrderClaimForm from "@/components/yc/OrderClaimForm";
 import GiftCardOrders from "@/components/yc/GiftCardOrders";
+import BackButton from "@/components/yc/BackButton";
 
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
@@ -58,8 +59,9 @@ export default function WalletPage() {
 
   const picksSaving = w ? w.selections.reduce((a, s) => a + (s.face_value - s.you_pay) + s.est_cashback, 0) : 0;
   return (
-    <main data-testid="wallet-page" className="mx-auto max-w-7xl px-5 pb-24 pt-32 sm:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <main data-testid="wallet-page" className="mx-auto max-w-7xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
+      <BackButton />
+      <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="overline">Wallet</p>
           <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#172536] sm:text-5xl">Hi {user.name ? user.name.split(" ")[0] : "there"}, every rupee is here</h1>

@@ -7,7 +7,7 @@ const b = (slug, name, category, gc, cb, stackable, color, denoms = [500, 1000, 
 
 export const BRANDS = [
   b("myntra", "Myntra", "Fashion", 8, 5, true, "#FF3F6C"),
-  b("flipkart", "Flipkart", "Other", 5, 3, true, "#2874F0"),
+  b("flipkart", "Flipkart", "Other", 5, 6, true, "#2874F0"),
   b("swiggy", "Swiggy", "Other", 6, 5, true, "#FC8019", [250, 500, 1000, 2000]),
   b("croma", "Croma", "Electronics", 5, 3, true, "#00A79D", [1000, 5000, 10000, 25000]),
   b("bigbasket", "BigBasket", "Groceries", 4, 3, true, "#689F38"),
@@ -16,7 +16,7 @@ export const BRANDS = [
   b("maxfashion", "Max Fashion", "Clothing", 8, 4, true, "#E2541B"),
   b("amazonpay", "Amazon Pay", "Finance", 2, 1.5, true, "#E88A00", [500, 1000, 2000, 5000, 10000]),
   b("bookmyshow", "BookMyShow", "Other", 10, 3, true, "#E03A55", [250, 500, 1000]),
-  b("amazon", "Amazon", "Other", 3, 2, true, "#E88A00", [500, 1000, 2000, 5000, 10000]),
+  b("amazon", "Amazon", "Other", 3, 5, true, "#E88A00", [500, 1000, 2000, 5000, 10000]),
   b("emergent", "Emergent", "Other", 10, 10, true, "#172536", [500, 1000, 2000, 5000]),
   b("timesprime", "TimesPrime", "Other", 10, 4, true, "#172536", [999, 1499]),
   b("ajio", "AJIO", "Fashion", 9, 4, false, "#2C4152"),
@@ -34,6 +34,14 @@ export const SPOTLIGHT_NOTES = {
   emergent: "Spotlight offer: 100% cashback via YuktiCart. Full terms at launch.",
   timesprime: "Spotlight offer: ₹400 cashback on a TimesPrime membership. Full terms at launch.",
 };
+
+export const CATEGORY_RATES = {
+  amazon: [["Fashion & beauty", 5], ["Home & kitchen", 4], ["Books & toys", 3], ["Electronics & appliances", 2], ["Groceries", 1.5], ["Mobiles", 1]],
+  flipkart: [["Fashion & lifestyle", 6], ["Home & furniture", 4.5], ["Beauty & personal care", 4], ["Electronics", 2], ["Mobiles", 1], ["Grocery", 1]],
+};
+
+export const trackingTime = (slug) => (slug === "amazon" ? "58 hours" : "5 minutes");
+export const CONFIRMATION_DAYS = 45;
 
 export const SHOWCASE = ["amazon", "flipkart", "myntra", "nykaa", "ajio", "emergent"];
 

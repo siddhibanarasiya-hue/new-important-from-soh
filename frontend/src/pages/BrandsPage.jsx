@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 import { BRANDS } from "@/data/brands";
 import { CategoryChips } from "@/components/yc/CategoryChips";
 import { BrandCard } from "@/components/yc/BrandsShowcase";
+import BackButton from "@/components/yc/BackButton";
 
 export default function BrandsPage() {
   const [q, setQ] = useState("");
@@ -14,8 +15,9 @@ export default function BrandsPage() {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <main data-testid="brands-page" className="mx-auto min-h-screen max-w-7xl px-5 pb-24 pt-36 sm:px-8">
-      <p className="overline">All brands</p>
+    <main data-testid="brands-page" className="mx-auto min-h-screen max-w-7xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
+      <BackButton />
+      <p className="overline mt-6">All brands</p>
       <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-[#172536] sm:text-5xl">Every brand on YuktiCart</h1>
       <p className="mt-3 max-w-2xl text-lg text-[#475569]">{BRANDS.length} brands across 8 categories. Open one to see its gift card values and your real price.</p>
       <div className="mt-8 flex max-w-xl items-center gap-2 rounded-full border border-[#E2DDD6] bg-white px-4 py-3">
