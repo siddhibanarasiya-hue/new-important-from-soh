@@ -30,7 +30,7 @@ export default function GiftCards() {
         <p className="mt-3 max-w-2xl text-base text-[#475569]">Stackable brands line up: the gift card sits right above the same store's cashback, joined by a green line.</p>
         <div className="mt-10"><Ticker /></div>
         <button data-testid="ticker-view-all-link" onClick={() => setCatalog({ open: true, query: "" })}
-          className="mt-6 text-sm font-semibold text-[#A0552B] hover:underline">View all {BRANDS.length} brands →</button>
+          className="mt-6 text-sm font-semibold text-[#172536] hover:underline">View all {BRANDS.length} brands →</button>
         <div id="region-giftcards" className={`${regionClass(region, "giftcards")} mt-16 p-1`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>

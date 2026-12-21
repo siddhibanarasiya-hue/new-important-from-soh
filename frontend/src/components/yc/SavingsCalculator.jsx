@@ -63,7 +63,7 @@ export default function SavingsCalculator() {
               <div className="mt-3 flex flex-wrap gap-2">
                 {PRESETS.map((p) => (
                   <button key={p} data-testid={`calculator-preset-${p}`} onClick={() => setAmount(p)}
-                    className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${amount === p ? "border-[#F7B282] bg-[#FFF4EA] text-[#A0552B]" : "border-[#E2DDD6] text-[#475569] hover:border-[#172536]"}`}>{inr(p)}</button>
+                    className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${amount === p ? "border-[#F7B282] bg-[#FFF4EA] text-[#172536]" : "border-[#E2DDD6] text-[#475569] hover:border-[#172536]"}`}>{inr(p)}</button>
                 ))}
               </div>
             </div>

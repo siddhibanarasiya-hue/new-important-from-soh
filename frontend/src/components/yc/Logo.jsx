@@ -22,7 +22,7 @@ export const Logo = ({ testId = "brand-logo", light = false, size = 36 }) => (
 export const BrandMark = ({ brand, size = "md" }) => {
   const cls = size === "lg" ? "h-14 w-14 text-lg rounded-2xl" : size === "sm" ? "h-8 w-8 text-[11px] rounded-lg" : "h-11 w-11 text-sm rounded-xl";
   return (
-    <span className={`${cls} grid place-items-center font-display font-bold text-white shrink-0`} style={{ background: brand.color }}>
+    <span className={`${cls} grid place-items-center font-display font-bold text-white shrink-0 ring-1 ring-white/20`} style={{ background: "#172536" }}>
       {brand.initials}
     </span>
   );

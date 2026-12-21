@@ -12,7 +12,7 @@ const ReviewCard = ({ r, pending }) => (
   <div data-testid={`review-card-${r.id}`} className="flex flex-col rounded-3xl border border-[#E2DDD6] bg-white p-6">
     <div className="flex items-center justify-between">
       <Stars n={r.rating} />
-      {pending ? <span data-testid="review-pending-badge" className="rounded-full bg-[#FFF1E6] px-2.5 py-1 text-xs font-semibold text-[#B45309]">Pending approval</span>
+      {pending ? <span data-testid="review-pending-badge" className="rounded-full bg-[#F7B282]/40 px-2.5 py-1 text-xs font-semibold text-[#172536]">Pending approval</span>
         : <span className="rounded-full bg-[#FAF6F1] px-2.5 py-1 text-xs font-medium text-[#64748B]">{r.store}</span>}
     </div>
     <p className="mt-4 flex-1 text-[15px] leading-relaxed text-[#172536]">“{r.comment}”</p>

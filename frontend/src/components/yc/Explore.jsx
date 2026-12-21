@@ -9,7 +9,7 @@ const Tile = ({ testId, icon: I, title, text, onClick, tint }) => (
   <button data-testid={testId} onClick={onClick}
     className="group relative flex flex-col rounded-3xl border border-[#E2DDD6] p-5 text-left transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-20px_rgba(23,37,54,0.3)]"
     style={{ background: tint }}>
-    <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#A0552B]"><I className="h-5 w-5" /></span>
+    <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#172536]"><I className="h-5 w-5" /></span>
     <ArrowUpRight className="absolute right-5 top-5 h-4 w-4 text-[#64748B] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     <p className="mt-5 font-display text-lg font-bold text-[#172536]">{title}</p>
     <p className="mt-1 text-sm text-[#475569]">{text}</p>

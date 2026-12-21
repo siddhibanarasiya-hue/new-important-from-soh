@@ -9,7 +9,7 @@ import { useApp } from "@/context/AppContext";
 import OrderClaimForm from "./OrderClaimForm";
 
 const StatusPill = ({ s }) => (
-  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${s === "Confirmed" ? "bg-[#E8F5EF] text-[#2E936A]" : "bg-[#FFF1E6] text-[#B45309]"}`}>{s}</span>
+  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${s === "Confirmed" ? "bg-[#E8F5EF] text-[#2E936A]" : "bg-[#F7B282]/40 text-[#172536]"}`}>{s}</span>
 );
 
 const Item = ({ title, sub, right, testId }) => (

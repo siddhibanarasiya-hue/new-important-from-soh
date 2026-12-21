@@ -18,7 +18,7 @@ html { scroll-behavior: smooth; }
 
 .font-display { font-family: 'Outfit', 'Figtree', sans-serif; }
 .font-logo { font-family: 'Poppins', 'Outfit', sans-serif; }
-.overline { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #A0552B; }
+.overline { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #2E936A; }
 .font-receipt { font-family: 'Courier Prime', 'Roboto Mono', Menlo, monospace; }
 
 .receipt-paper {

@@ -5,7 +5,7 @@ import { Check, X, Info } from "lucide-react";
 
 const RULES = [
   { I: Check, c: "#2E936A", t: "When it can be combined", d: "The store pays cashback even when the order is paid with its own gift card. We mark these “Stackable”." },
-  { I: X, c: "#A0552B", t: "When it can't", d: "Some stores exclude gift-card-paid orders from cashback. We mark these “One offer at a time” and show the bigger saving." },
+  { I: X, c: "#F7B282", t: "When it can't", d: "Some stores exclude gift-card-paid orders from cashback. We mark these “One offer at a time” and show the bigger saving." },
   { I: Info, c: "#64748B", t: "What's always required", d: "Start from YuktiCart, finish in the same session, no outside coupons, and keep the order until cashback confirms." },
 ];
 

@@ -31,7 +31,7 @@ const OfferCard = ({ slug }) => {
           <span className="font-display text-xl font-bold text-[#172536]">{inr(r.effective)}</span>
         </div>
         <div className="flex items-center justify-between pt-2">
-          <span className="rounded-full bg-[#FFF4EA] px-3 py-1 text-xs font-bold text-[#A0552B]">Save {inr(r.saved)}</span>
+          <span className="rounded-full bg-[#F7B282] px-3 py-1 text-xs font-bold text-[#172536]">Save {inr(r.saved)}</span>
           <button data-testid={`featured-buy-${slug}`} onClick={() => openBuy(b, face)}
             className="rounded-full bg-[#172536] px-4 py-2 text-sm font-semibold text-white hover:bg-[#22364d]">Buy Gift Card</button>
         </div>
