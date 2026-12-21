@@ -9,7 +9,7 @@ export const Stars = ({ n }) => (
 );
 
 const ReviewCard = ({ r, pending }) => (
-  <div data-testid={`review-card-${r.id}`} className="flex flex-col rounded-3xl border border-[#E2DDD6] bg-white p-6">
+  <div data-testid={`review-card-${r.id}`} className="flex w-full flex-col rounded-3xl border border-[#E2DDD6] bg-white p-6">
     <div className="flex items-center justify-between">
       <Stars n={r.rating} />
       {pending ? <span data-testid="review-pending-badge" className="rounded-full bg-[#F7B282]/40 px-2.5 py-1 text-xs font-semibold text-[#172536]">Pending approval</span>
@@ -32,12 +32,15 @@ export default function Reviews() {
     api.get("/reviews/mine").then((r) => setMine(r.data.filter((x) => x.status === "pending"))).catch(() => {});
   }, [user, reviewsVersion]);
 
+  const base = items.length ? Array.from({ length: Math.ceil(8 / items.length) }, () => items).flat() : [];
+  const loop = [...base, ...base];
+
   return (
     <section id="reviews" className="scroll-mt-24 bg-white/60 py-20">
       <div id="region-reviews" className={`${regionClass(region, "reviews")} mx-auto max-w-7xl px-5 py-2 sm:px-8`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="overline">Reviews</p>
+            <p className="overline">Kind words</p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">In Our Shoppers' Words</h2>
           </div>
           <button data-testid="reviews-section-leave-review-btn" onClick={openReview}
@@ -51,8 +54,10 @@ export default function Reviews() {
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{mine.map((r) => <ReviewCard key={r.id} r={r} pending />)}</div>
           </div>
         )}
-        <div data-testid="reviews-grid" className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((r) => <ReviewCard key={r.id} r={r} />)}
+        <div data-testid="reviews-grid" className="yc-ticker yc-ticker-slow relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_5%,#000_95%,transparent)]">
+          <div className="yc-ticker-track items-stretch py-2">
+            {loop.map((r, i) => <div key={`${r.id}-${i}`} className="mr-5 flex w-[340px] shrink-0">{<ReviewCard r={r} />}</div>)}
+          </div>
         </div>
         {user?.is_admin && <AdminModeration />}
       </div>

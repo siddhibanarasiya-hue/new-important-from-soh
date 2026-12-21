@@ -46,7 +46,7 @@ export default function Explore() {
             </div>
           </button>
           <Tile testId="explore-earn-cashback" icon={Coins} title="Earn cashback" text="Shop via YuktiCart and track money back in your Wallet." onClick={() => jump("calculator")} tint="#FFFFFF" />
-          <Tile testId="explore-gift-cards" icon={Gift} title="Discounted gift cards" text="Pay less than face value, instantly." onClick={() => jump("brands")} tint="#E8F5EF" />
+          <Tile testId="explore-gift-cards" icon={Gift} title="Discounted gift cards" text="Pay less than face value, instantly." onClick={() => jump("stores")} tint="#E8F5EF" />
           <Tile testId="explore-stack-save" icon={Layers} title="Stack & save double" text="Gift card plus cashback where the store allows." onClick={() => jump("stack-save")} tint="#FFF4EA" />
           <Tile testId="explore-all-brands" icon={Store} title="All brands A–Z" text={`Every store on YuktiCart, ${BRANDS.length} so far.`} onClick={() => setCatalog({ open: true, query: "" })} tint="#FFFFFF" />
         </div>

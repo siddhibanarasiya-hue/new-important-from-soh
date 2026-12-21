@@ -12,7 +12,7 @@ export const LogoIcon = ({ size = 36 }) => (
 );
 
 export const Logo = ({ testId = "brand-logo", light = false, size = 36 }) => (
-  <a href="#top" data-testid={testId} className="flex shrink-0 items-center gap-2.5">
+  <a href="/" data-testid={testId} className="flex shrink-0 items-center gap-2.5">
     <span className={light ? "rounded-full ring-2 ring-white/25" : ""}><LogoIcon size={size} /></span>
     <span className={`font-logo text-[22px] font-bold leading-none tracking-tight ${light ? "text-white" : "text-[#172536]"}`}>
       Yukti<span className={light ? "text-[#F7B282]" : "text-[#A0552B]"}>Cart</span>

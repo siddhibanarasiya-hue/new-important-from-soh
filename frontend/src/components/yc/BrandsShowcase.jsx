@@ -1,0 +1,46 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { SHOWCASE, brandBySlug, calc, inr } from "@/data/brands";
+import { useApp, regionClass } from "@/context/AppContext";
+import { GiftCardArt } from "./GiftCardArt";
+import { StackPill } from "./Logo";
+
+export const BrandCard = ({ b, prefix = "brand" }) => (
+  <Link to={`/brands/${b.slug}`} data-testid={`${prefix}-card-${b.slug}`}
+    className="group flex flex-col rounded-[2rem] border border-[#E2DDD6] bg-white p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(23,37,54,0.25)]">
+    <GiftCardArt brand={b} className="h-36 rounded-3xl" />
+    <div className="mt-5 flex items-center justify-between gap-2">
+      <p className="font-display text-xl font-bold text-[#172536]">{b.name}</p>
+      <StackPill stackable={b.stackable} />
+    </div>
+    <p className="mt-1 text-sm text-[#475569]">{b.gc}% off gift card{b.stackable && <span className="font-semibold text-[#2E936A]"> + {b.cb}% cashback</span>}</p>
+    <div className="mt-4 flex items-center justify-between text-sm">
+      <span className="text-[#64748B]">Save up to {inr(calc(5000, b.gc, b.cb, b.stackable).saved)} on ₹5,000</span>
+      <ArrowRight className="h-4 w-4 text-[#172536] transition-transform group-hover:translate-x-1" />
+    </div>
+  </Link>
+);
+
+export default function BrandsShowcase() {
+  const { region } = useApp();
+  return (
+    <section id="brands" data-testid="brands-showcase-section" className="scroll-mt-24 bg-white/60 py-20">
+      <div id="region-brands" className={`${regionClass(region, "brands")} mx-auto max-w-7xl px-5 sm:px-8`}>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="overline">Brands</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Brands you already shop</h2>
+            <p className="mt-3 max-w-2xl text-base text-[#475569]">Open any brand to see its gift card values, cashback and your real price.</p>
+          </div>
+          <Link to="/brands" data-testid="brands-view-all-btn"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-[#172536] px-5 py-3 text-sm font-semibold text-white hover:bg-[#22364d]">
+            View all <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SHOWCASE.map((s) => <BrandCard key={s} b={brandBySlug(s)} prefix="showcase" />)}
+        </div>
+      </div>
+    </section>
+  );
+}

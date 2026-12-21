@@ -23,7 +23,7 @@ export default function GiftCards() {
   const list = BRANDS.filter((b) => cat === "All" || b.category === cat).slice(0, 8);
 
   return (
-    <section id="brands" className="scroll-mt-24 py-20">
+    <section id="stores" className="scroll-mt-24 py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <p className="overline">Brands & stores</p>
         <h2 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Gift card stores and cashback stores, side by side</h2>

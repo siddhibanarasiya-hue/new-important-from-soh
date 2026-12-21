@@ -4,11 +4,11 @@ import { useApp } from "@/context/AppContext";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export const NAV_LINKS = [
-  { label: "Brands", href: "#brands", id: "brands" },
-  { label: "Stack & Save", href: "#stack-save", id: "stack-save" },
-  { label: "Calculator", href: "#calculator", id: "calculator" },
-  { label: "How it works", href: "#how-it-works", id: "how-it-works" },
-  { label: "Reviews", href: "#reviews", id: "reviews" },
+  { label: "Brands", href: "/#brands", id: "brands" },
+  { label: "Stack & Save", href: "/#stack-save", id: "stack-save" },
+  { label: "Calculator", href: "/#calculator", id: "calculator" },
+  { label: "How it works", href: "/#how-it-works", id: "how-it-works" },
+  { label: "Reviews", href: "/#reviews", id: "reviews" },
 ];
 
 const AccountButton = () => {

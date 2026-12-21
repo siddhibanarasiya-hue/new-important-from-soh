@@ -16,7 +16,11 @@ export const BRANDS = [
   b("maxfashion", "Max Fashion", "Clothing", 8, 4, true, "#E2541B"),
   b("amazonpay", "Amazon Pay", "Finance", 2, 1.5, true, "#E88A00", [500, 1000, 2000, 5000, 10000]),
   b("bookmyshow", "BookMyShow", "Other", 10, 3, true, "#E03A55", [250, 500, 1000]),
+  b("amazon", "Amazon", "Other", 3, 2, true, "#E88A00", [500, 1000, 2000, 5000, 10000]),
+  b("emergent", "Emergent", "Other", 10, 10, true, "#172536", [500, 1000, 2000, 5000]),
+  b("timesprime", "TimesPrime", "Other", 10, 4, true, "#172536", [999, 1499]),
   b("ajio", "AJIO", "Fashion", 9, 4, false, "#2C4152"),
+  b("vzy", "VZY", "Other", 6, 4, false, "#172536", [500, 1000, 2000]),
   b("pantaloons", "Pantaloons", "Clothing", 6, 3, false, "#B5245B"),
   b("tataneu", "Tata Neu", "Finance", 3, 2, false, "#4B2A85", [1000, 2000, 5000]),
   b("reliancedigital", "Reliance Digital", "Electronics", 4, 2.5, false, "#D32F2F", [1000, 5000, 10000]),
@@ -25,6 +29,13 @@ export const BRANDS = [
   b("pharmeasy", "PharmEasy", "Healthcare", 10, 3, false, "#10847E"),
   b("makemytrip", "MakeMyTrip", "Other", 7, 4, false, "#C62828", [1000, 2000, 5000, 10000]),
 ];
+
+export const SPOTLIGHT_NOTES = {
+  emergent: "Spotlight offer: 100% cashback via YuktiCart. Full terms at launch.",
+  timesprime: "Spotlight offer: ₹400 cashback on a TimesPrime membership. Full terms at launch.",
+};
+
+export const SHOWCASE = ["amazon", "flipkart", "myntra", "nykaa", "ajio", "emergent"];
 
 export const brandBySlug = (slug) => BRANDS.find((x) => x.slug === slug);
 

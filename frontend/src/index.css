@@ -41,9 +41,13 @@ html { scroll-behavior: smooth; }
 @keyframes yc-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .yc-ticker-track { display: flex; width: max-content; animation: yc-ticker 80s linear infinite; }
 .yc-ticker:hover .yc-ticker-track { animation-play-state: paused; }
+.yc-ticker-slow .yc-ticker-track { animation-duration: 120s; }
+
+@keyframes yc-orbit { to { transform: rotate(360deg); } }
+.yc-orbit { animation: yc-orbit 7s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-    .yc-ticker-track, .yc-fade, .yc-rise { animation: none; }
+    .yc-ticker-track, .yc-fade, .yc-rise, .yc-orbit { animation: none; }
 }
 
 @layer base {
