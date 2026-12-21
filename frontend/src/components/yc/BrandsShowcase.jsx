@@ -37,7 +37,7 @@ export default function BrandsShowcase() {
             View all <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
           {SHOWCASE.map((s) => <BrandCard key={s} b={brandBySlug(s)} prefix="showcase" />)}
         </div>
       </div>
