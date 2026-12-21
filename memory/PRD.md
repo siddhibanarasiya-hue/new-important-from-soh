@@ -47,3 +47,7 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 ## Backlog
 - P1: Real SMS OTP provider; live Pine Labs issuance + payment when available
 - P2: Session expiry; real cashback tracking feed; brand logos instead of initials
+
+## Iteration 7 (Dec 2026)
+- Repo imported: recreated missing backend/.env (MONGO_URL, DB_NAME, CORS_ORIGINS, ADMIN_PHONES) and frontend/.env (REACT_APP_BACKEND_URL, REACT_APP_WHATSAPP_NUMBER)
+- Tested iteration_6: backend 33/33, all frontend flows pass

@@ -1,0 +1,27 @@
+{
+  "summary": "Iteration 6: regression check after the backend/.env and frontend/.env files were recreated. The backend starts cleanly (indexes and seeded reviews load) and every /api endpoint works: existing pytest 33/33 pass against the public URL, with REACT_APP_BACKEND_URL exported from frontend/.env. Frontend E2E checks pass for: all home sections, Spotlight arrows, calculator (₹10,000 gives total ₹1,260), demo OTP sign-in for the admin (9999999999) and a shopper, /brands search and empty state, /brands/amazon (steps, store calculator best way ₹393, pre-live buy modal, Get cashback sign-in gate leading to the dialog and toast), review submit (pending badge) followed by admin approve in the UI (it then appears in the public grid), /wallet (2 seeded orders, View card dialog, Order ID claim), and /profile save persisting after reload. At 390px mobile there is no horizontal overflow on /, /brands, /brands/myntra, /wallet or /profile, and the mobile menu works. One regression: the WhatsApp floating button no longer renders, because REACT_APP_WHATSAPP_NUMBER was not put back in frontend/.env.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "WhatsAppButton", "issue": "The button is not rendered on any page. WhatsAppButton.jsx returns null when process.env.REACT_APP_WHATSAPP_NUMBER is unset, and the recreated frontend/.env does not have this key. Git history (commit bf56be9) shows the intended number was +91 1234567890.", "selector": "[data-testid=whatsapp-float-btn]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_yukticart_api.py", "/app/backend/tests/test_profile_api.py", "/app/backend/tests/test_giftcard_orders.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Add REACT_APP_WHATSAPP_NUMBER=911234567890 to /app/frontend/.env, then run `sudo supervisorctl restart frontend`. This brings back the WhatsApp floating button.",
+    "(Optional) Create /app/memory/test_credentials.md documenting admin phone 9999999999 and the demo OTP flow. The file is missing."
+  ],
+  "critical_code_review_comments": [
+    "server.py verify_otp: find_one then insert_one for a new user is not atomic. Two concurrent verifies for the same new phone would hit the unique index and return a 500 on the second call. Consider an upsert with $setOnInsert, and seed only when upserted_id is set. This is low risk.",
+    "Seeding of giftcard_orders on GET /api/wallet is now atomic (the previous race is fixed); test_giftcard_orders_concurrent_first_load passes."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (33/33)", "frontend": "~95% (all flows pass; WhatsApp button missing because of the env key)"},
+  "test_credentials": "/app/memory/test_credentials.md is missing. Admin phone: 9999999999. Any other 10-digit phone works for a shopper. The OTP comes back as demo_otp and is shown in [data-testid=signin-demo-otp].",
+  "seed_data_creation": "UI test user 7299150001 and its approved review (id 3f04a9c1-...) were deleted by exact phone/id from users, sessions, wallet_cashback, order_claims, giftcard_orders and reviews. Random-phone users created by pytest remain in the database (same as earlier iterations).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest with `export REACT_APP_BACKEND_URL=$(grep REACT_APP_BACKEND_URL /app/frontend/.env | cut -d= -f2)`. The OTP input does not respond to page.fill. Click [data-testid=signin-otp-input] and use keyboard.type(otp), then click signin-verify-otp-btn if it is enabled. Wait for [data-testid=app-loader] to detach before acting. The admin approve buttons are admin-approve-{reviewId}."
+}
