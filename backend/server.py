@@ -162,15 +162,15 @@ def user_out(user):
 
 
 class ProfileIn(BaseModel):
-    name: str = Field(default="", max_length=60)
-    email: str = Field(default="", max_length=120)
-    city: str = Field(default="", max_length=60)
-    upi_id: str = Field(default="", max_length=60)
+    name: Optional[str] = Field(default=None, max_length=60)
+    email: Optional[str] = Field(default=None, max_length=120)
+    city: Optional[str] = Field(default=None, max_length=60)
+    upi_id: Optional[str] = Field(default=None, max_length=60)
 
     @field_validator("email")
     @classmethod
     def valid_email(cls, v):
-        v = v.strip()
+        v = (v or "").strip()
         if v and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", v):
             raise ValueError("Enter a valid email address")
         return v
@@ -178,7 +178,7 @@ class ProfileIn(BaseModel):
     @field_validator("upi_id")
     @classmethod
     def valid_upi(cls, v):
-        v = v.strip()
+        v = (v or "").strip()
         if v and not re.fullmatch(r"[\w.\-]{2,}@[a-zA-Z]{2,}", v):
             raise ValueError("Enter a valid UPI ID, e.g. name@okaxis")
         return v
@@ -191,7 +191,7 @@ async def me(user=Depends(current_user)):
 
 @api.put("/profile")
 async def update_profile(body: ProfileIn, user=Depends(current_user)):
-    data = {k: v.strip() for k, v in body.model_dump().items()}
+    data = {k: (v or "").strip() for k, v in body.model_dump(exclude_unset=True).items()}
     await db.users.update_one({"phone": user["phone"]}, {"$set": {**data, "updated_at": now_iso()}})
     return user_out({**user, **data})
 

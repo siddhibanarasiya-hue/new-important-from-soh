@@ -1,0 +1,34 @@
+{
+  "summary": "Iteration 4: tested the loader, the Nykaa-only hero receipt, removed sections, navbar/account dropdown, the /wallet page (signed out and signed in, saved picks, remove, order claim), the /profile page (validation and persistence), the footer, the PUT /api/profile endpoint, and regressions on desktop and at 390px mobile. 29/29 pytest tests pass. All requested frontend flows work. Only minor design issues and code-quality notes were found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PUT /api/profile", "issue": "Every field in ProfileIn defaults to an empty string, so a partial update overwrites the fields it leaves out. Example: sending {city:'Pune'} wiped the saved name and upi_id. The current frontend always sends all fields, so the UI is not affected, but the API is not PATCH-safe. Use Optional fields together with exclude_unset."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Hero receipt (mostly 390px mobile)", "issues": ["The SAVED stamp (right-4 top-[58%]) overlaps the 'STACKING ALLOWED' badge and covers the word 'ALLOWED'. On desktop it only touches the badge edge.", "On mobile the discount and cashback chips (-top-9) sit over the receipt's serrated top edge and title."]},
+      {"screen": "/profile", "issues": ["Entering email 'bad' shows no toast. The input is type=email, so the browser's own validation tooltip stops the submit first. Values like 'a@b' pass the browser check, are rejected by the backend, and then show the toast. This is acceptable behaviour, but it does not match the spec's 'error toast' wording."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_profile_api.py", "/app/backend/tests/test_yukticart_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "(Minor) Move the receipt stamp so it no longer overlaps the STACKING ALLOWED badge, especially at 390px.",
+    "(Minor) Make PUT /api/profile partial-update safe, or document that it replaces the whole profile.",
+    "(Cleanup) Remove the dead region-highlight code: regionMode/toggleRegionMode/region/focusRegion/regionClass in AppContext, and its uses in BrandsShowcase, SavingsCalculator and Reviews. walletOpen/setWalletOpen also look unused now that the drawer is gone."
+  ],
+  "critical_code_review_comments": [
+    "The region-highlight feature has no UI any more, but its state and the regionClass helper are still wired into 3 components.",
+    "SavingsReceipt BASE() uses performance.now() < 3200 to delay the animation until the loader is gone. This is fragile: if the load event fires late, the loader stays up longer than 3.2s after navigation start, and the receipt animates while still hidden. Tie the delay to the loader's done state through context instead.",
+    "The Loader timer starts at mount, not at navigation start, so the loader can stay up longer than 3s on slow loads. Measured: visible from about 1.2s to about 4.1s after goto (3s minimum plus a 0.5s fade). This meets the 'not before 3s' requirement."
+  ],
+  "updated_files": ["/app/backend/tests/test_yukticart_api.py (auth/me assertion updated for new profile fields)", "/app/backend/tests/test_profile_api.py (new)"],
+  "success_rate": {"backend": "100%", "frontend": "100% functional (minor design issues)"},
+  "seed_data_creation": "Created test users 7085097754, 6250502493 and 8786734562 (profile name TEST_*), plus their selections and a claim. All deleted afterwards by exact phone. Random-phone users created by pytest remain in the database (same as in earlier iterations).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Wait for [data-testid=app-loader] to detach (it takes about 4s after goto) before clicking. Demo OTP: regex \\d{4} on signin-demo-otp, then fill signin-otp-input. order-claim-store-select is a shadcn button: click it, then click a role=option. Profile email input is type=email, so the browser's validation blocks 'bad' before any API call. New users are seeded with ₹92 pending and ₹45 confirmed cashback."
+}

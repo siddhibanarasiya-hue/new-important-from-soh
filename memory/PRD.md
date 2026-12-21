@@ -31,6 +31,14 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 - Brands added: Amazon, Emergent, TimesPrime, VZY (sample rates). SBI/Zet offers are display-only (Going live soon)
 - Tested iteration_3: all flows pass; mobile overflow fixed
 
+## Iteration 5 (Dec 2026)
+- Hero receipt: Nykaa only, ID YC-21-12-2442, staggered fade, sliding %/₹ chips, SAVED stamp
+- 3s logo loading animation (Loader.jsx)
+- Removed Stackable Brands, Brands & stores (ticker/grid), Region Highlight, wallet drawer
+- Rebrand copy: "finds the best savings path… Every rupee matters"
+- /wallet page (withdrawable, pending, confirmed, saved picks, cashback activity, Order ID claims, disabled withdraw) and /profile page (name, email, city, UPI; PUT /api/profile partial-safe)
+- Tested iteration_4: backend 29/29, frontend 100%
+
 ## Backlog
 - P1: Real SMS OTP provider; live Pine Labs issuance + payment when available
 - P2: Session expiry; real cashback tracking feed; brand logos instead of initials

@@ -32,7 +32,7 @@ const Chip = ({ side, icon: I, title, value, testId, delay }) => (
   <motion.div data-testid={testId}
     initial={{ opacity: 0, x: side === "left" ? -60 : 60 }} animate={{ opacity: 1, x: 0, y: [0, -6, 0] }}
     transition={{ opacity: { delay, duration: 0.5 }, x: { delay, duration: 0.6, ease: "easeOut" }, y: { delay: delay + 0.6, duration: 3.2, repeat: Infinity, ease: "easeInOut" } }}
-    className={`absolute z-10 flex items-center gap-2.5 rounded-2xl bg-white px-2.5 py-2 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] ${side === "left" ? "-top-9 left-0 lg:-left-48 lg:top-[24%]" : "-top-9 right-0 lg:-right-40 lg:top-[48%]"}`}>
+    className={`absolute z-10 flex items-center gap-2.5 rounded-2xl bg-white px-2.5 py-2 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] ${side === "left" ? "top-0 left-0 lg:-left-48 lg:top-[24%]" : "top-0 right-0 lg:-right-40 lg:top-[48%]"}`}>
     <span className={`grid h-9 w-9 place-items-center rounded-full ${side === "left" ? "bg-[#F7B282] text-[#172536]" : "bg-[#E8F5EF] text-[#2E936A]"}`}><I className="h-4 w-4" /></span>
     <div className="leading-tight"><p className="text-[11px] text-[#64748B]">{title}</p><p className="font-display text-sm font-bold text-[#172536]">{value}</p></div>
   </motion.div>
@@ -53,7 +53,7 @@ export default function SavingsReceipt() {
   });
 
   return (
-    <div className="relative mx-auto w-full max-w-[380px]">
+    <div className="relative mx-auto w-full max-w-[380px] pt-16 lg:pt-0">
       <Chip side="left" icon={Percent} title="Gift card discount" value={`${brand.gc}% off · −${inr(r.discount)}`} testId="receipt-discount-chip" delay={base + 0.45} />
       <Chip side="right" icon={IndianRupee} title="Cashback stacked" value={`+${brand.cb}% · +${inr(r.cashback)}`} testId="receipt-cashback-chip" delay={base + 0.75} />
       <motion.div data-testid="hero-savings-receipt" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: base, duration: 0.6 }}
@@ -82,7 +82,7 @@ export default function SavingsReceipt() {
         </div>
         <motion.div data-testid="receipt-stamp" aria-label={`Saved ${inr(r.saved)}`}
           initial={{ opacity: 0, scale: 2.2, rotate: -30 }} animate={{ opacity: 0.85, scale: 1, rotate: -14 }} transition={{ delay: base + 1.25, type: "spring", stiffness: 260, damping: 14 }}
-          className="pointer-events-none absolute right-4 top-[58%] grid h-24 w-24 bg-white/40 place-items-center rounded-full border-[3px] border-double border-[#2E936A] text-center font-receipt text-[#2E936A]">
+          className="pointer-events-none absolute right-3 top-[66%] grid h-20 w-20 bg-white/40 place-items-center rounded-full border-[3px] border-double border-[#2E936A] text-center font-receipt text-[#2E936A]">
           <div className="leading-tight">
             <p className="text-[9px] font-bold tracking-[0.2em]">YUKTICART</p>
             <p className="text-base font-bold">SAVED</p>

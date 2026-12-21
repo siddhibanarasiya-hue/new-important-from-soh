@@ -66,7 +66,7 @@ class TestAuth:
         d = r.json()
         assert isinstance(d["token"], str) and d["user"]["phone"] == p and d["user"]["is_admin"] is False
         me = requests.get(f"{BASE_URL}/api/auth/me", headers=hdr(d["token"]))
-        assert me.status_code == 200 and me.json() == {"phone": p, "is_admin": False}
+        assert me.status_code == 200 and me.json()["phone"] == p and me.json()["is_admin"] is False and me.json()["name"] == ""
         # otp is single use
         r2 = requests.post(f"{BASE_URL}/api/auth/otp/verify", json={"phone": p, "otp": otp})
         assert r2.status_code == 400
