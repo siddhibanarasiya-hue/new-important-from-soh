@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { BRANDS } from "@/data/brands";
+import { useCatalog } from "@/context/CatalogContext";
 import { api, errMsg } from "@/lib/api";
 import { useApp } from "@/context/AppContext";
 
 const field = "w-full rounded-xl border border-[#E2DDD6] bg-white px-3.5 py-2.5 text-sm text-[#172536] outline-none focus:border-[#172536]";
 
 export default function OrderClaimForm() {
+  const { brands: BRANDS } = useCatalog();
   const { bumpWallet } = useApp();
   const [f, setF] = useState({ store: "", order_id: "", amount: "" });
   const [busy, setBusy] = useState(false);

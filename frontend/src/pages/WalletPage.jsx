@@ -12,7 +12,7 @@ import BackButton from "@/components/yc/BackButton";
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
 const StatusPill = ({ s }) => (
-  <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${s === "Confirmed" ? "bg-[#E8F5EF] text-[#2E936A]" : "bg-[#F7B282]/40 text-[#172536]"}`}>{s}</span>
+  <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${s === "Confirmed" || s === "Approved" ? "bg-[#E8F5EF] text-[#2E936A]" : "bg-[#F7B282]/40 text-[#172536]"}`}>{s}</span>
 );
 
 const Stat = ({ icon: I, label, value, sub, dark, testId }) => (

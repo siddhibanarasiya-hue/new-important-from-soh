@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { SHOWCASE, brandBySlug, calc, inr } from "@/data/brands";
+import { SHOWCASE, calc, inr } from "@/data/brands";
+import { useCatalog } from "@/context/CatalogContext";
 import { useApp, regionClass } from "@/context/AppContext";
 import { GiftCardArt } from "./GiftCardArt";
 import { StackPill } from "./Logo";
@@ -23,6 +24,7 @@ export const BrandCard = ({ b, prefix = "brand" }) => (
 
 export default function BrandsShowcase() {
   const { region } = useApp();
+  const { brandBySlug } = useCatalog();
   return (
     <section id="brands" data-testid="brands-showcase-section" className="scroll-mt-24 bg-white/60 py-14 sm:py-20">
       <div id="region-brands" className={`${regionClass(region, "brands")} mx-auto max-w-7xl px-5 sm:px-8`}>
@@ -38,7 +40,7 @@ export default function BrandsShowcase() {
           </Link>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
-          {SHOWCASE.map((s) => <BrandCard key={s} b={brandBySlug(s)} prefix="showcase" />)}
+          {SHOWCASE.map(brandBySlug).filter(Boolean).map((b) => <BrandCard key={b.slug} b={b} prefix="showcase" />)}
         </div>
       </div>
     </section>

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Gift, Coins, Clock, CalendarCheck, Timer, Info, Check, X } from "lucide-react";
-import { BRANDS, SPOTLIGHT_NOTES, CATEGORY_RATES, CONFIRMATION_DAYS, brandBySlug, trackingTime, inr } from "@/data/brands";
+import { SPOTLIGHT_NOTES, CATEGORY_RATES, CONFIRMATION_DAYS, trackingTime, inr } from "@/data/brands";
+import { useCatalog } from "@/context/CatalogContext";
 import { useApp } from "@/context/AppContext";
 import { GiftCardArt } from "@/components/yc/GiftCardArt";
 import { StackPill } from "@/components/yc/Logo";
@@ -44,6 +45,7 @@ const Terms = ({ items, testId }) => (
 export default function StorePage() {
   const { slug } = useParams();
   const { openBuy, requireAuth } = useApp();
+  const { brands: BRANDS, brandBySlug } = useCatalog();
   const b = brandBySlug(slug);
   const rates = CATEGORY_RATES[slug];
   const [cat, setCat] = useState(0);

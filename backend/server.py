@@ -14,6 +14,7 @@ from fastapi import FastAPI, APIRouter, HTTPException, Depends, Header, File, Up
 import requests
 from starlette.concurrency import run_in_threadpool
 from storage import APP_NAME, get_object, put_object
+from catalog import CATALOG_INDEXES, build_catalog_router, seed_catalog
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, field_validator
 from pymongo import ASCENDING, DESCENDING, IndexModel
@@ -44,7 +45,7 @@ INDEXES: dict[str, list[IndexModel]] = {
 
 
 async def ensure_indexes() -> None:
-    for collection, models in INDEXES.items():
+    for collection, models in {**INDEXES, **CATALOG_INDEXES}.items():
         for model in models:
             try:
                 await db[collection].create_indexes([model])
@@ -459,6 +460,7 @@ async def upload_brand_logo(brand_key: str, file: UploadFile = File(...), user=D
 
 
 app.include_router(api)
+app.include_router(build_catalog_router(db, admin_user))
 
 app.add_middleware(
     CORSMiddleware,
@@ -475,6 +477,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(level
 async def startup():
     app.state.index_task = asyncio.create_task(ensure_indexes())
     await seed_reviews()
+    await seed_catalog(db)
 
 
 @app.on_event("shutdown")

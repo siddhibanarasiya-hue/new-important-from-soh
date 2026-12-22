@@ -1,0 +1,349 @@
+[
+ {
+  "slug": "myntra",
+  "name": "Myntra",
+  "category": "Fashion",
+  "gift_card_discount_pct": 8,
+  "cashback_pct": 5,
+  "stackable": true,
+  "color": "#FF3F6C",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 0
+ },
+ {
+  "slug": "flipkart",
+  "name": "Flipkart",
+  "category": "Other",
+  "gift_card_discount_pct": 5,
+  "cashback_pct": 6,
+  "stackable": true,
+  "color": "#2874F0",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 1
+ },
+ {
+  "slug": "swiggy",
+  "name": "Swiggy",
+  "category": "Other",
+  "gift_card_discount_pct": 6,
+  "cashback_pct": 5,
+  "stackable": true,
+  "color": "#FC8019",
+  "denoms": [
+   250,
+   500,
+   1000,
+   2000
+  ],
+  "order": 2
+ },
+ {
+  "slug": "croma",
+  "name": "Croma",
+  "category": "Electronics",
+  "gift_card_discount_pct": 5,
+  "cashback_pct": 3,
+  "stackable": true,
+  "color": "#00A79D",
+  "denoms": [
+   1000,
+   5000,
+   10000,
+   25000
+  ],
+  "order": 3
+ },
+ {
+  "slug": "bigbasket",
+  "name": "BigBasket",
+  "category": "Groceries",
+  "gift_card_discount_pct": 4,
+  "cashback_pct": 3,
+  "stackable": true,
+  "color": "#689F38",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 4
+ },
+ {
+  "slug": "nykaa",
+  "name": "Nykaa",
+  "category": "Beauty",
+  "gift_card_discount_pct": 7,
+  "cashback_pct": 5,
+  "stackable": true,
+  "color": "#E80071",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 5
+ },
+ {
+  "slug": "apollo",
+  "name": "Apollo Pharmacy",
+  "category": "Healthcare",
+  "gift_card_discount_pct": 6,
+  "cashback_pct": 4,
+  "stackable": true,
+  "color": "#00838F",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 6
+ },
+ {
+  "slug": "maxfashion",
+  "name": "Max Fashion",
+  "category": "Clothing",
+  "gift_card_discount_pct": 8,
+  "cashback_pct": 4,
+  "stackable": true,
+  "color": "#E2541B",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 7
+ },
+ {
+  "slug": "amazonpay",
+  "name": "Amazon Pay",
+  "category": "Finance",
+  "gift_card_discount_pct": 2,
+  "cashback_pct": 1.5,
+  "stackable": true,
+  "color": "#E88A00",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "order": 8
+ },
+ {
+  "slug": "bookmyshow",
+  "name": "BookMyShow",
+  "category": "Other",
+  "gift_card_discount_pct": 10,
+  "cashback_pct": 3,
+  "stackable": true,
+  "color": "#E03A55",
+  "denoms": [
+   250,
+   500,
+   1000
+  ],
+  "order": 9
+ },
+ {
+  "slug": "amazon",
+  "name": "Amazon",
+  "category": "Other",
+  "gift_card_discount_pct": 3,
+  "cashback_pct": 5,
+  "stackable": true,
+  "color": "#E88A00",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "order": 10
+ },
+ {
+  "slug": "emergent",
+  "name": "Emergent",
+  "category": "Other",
+  "gift_card_discount_pct": 10,
+  "cashback_pct": 10,
+  "stackable": true,
+  "color": "#172536",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 11
+ },
+ {
+  "slug": "timesprime",
+  "name": "TimesPrime",
+  "category": "Other",
+  "gift_card_discount_pct": 10,
+  "cashback_pct": 4,
+  "stackable": true,
+  "color": "#172536",
+  "denoms": [
+   999,
+   1499
+  ],
+  "order": 12
+ },
+ {
+  "slug": "ajio",
+  "name": "AJIO",
+  "category": "Fashion",
+  "gift_card_discount_pct": 9,
+  "cashback_pct": 4,
+  "stackable": false,
+  "color": "#2C4152",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 13
+ },
+ {
+  "slug": "vzy",
+  "name": "VZY",
+  "category": "Other",
+  "gift_card_discount_pct": 6,
+  "cashback_pct": 4,
+  "stackable": false,
+  "color": "#172536",
+  "denoms": [
+   500,
+   1000,
+   2000
+  ],
+  "order": 14
+ },
+ {
+  "slug": "pantaloons",
+  "name": "Pantaloons",
+  "category": "Clothing",
+  "gift_card_discount_pct": 6,
+  "cashback_pct": 3,
+  "stackable": false,
+  "color": "#B5245B",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 15
+ },
+ {
+  "slug": "tataneu",
+  "name": "Tata Neu",
+  "category": "Finance",
+  "gift_card_discount_pct": 3,
+  "cashback_pct": 2,
+  "stackable": false,
+  "color": "#4B2A85",
+  "denoms": [
+   1000,
+   2000,
+   5000
+  ],
+  "order": 16
+ },
+ {
+  "slug": "reliancedigital",
+  "name": "Reliance Digital",
+  "category": "Electronics",
+  "gift_card_discount_pct": 4,
+  "cashback_pct": 2.5,
+  "stackable": false,
+  "color": "#D32F2F",
+  "denoms": [
+   1000,
+   5000,
+   10000
+  ],
+  "order": 17
+ },
+ {
+  "slug": "blinkit",
+  "name": "Blinkit",
+  "category": "Groceries",
+  "gift_card_discount_pct": 3,
+  "cashback_pct": 2,
+  "stackable": false,
+  "color": "#B8860B",
+  "denoms": [
+   250,
+   500,
+   1000
+  ],
+  "order": 18
+ },
+ {
+  "slug": "purplle",
+  "name": "Purplle",
+  "category": "Beauty",
+  "gift_card_discount_pct": 6,
+  "cashback_pct": 4,
+  "stackable": false,
+  "color": "#8E3B8E",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 19
+ },
+ {
+  "slug": "pharmeasy",
+  "name": "PharmEasy",
+  "category": "Healthcare",
+  "gift_card_discount_pct": 10,
+  "cashback_pct": 3,
+  "stackable": false,
+  "color": "#10847E",
+  "denoms": [
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "order": 20
+ },
+ {
+  "slug": "makemytrip",
+  "name": "MakeMyTrip",
+  "category": "Other",
+  "gift_card_discount_pct": 7,
+  "cashback_pct": 4,
+  "stackable": false,
+  "color": "#C62828",
+  "denoms": [
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "order": 21
+ }
+]

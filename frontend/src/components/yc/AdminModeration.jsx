@@ -19,8 +19,8 @@ export default function AdminModeration() {
   };
 
   return (
-    <div data-testid="admin-moderation-panel" className="mt-10 rounded-3xl border-2 border-dashed border-[#F7B282] bg-white p-6">
-      <p className="font-display text-lg font-bold text-[#172536]">Admin · Reviews waiting for approval ({items.length})</p>
+    <div data-testid="admin-moderation-panel" className="rounded-3xl border border-[#E2DDD6] bg-white p-6">
+      <p className="font-display text-lg font-bold text-[#172536]">Reviews waiting for approval ({items.length})</p>
       {items.length === 0 && <p className="mt-2 text-sm text-[#64748B]">Nothing to review right now.</p>}
       <div className="mt-4 space-y-3">
         {items.map((r) => (

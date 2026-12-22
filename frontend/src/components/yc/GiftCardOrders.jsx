@@ -3,6 +3,7 @@ import { Eye, EyeOff, Copy, Gift } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { brandBySlug, BRANDS, inr } from "@/data/brands";
+import { useCatalog } from "@/context/CatalogContext";
 import { GiftCardArt } from "./GiftCardArt";
 
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -24,7 +25,10 @@ const Field = ({ label, value, testId, secret }) => {
   );
 };
 
-const CardDialog = ({ order, onClose }) => (
+const CardDialog = ({ order, onClose }) => {
+  const { brands } = useCatalog();
+  const art = brands.find((b) => b.name === order?.brand) || brandFor(order?.brand);
+  return (
   <Dialog open={!!order} onOpenChange={(o) => !o && onClose()}>
     {order && (
       <DialogContent data-testid="giftcard-order-dialog" className="max-w-md rounded-3xl bg-white p-6">
@@ -32,7 +36,7 @@ const CardDialog = ({ order, onClose }) => (
           <DialogTitle className="font-display text-2xl font-bold text-[#172536]">{order.brand} gift card</DialogTitle>
           <DialogDescription className="text-[#64748B]">Order {order.order_ref} · {fmtDate(order.created_at)}</DialogDescription>
         </DialogHeader>
-        <GiftCardArt brand={brandFor(order.brand)} className="h-32 rounded-3xl" />
+        <GiftCardArt brand={art} className="h-32 rounded-3xl" />
         <div className="grid grid-cols-3 gap-2 text-sm">
           <div><p className="text-xs text-[#64748B]">Value</p><p className="font-semibold text-[#172536]">{inr(order.face_value)}</p></div>
           <div><p className="text-xs text-[#64748B]">You paid</p><p className="font-semibold text-[#172536]">{inr(order.paid)}</p></div>
@@ -51,7 +55,8 @@ const CardDialog = ({ order, onClose }) => (
       </DialogContent>
     )}
   </Dialog>
-);
+  );
+};
 
 export default function GiftCardOrders({ orders = [] }) {
   const [open, setOpen] = useState(null);

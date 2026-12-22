@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { BRANDS } from "@/data/brands";
+import { useCatalog } from "@/context/CatalogContext";
 import { useApp } from "@/context/AppContext";
 import { CategoryChips } from "./CategoryChips";
 import GiftCardTile from "./GiftCardTile";
 
 export default function CatalogDialog() {
+  const { brands: BRANDS } = useCatalog();
   const { catalog, setCatalog } = useApp();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("All");

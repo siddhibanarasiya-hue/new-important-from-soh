@@ -1,4 +1,8 @@
 import { brandImage } from "@/data/images";
+import { mediaSrc } from "@/lib/media";
+
+const artSrc = (brand) => (brand.art ? mediaSrc(brand.art) : brandImage(brand.slug));
+const fallback = (brand) => (e) => { const f = brandImage(brand.slug); if (e.currentTarget.src !== f) e.currentTarget.src = f; };
 const TINTS = [
   { bg: "#EEF6F1", band: "#BFE0CF" },
   { bg: "#FBF1E8", band: "#F3D2B8" },
@@ -12,9 +16,10 @@ export const GiftCardArt = ({ brand, className = "h-28", compact = false }) => {
   if (!compact)
     return (
       <div data-testid={`giftcard-art-${brand.slug}`} className={`relative overflow-hidden rounded-2xl bg-[#172536] ${className}`}>
-        <img src={brandImage(brand.slug)} alt={`${brand.name} shopping`} loading="lazy"
+        <img src={artSrc(brand)} onError={fallback(brand)} alt={`${brand.name} gift card`} loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <span className="absolute inset-0 bg-gradient-to-t from-[#172536]/85 via-[#172536]/35 to-transparent" />
+        {brand.logo && <img src={mediaSrc(brand.logo)} alt="" className="absolute right-2.5 top-2.5 h-7 w-7 rounded-full bg-white object-contain p-0.5 shadow sm:h-9 sm:w-9" />}
         <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: t.band }} />
         <div className="absolute inset-x-0 bottom-0 px-3 pb-2.5 text-white sm:px-4 sm:pb-3">
           <p className="font-display text-base font-bold leading-none tracking-tight sm:text-xl">{brand.name}</p>

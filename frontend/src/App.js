@@ -2,6 +2,8 @@ import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { AppProvider } from "@/context/AppContext";
+import { CatalogProvider } from "@/context/CatalogContext";
+import AdminPage from "@/pages/AdminPage";
 import Navbar from "@/components/yc/Navbar";
 import Footer from "@/components/yc/Footer";
 import CatalogDialog from "@/components/yc/CatalogDialog";
@@ -20,6 +22,7 @@ function App() {
   return (
     <BrowserRouter>
       <AppProvider>
+      <CatalogProvider>
         <div className="min-h-screen bg-[#FAF6F1]">
           <Navbar />
           <Routes>
@@ -28,6 +31,7 @@ function App() {
             <Route path="/brands/:slug" element={<StorePage />} />
             <Route path="/wallet" element={<WalletPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/admin" element={<AdminPage />} />
           </Routes>
           <Footer />
           <CatalogDialog />
@@ -38,6 +42,7 @@ function App() {
           <WhatsAppButton />
           <Loader />
         </div>
+      </CatalogProvider>
       </AppProvider>
     </BrowserRouter>
   );

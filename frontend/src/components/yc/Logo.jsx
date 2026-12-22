@@ -1,4 +1,5 @@
 import { tintFor } from "./GiftCardArt";
+import { mediaSrc } from "@/lib/media";
 export const LogoIcon = ({ size = 36 }) => (
   <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
     <circle cx="20" cy="20" r="20" fill="#172536" />
@@ -23,8 +24,8 @@ export const Logo = ({ testId = "brand-logo", light = false, size = 36 }) => (
 export const BrandMark = ({ brand, size = "md" }) => {
   const cls = size === "lg" ? "h-14 w-14 text-lg rounded-2xl" : size === "sm" ? "h-8 w-8 text-[11px] rounded-lg" : "h-11 w-11 text-sm rounded-xl";
   return (
-    <span className={`${cls} keep-light grid place-items-center font-display font-bold text-[#172536] shrink-0 ring-1 ring-[#172536]/10`} style={{ background: tintFor(brand).bg }}>
-      {brand.initials}
+    <span data-testid={`brand-mark-${brand.slug}`} className={`${cls} keep-light grid place-items-center overflow-hidden font-display font-bold text-[#172536] shrink-0 ring-1 ring-[#172536]/10`} style={{ background: brand.logo ? "#FFFFFF" : tintFor(brand).bg }}>
+      {brand.logo ? <img src={mediaSrc(brand.logo)} alt={`${brand.name} logo`} className="h-full w-full object-contain p-1" /> : brand.initials}
     </span>
   );
 };

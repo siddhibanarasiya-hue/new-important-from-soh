@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Star, MessageSquarePlus } from "lucide-react";
 import { api } from "@/lib/api";
 import { useApp, regionClass } from "@/context/AppContext";
-import AdminModeration from "./AdminModeration";
 
 export const Stars = ({ n }) => (
   <div className="flex gap-0.5">{[1, 2, 3, 4, 5].map((i) => <Star key={i} className={`h-4 w-4 ${i <= n ? "fill-[#F7B282] text-[#F7B282]" : "text-slate-200"}`} />)}</div>
@@ -59,7 +58,6 @@ export default function Reviews() {
             {loop.map((r, i) => <div key={`${r.id}-${i}`} className="mr-3 flex w-[240px] shrink-0 sm:mr-5 sm:w-[340px]">{<ReviewCard r={r} />}</div>)}
           </div>
         </div>
-        {user?.is_admin && <AdminModeration />}
       </div>
     </section>
   );

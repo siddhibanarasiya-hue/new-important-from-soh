@@ -2,14 +2,27 @@ import { useState } from "react";
 import { Search, PlayCircle, ArrowDown } from "lucide-react";
 import SavingsReceipt from "./SavingsReceipt";
 import { useApp } from "@/context/AppContext";
+import { useCatalog } from "@/context/CatalogContext";
+import { mediaSrc } from "@/lib/media";
+
+const DEFAULT_TITLE = "Find the best savings path. Every rupee matters.";
+const DEFAULT_SUB = "YuktiCart compares gift card discounts and cashback, then calculates the path that gives you the highest saving, before you pay.";
+
+const Title = ({ text }) => {
+  const i = text.indexOf("Every rupee");
+  if (i < 0) return text;
+  return (<>{text.slice(0, i)}<span className="relative isolate whitespace-nowrap text-[#F7B282]">Every rupee<span className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-[#F7B282]/20" /></span>{text.slice(i + 11)}</>);
+};
 
 export default function Hero() {
   const [q, setQ] = useState("");
   const { setCatalog } = useApp();
+  const hero = useCatalog().banner("hero");
   const submit = (e) => { e.preventDefault(); setCatalog({ open: true, query: q.trim() }); };
 
   return (
     <section id="top" data-testid="hero-section" className="relative overflow-hidden bg-[#111B30]">
+      {hero.image_url && <img data-testid="hero-banner-image" src={mediaSrc(hero.image_url)} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />}
       <span aria-hidden className="pointer-events-none absolute -left-40 bottom-[-10rem] h-[32rem] w-[32rem] rounded-full bg-[#2A4F8A]/45 blur-[120px]" />
       <span aria-hidden className="pointer-events-none absolute -right-32 top-1/3 h-[30rem] w-[30rem] rounded-full bg-[#8A5A3C]/35 blur-[130px]" />
       <span aria-hidden className="pointer-events-none absolute left-1/3 -top-40 h-[24rem] w-[24rem] rounded-full bg-[#1E2E4D]/70 blur-[110px]" />
@@ -17,10 +30,10 @@ export default function Hero() {
       <div className="yc-rise">
         <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#F7B282]">Best savings path, calculated</p>
         <h1 data-testid="hero-tagline" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Find the best savings path. <span className="relative isolate whitespace-nowrap text-[#F7B282]">Every rupee<span className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-[#F7B282]/20" /></span> matters.
+          <Title text={hero.title || DEFAULT_TITLE} />
         </h1>
         <p data-testid="hero-subheadline" className="mt-6 max-w-xl text-lg text-slate-300 sm:text-xl">
-          YuktiCart compares gift card discounts and cashback, then calculates the path that gives you the highest saving, before you pay.
+          {hero.subtitle || DEFAULT_SUB}
         </p>
         <p data-testid="hero-emotional-line" className="mt-4 font-display text-lg font-semibold text-white">Built for every rupee you worked hard for.</p>
         <form onSubmit={submit} className="mt-9 flex max-w-xl items-center gap-2 rounded-full border border-white/10 bg-white p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">

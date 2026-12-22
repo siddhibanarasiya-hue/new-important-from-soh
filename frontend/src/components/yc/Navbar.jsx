@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Menu, Wallet, LogOut, UserRound, Moon, Sun } from "lucide-react";
+import { Menu, Wallet, LogOut, UserRound, Moon, Sun, ShieldCheck } from "lucide-react";
 import { Logo } from "./Logo";
 import ThemeToggle, { toggleTheme, useIsDark } from "./ThemeToggle";
 import { useApp } from "@/context/AppContext";
@@ -28,6 +28,7 @@ const AccountButton = () => {
       <DropdownMenuContent align="end">
         <DropdownMenuItem asChild><Link to="/profile" data-testid="nav-profile-link"><UserRound className="mr-2 h-4 w-4" />Profile</Link></DropdownMenuItem>
         <DropdownMenuItem asChild><Link to="/wallet" data-testid="nav-wallet-link"><Wallet className="mr-2 h-4 w-4" />Wallet</Link></DropdownMenuItem>
+        {user.is_admin && <DropdownMenuItem asChild><Link to="/admin" data-testid="nav-admin-link"><ShieldCheck className="mr-2 h-4 w-4" />Admin panel</Link></DropdownMenuItem>}
         <DropdownMenuItem data-testid="nav-signout-button" onClick={signOut}><LogOut className="mr-2 h-4 w-4" />Sign out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

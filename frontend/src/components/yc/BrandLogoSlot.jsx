@@ -3,10 +3,11 @@ import { Camera, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "@/lib/api";
 import { useApp } from "@/context/AppContext";
+import { mediaSrc } from "@/lib/media";
 
 const LOGO_BASE = `${process.env.REACT_APP_BACKEND_URL}/api/brand-logos`;
 
-export default function BrandLogoSlot({ brandKey, version, onUploaded, Icon }) {
+export default function BrandLogoSlot({ brandKey, version, fallbackSrc, onUploaded, Icon }) {
   const { user } = useApp();
   const input = useRef(null);
   const [busy, setBusy] = useState(false);
@@ -32,6 +33,7 @@ export default function BrandLogoSlot({ brandKey, version, onUploaded, Icon }) {
     <span className="relative inline-block">
       <span data-testid={`brand-logo-slot-${brandKey}`} className="grid h-9 w-9 place-items-center overflow-hidden rounded-full border-2 border-white bg-white text-[#172536] shadow-sm sm:h-14 sm:w-14">
         {version ? <img data-testid={`brand-logo-img-${brandKey}`} src={`${LOGO_BASE}/${brandKey}?v=${version}`} alt={`${brandKey} logo`} className="h-full w-full object-cover" />
+          : fallbackSrc ? <img data-testid={`brand-logo-img-${brandKey}`} src={mediaSrc(fallbackSrc)} alt={`${brandKey} logo`} className="h-full w-full object-cover" />
           : <Icon className="h-4 w-4 sm:h-6 sm:w-6" />}
       </span>
       {user?.is_admin && (

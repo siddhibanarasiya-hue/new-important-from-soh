@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search, CreditCard } from "lucide-react";
-import { BRANDS, CATEGORIES, MOST_LOVED } from "@/data/brands";
+import { CATEGORIES, MOST_LOVED } from "@/data/brands";
+import { useCatalog } from "@/context/CatalogContext";
 import { CategoryChips } from "@/components/yc/CategoryChips";
 import { BrandCard } from "@/components/yc/BrandsShowcase";
 import BackButton from "@/components/yc/BackButton";
 
 export default function BrandsPage() {
+  const { brands: BRANDS } = useCatalog();
   const [q, setQ] = useState("");
   const [params] = useSearchParams();
   const initial = params.get("category");

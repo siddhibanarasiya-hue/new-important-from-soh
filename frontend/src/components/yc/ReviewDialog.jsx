@@ -3,7 +3,7 @@ import { Star } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { BRANDS } from "@/data/brands";
+import { useCatalog } from "@/context/CatalogContext";
 import { api, errMsg } from "@/lib/api";
 import { useApp } from "@/context/AppContext";
 
@@ -11,6 +11,7 @@ const EMPTY = { name: "", city: "", store: "", rating: 5, savings: "", comment: 
 const field = "w-full rounded-xl border border-[#E2DDD6] px-3.5 py-2.5 text-sm text-[#172536] outline-none focus:border-[#172536]";
 
 export default function ReviewDialog() {
+  const { brands: BRANDS } = useCatalog();
   const { reviewOpen, setReviewOpen, bumpReviews } = useApp();
   const [f, setF] = useState(EMPTY);
   const [busy, setBusy] = useState(false);

@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Sparkles, CreditCard, Crown, Landmark, Utens
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { api } from "@/lib/api";
 import BrandLogoSlot from "./BrandLogoSlot";
+import { useCatalog } from "@/context/CatalogContext";
 
 const OFFERS = [
   { key: "emergent", partner: "Emergent", value: "100%", unit: "cashback", line: "On Emergent, when you go via YuktiCart", tag: "Partner offer", I: Sparkles, bg: "#EEF6F1", accent: "#2E936A", link: "/brands/emergent", buy: "emergent" },
@@ -22,7 +23,7 @@ const OfferCard = ({ o, logo, onLogo }) => {
         <span className="absolute -bottom-16 left-1/3 h-32 w-32 rounded-full border-[14px] border-white/60" />
         <span className="absolute bottom-0 left-0 top-0 w-1.5" style={{ background: o.accent }} />
         <div className="relative flex items-center justify-between">
-          <BrandLogoSlot brandKey={o.key} version={logo} onUploaded={onLogo} Icon={o.I} />
+          <BrandLogoSlot brandKey={o.key} version={logo} fallbackSrc={o.catalogLogo} onUploaded={onLogo} Icon={o.I} />
           <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-semibold sm:px-3 sm:py-1 sm:text-xs text-[#172536]">{o.tag}</span>
         </div>
         <div className="relative mt-4 sm:mt-7">
@@ -46,7 +47,14 @@ const OfferCard = ({ o, logo, onLogo }) => {
   );
 };
 
+const withCatalog = (o, brand) => {
+  if (!brand) return o;
+  const live = o.unit === "saved" && brand.stackable ? { value: `${brand.gc + brand.cb}%`, line: `${brand.gc}% off + ${brand.cb}% cashback, stacked` } : {};
+  return { ...o, ...live, catalogLogo: brand.logo };
+};
+
 export default function SpotlightCarousel() {
+  const { brandBySlug } = useCatalog();
   const [emb, setEmb] = useState(null);
   const [paused, setPaused] = useState(false);
   const [logos, setLogos] = useState({});
@@ -70,7 +78,7 @@ export default function SpotlightCarousel() {
           <button data-testid="spotlight-prev" onClick={() => emb?.scrollPrev()} className={`${arrow} -left-3 sm:left-0`} aria-label="Previous offer"><ChevronLeft className="h-5 w-5" /></button>
           <Carousel setApi={setEmb} opts={{ loop: true, align: "start", duration: 30 }}>
             <CarouselContent className="-ml-3 sm:-ml-6">
-              {OFFERS.map((o) => <CarouselItem key={o.key} className="basis-1/2 pl-3 sm:pl-6 lg:basis-1/3"><OfferCard o={o} logo={logos[o.key]} onLogo={(k, v) => setLogos((l) => ({ ...l, [k]: v }))} /></CarouselItem>)}
+              {OFFERS.map((x) => withCatalog(x, brandBySlug(x.key))).map((o) => <CarouselItem key={o.key} className="basis-1/2 pl-3 sm:pl-6 lg:basis-1/3"><OfferCard o={o} logo={logos[o.key]} onLogo={(k, v) => setLogos((l) => ({ ...l, [k]: v }))} /></CarouselItem>)}
             </CarouselContent>
           </Carousel>
           <button data-testid="spotlight-next" onClick={() => emb?.scrollNext()} className={`${arrow} -right-3 sm:right-0`} aria-label="Next offer"><ChevronRight className="h-5 w-5" /></button>
