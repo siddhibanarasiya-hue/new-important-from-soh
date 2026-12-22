@@ -1,0 +1,46 @@
+{
+  "summary": "Tested the Brands section rework (5x2 grid, clean 16:9 image), the single 'Brand image' upload, the Brand Spotlight admin (CRUD, live preview, logo/bg upload, linked brand live rates, button link nav, Going live soon), the Home Sections admin (8 cards, text/button edits, Show section toggle), and the backend for spotlight/banners/featured. Backend: 17/17 new tests pass, plus 47/47 regression tests in test_admin_catalog.py. Frontend: every requested flow works end to end. No functional bugs. A few UX and design issues are listed below.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PUT /api/admin/brands/{slug}", "issue": "No limit on how many brands can be featured. Admin can reach '11 of 10 home slots used' and the extra brand is silently not shown on home. Either reject at 10 or warn in the UI."},
+      {"endpoint": "POST /api/admin/spotlight", "issue": "order = count_documents, so after a delete, new cards can share an order value with existing cards. Not a functional problem."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Navbar / Hero 'How it works' and 'Reviews' links", "issue": "When a section is turned off in Home Sections (verified with how-it-works), the navbar link (/#how-it-works) and the hero 'How it works' button still show but go nowhere, because the anchor is gone.", "selector": "[data-testid=hero-how-it-works-btn], Navbar NAV links", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home Brands grid / Store page (real admin content)", "issues": [
+        "Images that are not 16:9 get cropped hard by object-cover. The real admin images are: flipkart 226x59 (shows 'pkart'), swiggy 59x59 (upscaled and blurry), croma logo (shows 'roma / TATA Enterp'). The user is uploading wordmark logos, not 16:9 art. Consider a per-image 'Fit: fill / contain on brand colour' option, or contain plus a padded background for small or very wide images. Also consider warning on upload when the aspect ratio is far from 16:9 or the width is under 800px.",
+        "On the 1440 grid, the BookMyShow card's long name pushes the Stackable pill onto its own line, so that card's text sits lower than the rest of row 2. Minor alignment issue.",
+        "Tablet (sm, 3 columns): 10 cards give 3+3+3+1, so the last row has one card on its own."
+      ]},
+      {"screen": "Home Brand Spotlight - card with background image", "issues": [
+        "The background image gets a 90deg gradient overlay (bg to E6 to 33), so a full banner the admin uploads (the real admin set an Emergent promo banner) looks washed out. Its own '100% CASHBACK' text is faded behind the empty value area. Consider an 'image only / no overlay' option, or skip the overlay when value is blank."
+      ]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_spotlight_sections.py", "/app/backend/tests/test_admin_catalog.py", "/app/test_reports/pytest/pytest_iter13.xml"],
+  "action_items": [
+    "Optional: cap featured brands at 10 (backend 400, or disable the switch in the UI once 10 are used)",
+    "Optional: hide navbar/hero links for sections turned off in Home Sections (use catalog.shown(key))",
+    "Recommended UX: give the Brand image an image-fit option (cover vs contain on brand colour), or warn about the aspect ratio on upload, because admins are uploading non-16:9 logos that get cropped",
+    "Optional: let the admin turn off the spotlight background gradient overlay so uploaded banners are not faded"
+  ],
+  "critical_code_review_comments": [
+    "catalog.py check_link allows only '/'-paths with no '//' plus https. Verified it rejects javascript:, http:// and //evil.",
+    "BrandsAdmin save sends all FIELDS every time, so the pct values are re-saved as floats (9 becomes 9.0). Harmless.",
+    "SpotlightCarousel ICONS fallback to Sparkles for new keys. Fine.",
+    "Files are small and split well. data-testids are present on all tested elements."
+  ],
+  "updated_files": ["/app/backend/tests/test_spotlight_sections.py"],
+  "success_rate": {"backend": "100% (17/17 new + 47/47 regression)", "frontend": "100% of requested flows"},
+  "seed_data_creation": "None kept. Created spotlight cards (TEST_Card via pytest, TEST_NewCard via UI) and deleted both, the UI one through the delete confirm dialog. Temporarily edited vzy (featured + image), ajio (featured off), sbi spotlight (value/tag/button/theme/logo/bg), and banners brands (title/button) and how-it-works (active off). All restored to the snapshot (ajio/vzy pct now stored as float, same value). The uploaded test media files (test_1600x900.png, TEST_1600x900.png) are still in the media collection, unreferenced.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use REACT_APP_BACKEND_URL (build-preview-415--8ysl6vuh...). The real admin was editing at the same time as this run: around 11:12 UTC they uploaded 'ss of emerget promptional banner.png' as the Emergent spotlight background, cleared its logo/value/unit and set theme mist. They also uploaded a Croma brand image. These are the user's changes, NOT test changes; don't revert them. Run with: cd /app/backend && pytest tests/test_spotlight_sections.py tests/test_admin_catalog.py -n 0. Use wait_until='load', not networkidle, on home (large media images can stall networkidle). The theme toggle is hidden below sm.",
+  "rca of the issue": "No bugs to RCA. Crop complaints come from content: uploaded images are not 16:9, and the box uses object-cover by design."
+}

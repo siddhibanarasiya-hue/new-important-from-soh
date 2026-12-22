@@ -89,6 +89,7 @@ class BrandUpdate(BaseModel):
     stackable: Optional[bool] = None
     active: Optional[bool] = None
     featured: Optional[bool] = None
+    image_fit: Optional[str] = None
     trackier_url: Optional[str] = Field(default=None, max_length=1000)
     logo_url: Optional[str] = Field(default=None, max_length=1000)
     gift_card_art_url: Optional[str] = Field(default=None, max_length=1000)
@@ -98,6 +99,13 @@ class BrandUpdate(BaseModel):
     def valid_category(cls, v):
         if v is not None and v not in BRAND_CATEGORIES:
             raise ValueError("Choose a valid category")
+        return v
+
+    @field_validator("image_fit")
+    @classmethod
+    def valid_fit(cls, v):
+        if v is not None and v not in ("cover", "contain"):
+            raise ValueError("Image fit must be cover or contain")
         return v
 
     @field_validator("trackier_url")
@@ -142,6 +150,7 @@ class SpotlightIn(BaseModel):
     button_label: Optional[str] = Field(default=None, max_length=30)
     button_link: Optional[str] = Field(default=None, max_length=500)
     brand_slug: Optional[str] = Field(default=None, max_length=40)
+    image_only: Optional[bool] = None
     active: Optional[bool] = None
     order: Optional[int] = Field(default=None, ge=0, le=100)
 
@@ -218,7 +227,8 @@ def build_catalog_router(db, admin_user) -> APIRouter:
     async def create_spotlight(body: SpotlightIn, user=Depends(admin_user)):
         if not body.partner:
             raise HTTPException(400, "Give the offer a name")
-        count = await db.spotlight.count_documents({})
+        last = await db.spotlight.find_one({}, {"order": 1}, sort=[("order", -1)])
+        count = (last or {}).get("order", -1) + 1
         doc = {"partner": "", "value": "", "unit": "cashback", "line": "", "tag": "", "theme": "mint", "logo_url": "", "image_url": "",
                "button_label": "Grab Deal", "button_link": "", "brand_slug": "", "active": True, "order": count,
                **body.model_dump(exclude_unset=True), "key": uuid.uuid4().hex[:10], "created_at": now_iso()}
@@ -280,6 +290,8 @@ def build_catalog_router(db, admin_user) -> APIRouter:
 
     @r.put("/admin/brands/{slug}")
     async def update_brand(slug: str, body: BrandUpdate, user=Depends(admin_user)):
+        if body.featured and await db.brands.count_documents({"featured": True, "active": True, "slug": {"$ne": slug}}) >= 10:
+            raise HTTPException(400, "All 10 home slots are used. Turn one brand off the home page first")
         return await update_one("brands", "slug", slug, body)
 
     @r.put("/admin/categories/{key}")

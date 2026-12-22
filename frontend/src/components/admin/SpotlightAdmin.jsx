@@ -8,7 +8,7 @@ import { OfferCard, resolveOffer, THEMES } from "@/components/yc/SpotlightCarous
 import MediaUploadField from "./MediaUploadField";
 import { inputCls } from "./BrandsAdmin";
 
-const FIELDS = ["partner", "value", "unit", "line", "tag", "theme", "logo_url", "image_url", "button_label", "button_link", "brand_slug", "active", "order"];
+const FIELDS = ["partner", "value", "unit", "line", "tag", "theme", "logo_url", "image_url", "button_label", "button_link", "brand_slug", "image_only", "active", "order"];
 const Lbl = ({ children }) => <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">{children}</span>;
 
 const Text = ({ label, k, f, set, t, ph, span }) => (
@@ -62,6 +62,7 @@ const SpotlightEditor = ({ item, onSaved, onDeleted }) => {
         <MediaUploadField label="Background image" value={f.image_url} onChange={(v) => set("image_url", v)} testId={`${t}-bg`} />
         <div className="col-span-2 flex flex-wrap items-center gap-3 pt-1">
           <Switch data-testid={`${t}-active`} checked={!!f.active} onCheckedChange={(v) => set("active", v)} /><span className="text-sm text-[#172536]">Visible</span>
+          <Switch data-testid={`${t}-image-only`} checked={!!f.image_only} onCheckedChange={(v) => set("image_only", v)} /><span className="text-sm text-[#172536]">Show background image only</span>
           <button data-testid={`${t}-save`} onClick={save} disabled={busy} className="ml-auto rounded-full bg-[#172536] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#22364d] disabled:opacity-50">{busy ? "Saving…" : "Save card"}</button>
           <button data-testid={`${t}-delete`} onClick={remove} aria-label="Delete card" className="grid h-10 w-10 place-items-center rounded-full border border-[#E2DDD6] text-[#64748B] hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
         </div>

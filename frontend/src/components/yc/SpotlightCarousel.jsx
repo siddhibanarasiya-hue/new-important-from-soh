@@ -35,7 +35,7 @@ export const OfferCard = ({ o }) => {
         {o.image_url ? (
           <>
             <img data-testid={`spotlight-bg-${o.key}`} src={mediaSrc(o.image_url)} alt="" className="absolute inset-0 h-full w-full object-cover" />
-            <span className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${t.bg} 0%, ${t.bg}E6 45%, ${t.bg}33 100%)` }} />
+            {!o.image_only && <span className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${t.bg} 0%, ${t.bg}E6 45%, ${t.bg}33 100%)` }} />}
           </>
         ) : (
           <>
@@ -44,6 +44,7 @@ export const OfferCard = ({ o }) => {
           </>
         )}
         <span className="absolute bottom-0 left-0 top-0 w-1.5" style={{ background: t.accent }} />
+        {!(o.image_only && o.image_url) && <>
         <div className="relative flex items-center justify-between">
           <span data-testid={`brand-logo-slot-${o.key}`} className="grid h-9 w-9 place-items-center overflow-hidden rounded-full border-2 border-white bg-white text-[#172536] shadow-sm sm:h-14 sm:w-14">
             {o.logo_url ? <img data-testid={`brand-logo-img-${o.key}`} src={mediaSrc(o.logo_url)} alt={`${o.partner} logo`} className="h-full w-full object-cover" /> : <I className="h-4 w-4 sm:h-6 sm:w-6" />}
@@ -54,6 +55,7 @@ export const OfferCard = ({ o }) => {
           <p className="font-display text-2xl font-extrabold leading-none tracking-tight text-[#172536] sm:text-5xl">{o.value}</p>
           <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#2E936A] sm:text-sm">{o.unit}</p>
         </div>
+        </>}
       </div>
       <div className="flex flex-1 flex-col p-3 sm:p-6">
         <p className="font-display text-sm font-bold text-[#172536] sm:text-xl">{o.partner}</p>

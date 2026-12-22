@@ -85,3 +85,11 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 - /admin page (pages/AdminPage.jsx, components/admin/*): tabs Reviews (AdminModeration moved off home), Brands & Images, Banners & Categories, Order Claims; navbar account menu "Admin panel" link for admins
 - Post-test fixes: SVG filter hardened (/onload, <use, data:, xlink:href, @import), claims can only be reviewed once (409), Spotlight shows DB rates for non-stackable, hero receipt reads catalog, Most Loved counts only visible brands, dark-mode admin tab contrast. Backend tests 103/103
 - Backlog: media cleanup for replaced images, Trackier click/postback, real SMS OTP, 'Clothing' tile
+
+## Iteration 15 (Dec 2026)
+- Brand image: GiftCardArt is now a clean 16:9 edge-to-edge image (no name/GIFT CARD overlay), same on home cards, Brands page tiles, store page, gift card orders. "Save up to ₹X on ₹5,000" removed. Admin brand editor has ONE "Brand image" upload (gift_card_art_url, hint 1600×900) + "Show on home page" (featured) switch
+- Home brands grid: 5 per row × 2 rows (lg), featured brands from DB (seeded HOME_BRANDS 10)
+- Brand Spotlight managed in DB (spotlight collection): GET /api/spotlight, admin GET/POST/PUT/DELETE /api/admin/spotlight; fields partner,value,unit,line,tag,theme(mint/peach/mist),logo_url,image_url(bg),button_label,button_link,brand_slug(auto live rates when value/line blank),active,order. Admin tab with live preview + add/delete. Home camera upload removed (BrandLogoSlot deleted); old uploaded logos migrated
+- Home Sections tab: overline/title/subtitle/button text/image/show-hide for hero, spotlight, categories, brands, how-it-works, wallet, why-we-built, reviews (banners collection, /api/banners returns all with active flag)
+- Admin tabs: Brands, Brand Spotlight, Home Sections, Categories, Reviews, Order Claims
+- Post-test (iteration_13): featured cap 10 (400), brand image_fit cover|contain (contain = logo on white with padding; set for flipkart, croma, myntra, swiggy), upload size/ratio warning toast, spotlight image_only option (no overlay/value), navbar + hero links hidden when section off, tablet grid 2 cols, spotlight new order = max+1. Backend tests 120 pass

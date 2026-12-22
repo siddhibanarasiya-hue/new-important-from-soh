@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Menu, Wallet, LogOut, UserRound, Moon, Sun, ShieldCheck } from "lucide-react";
 import { Logo } from "./Logo";
 import ThemeToggle, { toggleTheme, useIsDark } from "./ThemeToggle";
+import { useCatalog } from "@/context/CatalogContext";
 import { useApp } from "@/context/AppContext";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -37,12 +38,14 @@ const AccountButton = () => {
 
 export default function Navbar() {
   const dark = useIsDark();
+  const { shown } = useCatalog();
+  const links = NAV_LINKS.filter((l) => shown(l.id));
   return (
     <header className="fixed left-1/2 top-4 z-50 w-[95%] max-w-7xl -translate-x-1/2">
       <nav data-testid="main-navbar" className="flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-[#E2DDD6] bg-white/90 py-2 pl-2 pr-3 shadow-[0_8px_30px_rgba(23,37,54,0.07)] backdrop-blur-md sm:pr-4">
         <div className="keep-light shrink-0 rounded-full bg-[#FAF6F1] py-1.5 pl-1.5 pr-3 sm:pr-4"><Logo testId="nav-logo" size={34} /></div>
         <div className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((l) => (
+          {links.map((l) => (
             <a key={l.id} href={l.href} data-testid={`nav-link-${l.id}`}
               className="rounded-full px-3.5 py-2 text-sm font-medium text-[#475569] transition-colors hover:bg-[#FAF6F1] hover:text-[#172536]">
               {l.label}
@@ -59,7 +62,7 @@ export default function Navbar() {
           <DropdownMenu>
             <DropdownMenuTrigger data-testid="nav-mobile-menu" className="rounded-full p-2 text-[#172536] lg:hidden"><Menu className="h-5 w-5" /></DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              {NAV_LINKS.map((l) => (
+              {links.map((l) => (
                 <DropdownMenuItem key={l.id} asChild><a href={l.href} data-testid={`mobile-nav-${l.id}`}>{l.label}</a></DropdownMenuItem>
               ))}
               <DropdownMenuItem data-testid="mobile-theme-toggle" onSelect={toggleTheme} className="gap-2 sm:hidden">

@@ -7,12 +7,12 @@ import { brandImage } from "@/data/images";
 import { mediaSrc } from "@/lib/media";
 import MediaUploadField from "./MediaUploadField";
 
-const FIELDS = ["name", "category", "gift_card_discount_pct", "cashback_pct", "stackable", "active", "featured", "trackier_url", "gift_card_art_url"];
+const FIELDS = ["name", "category", "gift_card_discount_pct", "cashback_pct", "stackable", "active", "featured", "image_fit", "trackier_url", "gift_card_art_url"];
 export const inputCls = "mt-1.5 w-full rounded-xl border border-[#E2DDD6] bg-white px-3.5 py-2.5 text-sm text-[#172536] outline-none focus:border-[#172536]";
 const Lbl = ({ children }) => <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">{children}</span>;
 
 const BrandEditor = ({ brand, categories, onSaved }) => {
-  const [f, setF] = useState(() => Object.fromEntries(FIELDS.map((k) => [k, brand[k] ?? ""])));
+  const [f, setF] = useState(() => ({ ...Object.fromEntries(FIELDS.map((k) => [k, brand[k] ?? ""])), image_fit: brand.image_fit || "cover" }));
   const [busy, setBusy] = useState(false);
   const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
   const t = `admin-brand-${brand.slug}`;
@@ -43,8 +43,14 @@ const BrandEditor = ({ brand, categories, onSaved }) => {
         <div className="col-span-2 flex items-center gap-3"><Switch data-testid={`${t}-featured`} checked={!!f.featured} onCheckedChange={(v) => set("featured", v)} /><span className="text-sm text-[#172536]">Show on home page (first 10 shown, 5 per row)</span></div>
       </div>
       <div className="flex flex-col gap-5">
-        <MediaUploadField label="Brand image" wide value={f.gift_card_art_url} onChange={(v) => set("gift_card_art_url", v)} testId={`${t}-image`} fallback={brandImage(brand.slug)}
-          hint="Used on the home brand box, Brands page and the brand's own page. Best size 1600 × 900 px (16:9) — it fills the box edge to edge, no text is added on top." />
+        <MediaUploadField label="Brand image" wide value={f.gift_card_art_url} onChange={(v) => set("gift_card_art_url", v)} testId={`${t}-image`} fallback={brandImage(brand.slug)} imgFit={f.image_fit}
+          hint="Used on the home brand box, Brands page and the brand's own page. Best size 1600 × 900 px (16:9) — it fills the box edge to edge, no text is added on top." checkRatio />
+        <div className="flex flex-wrap gap-2" data-testid={`${t}-fit`}>
+          {[["cover", "Fill the box (photos, banners)"], ["contain", "Fit inside on white (logos)"]].map(([v, l]) => (
+            <button key={v} type="button" data-testid={`${t}-fit-${v}`} onClick={() => set("image_fit", v)}
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${f.image_fit === v ? "border-[#172536] bg-[#172536] text-white" : "border-[#E2DDD6] bg-white text-[#475569]"}`}>{l}</button>
+          ))}
+        </div>
         <button data-testid={`${t}-save`} onClick={save} disabled={busy}
           className="mt-auto self-start rounded-full bg-[#172536] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#22364d] disabled:opacity-50">{busy ? "Saving…" : "Save brand"}</button>
       </div>

@@ -14,7 +14,7 @@ const toBrand = (d) => {
     gc: d.gift_card_discount_pct, cb: d.cashback_pct, stackable: d.stackable,
     color: d.color || base?.color || "#172536",
     denoms: d.denoms?.length ? d.denoms : base?.denoms || [500, 1000, 2000, 5000],
-    initials: initials(d.name), logo: d.logo_url || "", art: d.gift_card_art_url || "", featured: !!d.featured,
+    initials: initials(d.name), logo: d.logo_url || "", art: d.gift_card_art_url || "", featured: !!d.featured, fit: d.image_fit || "cover",
   };
 };
 

@@ -17,8 +17,9 @@ const Title = ({ text }) => {
 export default function Hero() {
   const [q, setQ] = useState("");
   const { setCatalog } = useApp();
-  const hero = useCatalog().banner("hero");
-  const s = useCatalog().section("hero", { overline: "Best savings path, calculated", button_label: "How it works" });
+  const { banner, section, shown } = useCatalog();
+  const hero = banner("hero");
+  const s = section("hero", { overline: "Best savings path, calculated", button_label: "How it works" });
   const submit = (e) => { e.preventDefault(); setCatalog({ open: true, query: q.trim() }); };
 
   return (
@@ -45,11 +46,11 @@ export default function Hero() {
           <button data-testid="hero-find-savings-button" type="submit"
             className="shrink-0 rounded-full bg-[#F7B282] px-5 py-3 text-sm font-bold text-[#172536] transition-colors hover:bg-[#F2A06A] sm:px-6">Find savings</button>
         </form>
-        <button type="button" data-testid="hero-how-it-works-btn" onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })}
+        {shown("how-it-works") && <button type="button" data-testid="hero-how-it-works-btn" onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })}
           className="group mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#F7B282] hover:text-[#F7B282]">
           <PlayCircle className="h-4 w-4" /> {s.button_label}
           <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-        </button>
+        </button>}
       </div>
       <div id="region-receipt" className="p-2">
         <SavingsReceipt />

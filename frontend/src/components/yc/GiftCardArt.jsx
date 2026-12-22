@@ -16,9 +16,9 @@ export const GiftCardArt = ({ brand, className = "rounded-2xl", compact = false 
   const t = tintFor(brand);
   if (!compact)
     return (
-      <div data-testid={`giftcard-art-${brand.slug}`} className={`keep-light relative aspect-[16/9] w-full overflow-hidden bg-[#F1ECE5] ${className}`}>
+      <div data-testid={`giftcard-art-${brand.slug}`} className={`keep-light relative aspect-[16/9] w-full overflow-hidden ${brand.art && brand.fit === "contain" ? "bg-white" : "bg-[#F1ECE5]"} ${className}`}>
         <img src={artSrc(brand)} onError={fallback(brand)} alt={`${brand.name}`} loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+          className={`absolute inset-0 h-full w-full object-center transition-transform duration-500 group-hover:scale-105 ${brand.art && brand.fit === "contain" ? "object-contain p-[10%]" : "object-cover"}`} />
       </div>
     );
   return (
