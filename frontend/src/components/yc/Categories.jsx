@@ -29,11 +29,13 @@ const useTiles = () => {
 
 export default function Categories() {
   const tiles = useTiles();
+  const s = useCatalog().section("categories", { overline: "Categories", title: "Shop by category", subtitle: "" });
   return (
     <section id="categories" data-testid="categories-section" className="scroll-mt-24 pb-14 sm:pb-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="overline">Categories</p>
-        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Shop by category</h2>
+        <p className="overline">{s.overline}</p>
+        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">{s.title}</h2>
+        {s.subtitle && <p className="mt-3 max-w-2xl text-base text-[#475569]">{s.subtitle}</p>}
         <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
           {tiles.map(({ key, img, name, sub, n, I, bg, dark, to, wide }) => (
             <Link key={key} to={to} data-testid={`category-tile-${key}`}

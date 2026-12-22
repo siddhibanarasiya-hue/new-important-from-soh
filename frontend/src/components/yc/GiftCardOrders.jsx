@@ -37,7 +37,7 @@ const CardDialog = ({ order, onClose }) => {
           <DialogTitle className="font-display text-2xl font-bold text-[#172536]">{order.brand} gift card</DialogTitle>
           <DialogDescription className="text-[#64748B]">Order {order.order_ref} · {fmtDate(order.created_at)}</DialogDescription>
         </DialogHeader>
-        <GiftCardArt brand={art} className="h-32 rounded-3xl" />
+        <GiftCardArt brand={art} className="rounded-3xl" />
         <div className="grid grid-cols-3 gap-2 text-sm">
           <div><p className="text-xs text-[#64748B]">Value</p><p className="font-semibold text-[#172536]">{inr(order.face_value)}</p></div>
           <div><p className="text-xs text-[#64748B]">You paid</p><p className="font-semibold text-[#172536]">{inr(order.paid)}</p></div>

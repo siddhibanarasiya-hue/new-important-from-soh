@@ -18,6 +18,7 @@ export default function Hero() {
   const [q, setQ] = useState("");
   const { setCatalog } = useApp();
   const hero = useCatalog().banner("hero");
+  const s = useCatalog().section("hero", { overline: "Best savings path, calculated", button_label: "How it works" });
   const submit = (e) => { e.preventDefault(); setCatalog({ open: true, query: q.trim() }); };
 
   return (
@@ -28,7 +29,7 @@ export default function Hero() {
       <span aria-hidden className="pointer-events-none absolute left-1/3 -top-40 h-[24rem] w-[24rem] rounded-full bg-[#1E2E4D]/70 blur-[110px]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-36 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-40">
       <div className="yc-rise">
-        <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#F7B282]">Best savings path, calculated</p>
+        <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-[#F7B282]">{s.overline}</p>
         <h1 data-testid="hero-tagline" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
           <Title text={hero.title || DEFAULT_TITLE} />
         </h1>
@@ -46,7 +47,7 @@ export default function Hero() {
         </form>
         <button type="button" data-testid="hero-how-it-works-btn" onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })}
           className="group mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#F7B282] hover:text-[#F7B282]">
-          <PlayCircle className="h-4 w-4" /> How it works
+          <PlayCircle className="h-4 w-4" /> {s.button_label}
           <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
         </button>
       </div>

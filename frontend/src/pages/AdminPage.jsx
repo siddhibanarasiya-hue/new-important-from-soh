@@ -7,10 +7,11 @@ import { useApp } from "@/context/AppContext";
 import { useCatalog } from "@/context/CatalogContext";
 import AdminModeration from "@/components/yc/AdminModeration";
 import BrandsAdmin from "@/components/admin/BrandsAdmin";
-import ContentAdmin from "@/components/admin/ContentAdmin";
+import { SectionsAdmin, CategoriesAdmin } from "@/components/admin/ContentAdmin";
+import SpotlightAdmin from "@/components/admin/SpotlightAdmin";
 import OrderClaimsAdmin from "@/components/admin/OrderClaimsAdmin";
 
-const TABS = [["reviews", "Reviews"], ["brands", "Brands & Images"], ["content", "Banners & Categories"], ["claims", "Order Claims"]];
+const TABS = [["brands", "Brands"], ["spotlight", "Brand Spotlight"], ["sections", "Home Sections"], ["categories", "Categories"], ["reviews", "Reviews"], ["claims", "Order Claims"]];
 const trig = "rounded-full px-4 py-2 text-sm font-semibold text-[#475569] data-[state=active]:bg-[#172536] data-[state=active]:text-white data-[state=active]:shadow-none dark:data-[state=active]:bg-[#F7B282] dark:data-[state=active]:text-[#172536]";
 
 const Gate = ({ title, text, action }) => (
@@ -27,7 +28,11 @@ export default function AdminPage() {
   const { refresh } = useCatalog();
   const [data, setData] = useState(null);
 
-  const load = useCallback(() => api.get("/admin/catalog").then((r) => setData(r.data)).catch((e) => toast.error(errMsg(e))), []);
+  const [spot, setSpot] = useState(null);
+  const load = useCallback(() => {
+    api.get("/admin/catalog").then((r) => setData(r.data)).catch((e) => toast.error(errMsg(e)));
+    api.get("/admin/spotlight").then((r) => setSpot(r.data)).catch((e) => toast.error(errMsg(e)));
+  }, []);
   useEffect(() => { if (user?.is_admin) load(); }, [user, load]);
 
   const onSaved = (kind, doc) => {
@@ -45,7 +50,7 @@ export default function AdminPage() {
       <p className="overline flex items-center gap-2"><ShieldCheck className="h-4 w-4" />Admin panel</p>
       <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl">Manage YuktiCart</h1>
       <p className="mt-2 max-w-2xl text-[#475569]">Changes save to the database and show on the site straight away. Empty images fall back to the built-in defaults.</p>
-      <Tabs defaultValue="reviews" className="mt-8">
+      <Tabs defaultValue="brands" className="mt-8">
         <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-full border border-[#E2DDD6] bg-white p-1.5">
           {TABS.map(([v, l]) => <TabsTrigger key={v} value={v} data-testid={`admin-tab-${v}`} className={trig}>{l}</TabsTrigger>)}
         </TabsList>
@@ -53,8 +58,14 @@ export default function AdminPage() {
         <TabsContent value="brands" className="mt-6">
           {data ? <BrandsAdmin brands={data.brands} categories={data.brand_categories} onSaved={(d) => onSaved("brands", d)} /> : <p className="text-sm text-[#64748B]">Loading…</p>}
         </TabsContent>
-        <TabsContent value="content" className="mt-6">
-          {data ? <ContentAdmin banners={data.banners} categories={data.categories} onSaved={onSaved} /> : <p className="text-sm text-[#64748B]">Loading…</p>}
+        <TabsContent value="spotlight" className="mt-6">
+          {spot ? <SpotlightAdmin items={spot} setItems={setSpot} /> : <p className="text-sm text-[#64748B]">Loading…</p>}
+        </TabsContent>
+        <TabsContent value="sections" className="mt-6">
+          {data ? <SectionsAdmin banners={data.banners} onSaved={onSaved} /> : <p className="text-sm text-[#64748B]">Loading…</p>}
+        </TabsContent>
+        <TabsContent value="categories" className="mt-6">
+          {data ? <CategoriesAdmin categories={data.categories} onSaved={onSaved} /> : <p className="text-sm text-[#64748B]">Loading…</p>}
         </TabsContent>
         <TabsContent value="claims" className="mt-6"><OrderClaimsAdmin /></TabsContent>
       </Tabs>

@@ -8,6 +8,7 @@ export default function WalletBanner() {
   const { user } = useApp();
   const navigate = useNavigate();
   const b = useCatalog().banner("wallet");
+  const btn = b.button_label || (user ? "Open Wallet" : "View Wallet");
   return (
     <div className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
       <div data-testid="wallet-banner" className="flex flex-wrap items-center gap-4 rounded-3xl border border-[#E2DDD6] bg-white p-5">
@@ -19,7 +20,7 @@ export default function WalletBanner() {
         </div>
         <button data-testid="wallet-banner-btn" onClick={() => navigate("/wallet")}
           className="inline-flex items-center gap-2 rounded-full bg-[#172536] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#22364d]">
-          {user ? "Open Wallet" : "View Wallet"} <ArrowRight className="h-4 w-4" />
+          {btn} <ArrowRight className="h-4 w-4" />
         </button>
       </div>
     </div>

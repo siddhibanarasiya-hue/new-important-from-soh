@@ -23,6 +23,7 @@ CATALOG_INDEXES = {
     "brands": [IndexModel([("slug", ASCENDING)], name="slug", unique=True)],
     "categories": [IndexModel([("key", ASCENDING)], name="key", unique=True)],
     "banners": [IndexModel([("key", ASCENDING)], name="key", unique=True)],
+    "spotlight": [IndexModel([("key", ASCENDING)], name="key", unique=True)],
     "media": [IndexModel([("storage_path", ASCENDING)], name="storage_path", unique=True)],
 }
 
@@ -37,12 +38,28 @@ SEED_CATEGORIES = [
 ]
 
 SEED_BANNERS = [
-    ("hero", "Find the best savings path. Every rupee matters.",
-     "YuktiCart compares gift card discounts and cashback, then calculates the path that gives you the highest saving, before you pay."),
-    ("wallet", "Your savings, all in one place",
-     "See pending and confirmed cashback, saved gift card picks and Order ID claims."),
-    ("why-we-built", "Every rupee has a story behind it.",
-     "YuktiCart puts the smart way in one place: a discounted gift card, cashback on top, and your real price shown clearly before you pay."),
+    ("hero", "Best savings path, calculated", "Find the best savings path. Every rupee matters.",
+     "YuktiCart compares gift card discounts and cashback, then calculates the path that gives you the highest saving, before you pay.", "How it works"),
+    ("spotlight", "Brand Spotlight", "Top deals right now", "Partner offers and the biggest stacked savings, in one place.", ""),
+    ("categories", "Categories", "Shop by category", "", ""),
+    ("brands", "Brands", "Brands you already shop", "Open any brand to see its gift card values, cashback and your real price.", "View all"),
+    ("how-it-works", "How YuktiCart works", "Pay less upfront, get more back later",
+     "One loop, five steps. Hover the orbit, tap a step, or let it play. The receipt on the right builds up as you go.", ""),
+    ("wallet", "", "Your savings, all in one place",
+     "See pending and confirmed cashback, saved gift card picks and Order ID claims.", "Open Wallet"),
+    ("why-we-built", "Why we built YuktiCart", "Every rupee has a story behind it.",
+     "YuktiCart puts the smart way in one place: a discounted gift card, cashback on top, and your real price shown clearly before you pay.", ""),
+    ("reviews", "Kind words", "In Our Shoppers' Words", "", "Leave a review"),
+]
+HOME_BRANDS = ["amazon", "flipkart", "myntra", "nykaa", "ajio", "swiggy", "croma", "emergent", "bigbasket", "bookmyshow"]
+SPOTLIGHT_THEMES = ("mint", "peach", "mist")
+SEED_SPOTLIGHT = [
+    ("emergent", "Emergent", "100%", "cashback", "On Emergent, when you go via YuktiCart", "Partner offer", "mint", "/brands/emergent", ""),
+    ("sbi", "SBI Cashback Card", "₹1,200", "cashback", "When you get and use an SBI Cashback Card", "Card offer", "peach", "", ""),
+    ("timesprime", "TimesPrime", "₹400", "cashback", "On a TimesPrime membership", "Membership", "mist", "/brands/timesprime", ""),
+    ("zet", "Zet FD-based Credit Card", "Flat ₹2,500", "cashback", "On FD funding above ₹50,000", "Card offer", "mint", "", ""),
+    ("swiggy", "Swiggy", "", "saved", "", "Stackable", "peach", "/brands/swiggy", "swiggy"),
+    ("myntra", "Myntra", "", "saved", "", "Stackable", "mist", "/brands/myntra", "myntra"),
 ]
 
 
@@ -52,8 +69,15 @@ def now_iso():
 
 def check_image_url(v):
     v = (v or "").strip()
-    if v and not (v.startswith(MEDIA_PREFIX) or re.fullmatch(r"https://[^\s\"'<>]+", v)):
+    if v and not (v.startswith(MEDIA_PREFIX) or v.startswith("/api/brand-logos/") or re.fullmatch(r"https://[^\s\"'<>]+", v)):
         raise ValueError("Image must be an uploaded file or an https:// link")
+    return v
+
+
+def check_link(v):
+    v = (v or "").strip()
+    if v and not (re.fullmatch(r"/(?!/)[A-Za-z0-9/_\-?=&#.]*", v) or re.fullmatch(r"https://[^\s\"'<>]+", v)):
+        raise ValueError("Button link must be a site path like /brands/swiggy or an https:// link")
     return v
 
 
@@ -64,6 +88,7 @@ class BrandUpdate(BaseModel):
     cashback_pct: Optional[float] = Field(default=None, ge=0, le=50)
     stackable: Optional[bool] = None
     active: Optional[bool] = None
+    featured: Optional[bool] = None
     trackier_url: Optional[str] = Field(default=None, max_length=1000)
     logo_url: Optional[str] = Field(default=None, max_length=1000)
     gift_card_art_url: Optional[str] = Field(default=None, max_length=1000)
@@ -92,6 +117,8 @@ class BrandUpdate(BaseModel):
 class ContentUpdate(BaseModel):
     name: Optional[str] = Field(default=None, min_length=1, max_length=80)
     title: Optional[str] = Field(default=None, max_length=200)
+    overline: Optional[str] = Field(default=None, max_length=60)
+    button_label: Optional[str] = Field(default=None, max_length=40)
     subtitle: Optional[str] = Field(default=None, max_length=400)
     image_url: Optional[str] = Field(default=None, max_length=1000)
     active: Optional[bool] = None
@@ -101,6 +128,39 @@ class ContentUpdate(BaseModel):
     @classmethod
     def valid_image(cls, v):
         return check_image_url(v)
+
+
+class SpotlightIn(BaseModel):
+    partner: Optional[str] = Field(default=None, min_length=1, max_length=60)
+    value: Optional[str] = Field(default=None, max_length=20)
+    unit: Optional[str] = Field(default=None, max_length=20)
+    line: Optional[str] = Field(default=None, max_length=140)
+    tag: Optional[str] = Field(default=None, max_length=30)
+    theme: Optional[str] = None
+    logo_url: Optional[str] = Field(default=None, max_length=1000)
+    image_url: Optional[str] = Field(default=None, max_length=1000)
+    button_label: Optional[str] = Field(default=None, max_length=30)
+    button_link: Optional[str] = Field(default=None, max_length=500)
+    brand_slug: Optional[str] = Field(default=None, max_length=40)
+    active: Optional[bool] = None
+    order: Optional[int] = Field(default=None, ge=0, le=100)
+
+    @field_validator("theme")
+    @classmethod
+    def valid_theme(cls, v):
+        if v is not None and v not in SPOTLIGHT_THEMES:
+            raise ValueError("Choose a valid colour theme")
+        return v
+
+    @field_validator("logo_url", "image_url")
+    @classmethod
+    def valid_images(cls, v):
+        return check_image_url(v)
+
+    @field_validator("button_link")
+    @classmethod
+    def valid_link(cls, v):
+        return check_link(v)
 
 
 def sniff_ok(ext: str, data: bytes) -> bool:
@@ -143,8 +203,38 @@ def build_catalog_router(db, admin_user) -> APIRouter:
 
     @r.get("/banners")
     async def banners():
-        items = await db.banners.find({"active": True}, no_id).to_list(50)
+        items = await db.banners.find({}, no_id).to_list(50)
         return {b["key"]: b for b in items}
+
+    @r.get("/spotlight")
+    async def spotlight():
+        return await db.spotlight.find({"active": True}, no_id).sort("order", 1).to_list(50)
+
+    @r.get("/admin/spotlight")
+    async def admin_spotlight(user=Depends(admin_user)):
+        return await db.spotlight.find({}, no_id).sort("order", 1).to_list(50)
+
+    @r.post("/admin/spotlight")
+    async def create_spotlight(body: SpotlightIn, user=Depends(admin_user)):
+        if not body.partner:
+            raise HTTPException(400, "Give the offer a name")
+        count = await db.spotlight.count_documents({})
+        doc = {"partner": "", "value": "", "unit": "cashback", "line": "", "tag": "", "theme": "mint", "logo_url": "", "image_url": "",
+               "button_label": "Grab Deal", "button_link": "", "brand_slug": "", "active": True, "order": count,
+               **body.model_dump(exclude_unset=True), "key": uuid.uuid4().hex[:10], "created_at": now_iso()}
+        await db.spotlight.insert_one(doc.copy())
+        return doc
+
+    @r.put("/admin/spotlight/{key}")
+    async def update_spotlight(key: str, body: SpotlightIn, user=Depends(admin_user)):
+        return await update_one("spotlight", "key", key, body)
+
+    @r.delete("/admin/spotlight/{key}")
+    async def delete_spotlight(key: str, user=Depends(admin_user)):
+        res = await db.spotlight.delete_one({"key": key})
+        if not res.deleted_count:
+            raise HTTPException(404, "Not found")
+        return {"ok": True}
 
     @r.get("/media/{path:path}")
     async def media(path: str):
@@ -185,6 +275,7 @@ def build_catalog_router(db, admin_user) -> APIRouter:
         return {"brands": await db.brands.find({}, no_id).sort("order", 1).to_list(500),
                 "categories": await db.categories.find({}, no_id).sort("order", 1).to_list(100),
                 "banners": await db.banners.find({}, no_id).to_list(50),
+                "spotlight_themes": list(SPOTLIGHT_THEMES),
                 "brand_categories": list(BRAND_CATEGORIES)}
 
     @r.put("/admin/brands/{slug}")
@@ -229,6 +320,15 @@ async def seed_catalog(db):
     for i, (key, name, sub) in enumerate(SEED_CATEGORIES):
         await db.categories.update_one({"key": key}, {"$setOnInsert": {
             "key": key, "name": name, "subtitle": sub, "image_url": "", "order": i, "active": True, "created_at": now_iso()}}, upsert=True)
-    for key, title, sub in SEED_BANNERS:
+    await db.brands.update_many({"featured": {"$exists": False}}, [{"$set": {"featured": {"$in": ["$slug", HOME_BRANDS]}}}])
+    for key, over, title, sub, btn in SEED_BANNERS:
         await db.banners.update_one({"key": key}, {"$setOnInsert": {
             "key": key, "title": title, "subtitle": sub, "image_url": "", "active": True, "created_at": now_iso()}}, upsert=True)
+        await db.banners.update_one({"key": key, "overline": {"$exists": False}}, {"$set": {"overline": over, "button_label": btn}})
+    if not await db.spotlight.count_documents({}):
+        for i, (key, partner, value, unit, line, tag, theme, link, slug) in enumerate(SEED_SPOTLIGHT):
+            logo = await db.brand_logos.find_one({"brand_key": key, "is_deleted": False})
+            await db.spotlight.update_one({"key": key}, {"$setOnInsert": {
+                "key": key, "partner": partner, "value": value, "unit": unit, "line": line, "tag": tag, "theme": theme,
+                "logo_url": f"/api/brand-logos/{key}" if logo else "", "image_url": "", "button_label": "Grab Deal" if link else "",
+                "button_link": link, "brand_slug": slug, "active": True, "order": i, "created_at": now_iso()}}, upsert=True)

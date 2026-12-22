@@ -71,8 +71,8 @@ export default function StorePage() {
     <main data-testid="brand-page" className="mx-auto max-w-7xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
       <BackButton fallback="/brands" />
 
-      <div className="mt-6 grid grid-cols-[0.8fr_1.2fr] items-center gap-4 sm:gap-10">
-        <GiftCardArt brand={b} className="h-36 rounded-3xl sm:h-64 sm:rounded-[2rem]" />
+      <div className="mt-6 grid items-center gap-5 sm:grid-cols-[1fr_1.1fr] sm:gap-10">
+        <GiftCardArt brand={b} className="rounded-2xl shadow-[0_18px_40px_-22px_rgba(23,37,54,0.35)] sm:rounded-[2rem]" />
         <div>
           <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#64748B]">{b.category}</span><StackPill stackable={b.stackable} /></div>
           <h1 data-testid="brand-page-name" className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#172536] sm:text-5xl">{b.name}</h1>

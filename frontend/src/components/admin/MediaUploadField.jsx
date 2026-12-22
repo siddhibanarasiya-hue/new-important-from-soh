@@ -6,7 +6,7 @@ import { mediaSrc } from "@/lib/media";
 
 const TYPES = ["image/png", "image/jpeg", "image/webp", "image/svg+xml"];
 
-export default function MediaUploadField({ label, value, onChange, testId, round = false, fallback }) {
+export default function MediaUploadField({ label, value, onChange, testId, round = false, wide = false, hint, fallback }) {
   const input = useRef(null);
   const [busy, setBusy] = useState(false);
   const shown = value ? mediaSrc(value) : fallback;
@@ -31,8 +31,9 @@ export default function MediaUploadField({ label, value, onChange, testId, round
   return (
     <div data-testid={testId}>
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">{label}</p>
-      <div className="mt-2 flex items-center gap-3">
-        <span className={`keep-light grid shrink-0 place-items-center overflow-hidden border border-[#E2DDD6] bg-[#FAF6F1] ${round ? "h-14 w-14 rounded-full" : "h-14 w-24 rounded-xl"}`}>
+      {hint && <p className="mt-1 text-xs text-[#64748B]">{hint}</p>}
+      <div className={`mt-2 flex gap-3 ${wide ? "flex-col items-start" : "items-center"}`}>
+        <span className={`keep-light grid shrink-0 place-items-center overflow-hidden border border-[#E2DDD6] bg-[#FAF6F1] ${round ? "h-14 w-14 rounded-full" : wide ? "aspect-[16/9] w-full max-w-sm rounded-2xl" : "h-14 w-24 rounded-xl"}`}>
           {shown ? <img data-testid={`${testId}-preview`} src={shown} alt="" className={`h-full w-full ${round ? "object-contain p-1" : "object-cover"}`} /> : <ImagePlus className="h-5 w-5 text-[#94A3B8]" />}
         </span>
         <div className="flex flex-wrap gap-2">

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Star, MessageSquarePlus } from "lucide-react";
 import { api } from "@/lib/api";
+import { useCatalog } from "@/context/CatalogContext";
 import { useApp, regionClass } from "@/context/AppContext";
 
 export const Stars = ({ n }) => (
@@ -22,6 +23,7 @@ const ReviewCard = ({ r, pending }) => (
 
 export default function Reviews() {
   const { openReview, region, user, reviewsVersion } = useApp();
+  const s = useCatalog().section("reviews", { overline: "Kind words", title: "In Our Shoppers' Words", subtitle: "", button_label: "Leave a review" });
   const [items, setItems] = useState([]);
   const [mine, setMine] = useState([]);
 
@@ -39,12 +41,13 @@ export default function Reviews() {
       <div id="region-reviews" className={`${regionClass(region, "reviews")} mx-auto max-w-7xl px-5 py-2 sm:px-8`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="overline">Kind words</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">In Our Shoppers' Words</h2>
+            <p className="overline">{s.overline}</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">{s.title}</h2>
+            {s.subtitle && <p className="mt-3 max-w-2xl text-base text-[#475569]">{s.subtitle}</p>}
           </div>
           <button data-testid="reviews-section-leave-review-btn" onClick={openReview}
             className="inline-flex items-center gap-2 rounded-full bg-[#172536] px-5 py-3 text-sm font-semibold text-white hover:bg-[#22364d]">
-            <MessageSquarePlus className="h-4 w-4" /> Leave a review
+            <MessageSquarePlus className="h-4 w-4" /> {s.button_label}
           </button>
         </div>
         {mine.length > 0 && (

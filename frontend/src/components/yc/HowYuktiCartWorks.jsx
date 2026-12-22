@@ -1,3 +1,4 @@
+import { useCatalog } from "@/context/CatalogContext";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Gift, ShoppingBag, Clock, Wallet } from "lucide-react";
@@ -32,13 +33,14 @@ export default function HowYuktiCartWorks() {
   }, [paused]);
 
   const S = STEPS[step];
+  const sec = useCatalog().section("how-it-works", { overline: "How YuktiCart works", title: "Pay less upfront, get more back later", subtitle: "One loop, five steps. Hover the orbit, tap a step, or let it play. The receipt on the right builds up as you go." });
   return (
     <section id="how-it-works" data-testid="how-it-works-section" className="scroll-mt-24 overflow-hidden py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="overline">How YuktiCart works</p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">Pay less upfront, get more back later</h2>
-          <p className="mt-3 text-base leading-relaxed text-[#475569]">One loop, five steps. Hover the orbit, tap a step, or let it play. The receipt on the right builds up as you go.</p>
+          <p className="overline">{sec.overline}</p>
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl lg:text-[42px]">{sec.title}</h2>
+          <p className="mt-3 text-base leading-relaxed text-[#475569]">{sec.subtitle}</p>
         </div>
         <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
           <div data-testid="how-it-works-circle" className="relative mx-auto aspect-square w-full max-w-[440px]" style={{ perspective: 1100 }}
