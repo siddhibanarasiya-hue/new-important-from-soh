@@ -20,7 +20,7 @@ html { scroll-behavior: smooth; }
 .font-sub, h1 + p, h2 + p, h3 + p, [role="dialog"] p[id$="-description"] { font-family: 'Libre Caslon Text', Georgia, serif; }
 .overline { font-family: 'Familjen Grotesk', 'Roboto', sans-serif; }
 .font-logo { font-family: 'Poppins', 'Familjen Grotesk', sans-serif; }
-.overline { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #2E936A; }
+.overline { text-decoration-line: none; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #2E936A; }
 .font-receipt { font-family: 'Courier Prime', 'Roboto Mono', Menlo, monospace; }
 
 .receipt-paper {
