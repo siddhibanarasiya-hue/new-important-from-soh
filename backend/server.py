@@ -403,7 +403,8 @@ async def add_claim(body: OrderClaimIn, user=Depends(current_user)):
 
 LOGO_TYPES = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}
 LOGO_MAX_BYTES = 2 * 1024 * 1024
-BRAND_KEY = re.compile(r"[a-z0-9-]{2,40}")
+SPOTLIGHT_KEYS = {"emergent", "sbi", "timesprime", "zet", "swiggy", "myntra"}
+MAGIC = {"png": (b"\x89PNG",), "jpg": (b"\xff\xd8\xff",), "webp": (b"RIFF",)}
 
 
 def storage_error(exc: Exception) -> HTTPException:
@@ -435,7 +436,7 @@ async def get_brand_logo(brand_key: str):
 
 @api.post("/admin/brand-logos/{brand_key}")
 async def upload_brand_logo(brand_key: str, file: UploadFile = File(...), user=Depends(admin_user)):
-    if not BRAND_KEY.fullmatch(brand_key):
+    if brand_key not in SPOTLIGHT_KEYS:
         raise HTTPException(400, "Invalid brand")
     ext = LOGO_TYPES.get(file.content_type or "")
     if not ext:
@@ -443,6 +444,8 @@ async def upload_brand_logo(brand_key: str, file: UploadFile = File(...), user=D
     data = await file.read()
     if len(data) > LOGO_MAX_BYTES:
         raise HTTPException(413, "Logo must be under 2 MB")
+    if not data.startswith(MAGIC[ext]) or (ext == "webp" and data[8:12] != b"WEBP"):
+        raise HTTPException(400, "Upload a PNG, JPG or WEBP image")
     try:
         result = await run_in_threadpool(put_object, f"{APP_NAME}/brand-logos/{brand_key}/{uuid.uuid4()}.{ext}", data, file.content_type)
     except (requests.RequestException, RuntimeError) as exc:

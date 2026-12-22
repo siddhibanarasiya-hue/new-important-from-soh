@@ -72,3 +72,7 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 
 ## Iteration 12 (Dec 2026)
 - Fonts: Plus Jakarta Sans (titles, headings, category names via .font-display/h1-h4), Lato (subtitles: .overline, .font-sub, paragraph right after a heading, dialog descriptions), Roboto (body text). Logo (Poppins) and receipt (Courier Prime) unchanged
+
+## Iteration 13 (Dec 2026)
+- Brand Spotlight: button renamed "Grab Deal" (no "gift card" wording on cards); circular brand logo slot on each card (icon fallback). Admin sees camera badge to upload PNG/JPG/WEBP ≤2MB -> Emergent Object Storage (backend/storage.py, db.brand_logos). Public GET /api/brand-logos, /api/brand-logos/{key}; admin POST /api/admin/brand-logos/{key}
+- Grab Deal now links to the brand page. Logo upload limited to spotlight keys + magic-byte check. Mobile: theme toggle moves into hamburger menu below sm; account button truncated so navbar fits at 360px

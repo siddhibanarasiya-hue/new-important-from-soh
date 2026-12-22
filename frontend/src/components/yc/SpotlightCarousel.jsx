@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Sparkles, CreditCard, Crown, Landmark, UtensilsCrossed, Shirt } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import { brandBySlug } from "@/data/brands";
-import { useApp } from "@/context/AppContext";
 import { api } from "@/lib/api";
 import BrandLogoSlot from "./BrandLogoSlot";
 
@@ -17,7 +15,6 @@ const OFFERS = [
 ];
 
 const OfferCard = ({ o, logo, onLogo }) => {
-  const { openBuy } = useApp();
   return (
     <div data-testid={`spotlight-offer-${o.key}`} className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-[#E2DDD6] bg-white">
       <div className="keep-light relative h-36 overflow-hidden p-3 sm:h-52 sm:p-6" style={{ background: o.bg }}>
@@ -40,8 +37,8 @@ const OfferCard = ({ o, logo, onLogo }) => {
           {o.link ? <Link to={o.link} data-testid={`spotlight-view-${o.key}`} className="text-xs font-semibold text-[#172536] hover:underline sm:text-sm">View offer →</Link>
             : <span className="text-[10px] text-[#64748B] sm:text-xs">Terms shared at launch</span>}
           {o.buy ? (
-            <button data-testid={`spotlight-grab-deal-${o.key}`} onClick={() => openBuy(brandBySlug(o.buy))}
-              className="rounded-full bg-[#172536] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#22364d] sm:px-4 sm:py-2 sm:text-sm">Grab Deal</button>
+            <Link to={o.link} data-testid={`spotlight-grab-deal-${o.key}`}
+              className="rounded-full bg-[#172536] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#22364d] sm:px-4 sm:py-2 sm:text-sm">Grab Deal</Link>
           ) : <span className="rounded-full bg-[#F7B282]/40 px-2 py-1 text-[10px] font-semibold sm:px-3 sm:py-1.5 sm:text-xs text-[#172536]">Going live soon</span>}
         </div>
       </div>

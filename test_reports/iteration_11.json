@@ -1,0 +1,40 @@
+{
+  "summary": "Tested the Brand Spotlight logo slots and the 'Grab Deal' button, backend and frontend. Backend: 8 of 8 pytest tests pass (test_brand_logos.py), using real Emergent Object Storage. The public list and read routes work, upload needs an admin (401 with no token, 403 for a shopper), and the server rejects the wrong file type (400), files over 2 MB (413) and bad keys (400). A new upload replaces the old one, the bytes read back match what was uploaded with Content-Type image/png, and the DB record has owner_id, storage_path 'yukticart/brand-logos/...', content_type, size and is_deleted. The response never includes the storage key or storage_path. Frontend: no 'gift card' wording inside the spotlight section. Emergent, TimesPrime, Swiggy and Myntra show a 'Grab Deal' button, which opens the buy modal for the right brand. All 6 cards have a round logo slot. Only the admin sees the camera button; signed-out visitors and shoppers do not. In the UI, a PDF or a file over 2 MB gets a clear toast. A valid PNG shows 'Logo updated', appears straight away, and still shows after reload and for signed-out visitors. Network calls go only to /api/brand-logos*. Arrows and autoplay work. Light, dark and mobile (390px) look fine.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/brand-logos/{key}", "issue": "Any key matching [a-z0-9-]{2,40} is accepted, not just the 6 spotlight keys. An admin typo creates records that nothing shows. Checking against an allow-list of offer keys would be safer."},
+      {"endpoint": "POST /api/admin/brand-logos/{key}", "issue": "The file type comes only from the Content-Type the client sends. A PDF sent as image/png was stored (200). It is then served publicly as image/png. Checking the magic bytes (PNG/JPEG/WEBP) would fix this."},
+      {"endpoint": "POST /api/admin/brand-logos/{key}", "issue": "The size check runs only after the whole file is read into memory. This is fine at 2 MB, but there is no early limit on request size."},
+      {"endpoint": "admin brand logos", "issue": "There is no delete or reset route, so an admin cannot remove a logo and go back to the icon."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Navbar (mobile 390px, signed in)", "issue": "The wallet icon button overlaps the 'Cart' part of the logo. The right-hand group is too wide. This was already reported in iteration 10 and is unrelated to this change.", "selector": "[data-testid=nav-wallet-button]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home / Grab Deal modal", "issues": ["The buy modal opened by Grab Deal is still titled e.g. 'Emergent Gift Card' ([data-testid=buy-modal-brand]), and the hero search placeholder says 'gift cards'. These are outside the spotlight cards. Check whether the user wants 'gift card' removed everywhere on the home page."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_brand_logos.py", "/app/test_reports/pytest/brand_logos.xml"],
+  "action_items": [
+    "Optional: limit brand_key to the known spotlight offer keys",
+    "Optional: check image magic bytes, not just the client's Content-Type",
+    "Optional: add an admin route to remove a logo",
+    "Fix the mobile navbar overlap (carried over from iteration 10)",
+    "Decide whether the buy modal title 'X Gift Card' should also change, given the user's request"
+  ],
+  "critical_code_review_comments": [
+    "BrandLogoSlot.jsx: the client-side type and size checks match the backend. The file input is reset so the same file can be chosen again. Good.",
+    "GET /api/brand-logos/{key} sends Cache-Control public max-age=86400. The frontend adds ?v=<id> to bust the cache. Fine, but a URL without v stays cached for 24h.",
+    "list_brand_logos reads every non-deleted record. Fine, since only one live record per key is kept."
+  ],
+  "updated_files": ["/app/backend/tests/test_brand_logos.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Uploaded test PNG logos for 'swiggy' only. The old ones are soft-deleted by the app's own replace logic. The final live swiggy logo is a plain orange square (id b7631a5e-...), the same as the main agent's test logo. Created one 'not-a-brand' record to check the key issue and deleted it by id. Created TEST_ shopper accounts with random 7xxxxxxxxx phones.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Admin 9999999999. Token is in localStorage 'yc_token'. Logo tests upload to the 'swiggy' key, so the live swiggy logo is replaced on every run. There is no delete route."
+}
