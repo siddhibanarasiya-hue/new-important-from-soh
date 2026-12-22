@@ -4,7 +4,6 @@ import { SHOWCASE } from "@/data/brands";
 import { useCatalog } from "@/context/CatalogContext";
 import { useApp, regionClass } from "@/context/AppContext";
 import { GiftCardArt } from "./GiftCardArt";
-import { StackPill } from "./Logo";
 
 export const BrandCard = ({ b, prefix = "brand" }) => (
   <Link to={`/brands/${b.slug}`} data-testid={`${prefix}-card-${b.slug}`}
@@ -12,8 +11,7 @@ export const BrandCard = ({ b, prefix = "brand" }) => (
     <GiftCardArt brand={b} className="rounded-2xl" />
     <p className="mt-2.5 truncate font-display text-sm font-bold text-[#172536] sm:mt-3 sm:text-lg">{b.name}</p>
     <p className="mt-0.5 text-xs text-[#475569] sm:text-sm">{b.gc}% off{b.stackable && <span className="font-semibold text-[#2E936A]"> + {b.cb}% cashback</span>}</p>
-    <div className="mt-auto flex items-center justify-between gap-2 pt-2.5">
-      <StackPill stackable={b.stackable} />
+    <div className="mt-auto flex items-center justify-end gap-2 pt-2.5">
       <ArrowRight className="h-4 w-4 shrink-0 text-[#172536] transition-transform group-hover:translate-x-1" />
     </div>
   </Link>
@@ -22,7 +20,7 @@ export const BrandCard = ({ b, prefix = "brand" }) => (
 export default function BrandsShowcase() {
   const { region } = useApp();
   const { brands, brandBySlug, section } = useCatalog();
-  const s = section("brands", { overline: "Brands", title: "Brands you already shop", subtitle: "Open any brand to see its gift card values, cashback and your real price.", button_label: "View all" });
+  const s = section("brands", { overline: "Brands", title: "Your Go-To Brands", subtitle: "Open any brand to see its gift card values, cashback and your real price.", button_label: "View all" });
   const featured = brands.filter((b) => b.featured);
   const list = (featured.length ? featured : SHOWCASE.map(brandBySlug).filter(Boolean)).slice(0, 10);
   return (

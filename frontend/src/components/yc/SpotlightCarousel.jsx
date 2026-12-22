@@ -59,7 +59,7 @@ export const OfferCard = ({ o }) => {
       </div>
       <div className="flex flex-1 flex-col p-3 sm:p-6">
         <p className="font-display text-sm font-bold text-[#172536] sm:text-xl">{o.partner}</p>
-        <p className="mt-1 text-[11px] text-[#475569] sm:text-sm">{o.line}</p>
+        <p className="font-sub mt-1 text-[11px] text-[#475569] sm:text-sm">{o.line}</p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3 sm:pt-5">
           {o.button_link ? <SmartLink to={o.button_link} data-testid={`spotlight-view-${o.key}`} className="text-xs font-semibold text-[#172536] hover:underline sm:text-sm">View offer →</SmartLink>
             : <span className="text-[10px] text-[#64748B] sm:text-xs">Terms shared at launch</span>}

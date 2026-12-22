@@ -38,18 +38,18 @@ SEED_CATEGORIES = [
 ]
 
 SEED_BANNERS = [
-    ("hero", "Best savings path, calculated", "Find the best savings path. Every rupee matters.",
-     "YuktiCart compares gift card discounts and cashback, then calculates the path that gives you the highest saving, before you pay.", "How it works"),
+    ("hero", "", "We do the math; *You keep the savings*.",
+     "YuktiCart stacks gift card discounts and cashback to find your smartest savings combination before checkout.", "How it works"),
     ("spotlight", "Brand Spotlight", "Top deals right now", "Partner offers and the biggest stacked savings, in one place.", ""),
-    ("categories", "Categories", "Shop by category", "", ""),
-    ("brands", "Brands", "Brands you already shop", "Open any brand to see its gift card values, cashback and your real price.", "View all"),
-    ("how-it-works", "How YuktiCart works", "Pay less upfront, get more back later",
+    ("categories", "Categories", "Categories to Shop", "", ""),
+    ("brands", "Brands", "Your Go-To Brands", "Open any brand to see its gift card values, cashback and your real price.", "View all"),
+    ("how-it-works", "How YuktiCart works", "Save Before You Shop. Earn After You Shop.",
      "One loop, five steps. Hover the orbit, tap a step, or let it play. The receipt on the right builds up as you go.", ""),
     ("wallet", "", "Your savings, all in one place",
      "See pending and confirmed cashback, saved gift card picks and Order ID claims.", "Open Wallet"),
     ("why-we-built", "Why we built YuktiCart", "Every rupee has a story behind it.",
      "YuktiCart puts the smart way in one place: a discounted gift card, cashback on top, and your real price shown clearly before you pay.", ""),
-    ("reviews", "Kind words", "In Our Shoppers' Words", "", "Leave a review"),
+    ("reviews", "Kind words", "Don't Just Take Our Word for It.", "", "Leave a review"),
 ]
 HOME_BRANDS = ["amazon", "flipkart", "myntra", "nykaa", "ajio", "swiggy", "croma", "emergent", "bigbasket", "bookmyshow"]
 SPOTLIGHT_THEMES = ("mint", "peach", "mist")
@@ -318,8 +318,8 @@ def build_catalog_router(db, admin_user) -> APIRouter:
         slug = slugify(body.name)
         if len(slug) < 2:
             raise HTTPException(400, "Brand name needs at least 2 letters or numbers")
-        existing = await db.brands.find_one({"slug": slug}, {"_id": 0, "deleted": 1})
-        if existing and not existing.get("deleted"):
+        existing = await db.brands.find_one({"slug": slug}, {"_id": 0, "slug": 1, "deleted": 1})
+        if existing is not None and not existing.get("deleted"):
             raise HTTPException(409, "A brand with this name already exists")
         last = await db.brands.find_one({"deleted": {"$ne": True}}, {"order": 1}, sort=[("order", -1)])
         doc = {**body.model_dump(), "slug": slug, "color": "#172536", "denoms": [500, 1000, 2000, 5000],

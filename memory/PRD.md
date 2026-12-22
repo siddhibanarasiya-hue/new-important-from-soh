@@ -93,3 +93,7 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 - Home Sections tab: overline/title/subtitle/button text/image/show-hide for hero, spotlight, categories, brands, how-it-works, wallet, why-we-built, reviews (banners collection, /api/banners returns all with active flag)
 - Admin tabs: Brands, Brand Spotlight, Home Sections, Categories, Reviews, Order Claims
 - Post-test (iteration_13): featured cap 10 (400), brand image_fit cover|contain (contain = logo on white with padding; set for flipkart, croma, myntra, swiggy), upload size/ratio warning toast, spotlight image_only option (no overlay/value), navbar + hero links hidden when section off, tablet grid 2 cols, spotlight new order = max+1. Backend tests 120 pass
+
+## Iteration 16 (Dec 2026)
+- Admin add/remove brands: POST /api/admin/brands (name→slug, 409 duplicate, re-add of removed slug allowed), DELETE /api/admin/brands/{slug} (soft delete: deleted/active/featured false; seeding never revives). Deleted brands excluded from /api/catalog, /api/admin/catalog and updates (404)
+- Image size specs (components/admin/specs.js) shown on every upload field + "Image sizes guide" table on /admin: Brand 1600×900 16:9, Spotlight logo 400×400, Spotlight bg 1200×675 16:9 (panel now aspect 16:9 on sm+), Hero 1920×1080, Wallet icon 200×200, Why-we-built 1600×900 (image now aspect 16:9), Category tile 1000×800 5:4. Upload checks actual px and shows "perfect fit" or a warning

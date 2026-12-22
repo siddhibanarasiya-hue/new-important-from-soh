@@ -29,7 +29,7 @@ const useTiles = () => {
 
 export default function Categories() {
   const tiles = useTiles();
-  const s = useCatalog().section("categories", { overline: "Categories", title: "Shop by category", subtitle: "" });
+  const s = useCatalog().section("categories", { overline: "Categories", title: "Categories to Shop", subtitle: "" });
   return (
     <section id="categories" data-testid="categories-section" className="scroll-mt-24 pb-14 sm:pb-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">

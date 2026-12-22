@@ -33,7 +33,7 @@ export default function HowYuktiCartWorks() {
   }, [paused]);
 
   const S = STEPS[step];
-  const sec = useCatalog().section("how-it-works", { overline: "How YuktiCart works", title: "Pay less upfront, get more back later", subtitle: "One loop, five steps. Hover the orbit, tap a step, or let it play. The receipt on the right builds up as you go." });
+  const sec = useCatalog().section("how-it-works", { overline: "How YuktiCart works", title: "Save Before You Shop. Earn After You Shop.", subtitle: "One loop, five steps. Hover the orbit, tap a step, or let it play. The receipt on the right builds up as you go." });
   return (
     <section id="how-it-works" data-testid="how-it-works-section" className="scroll-mt-24 overflow-hidden py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -83,7 +83,7 @@ export default function HowYuktiCartWorks() {
               <motion.div key={step} data-testid="how-step-detail" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.3 }}>
                 <p className="text-sm font-bold text-[#2E936A]">0{step + 1}</p>
                 <h3 className="mt-2 font-display text-2xl font-bold text-[#172536]">{S.t}</h3>
-                <p className="mt-3 text-lg leading-relaxed text-[#475569]">{S.d}</p>
+                <p className="font-sub mt-3 text-lg leading-relaxed text-[#475569]">{S.d}</p>
               </motion.div>
             </AnimatePresence>
             <div data-testid="how-receipt" className="mt-6 rounded-3xl border border-[#E2DDD6] bg-white p-5 shadow-[0_18px_50px_rgba(23,37,54,0.10)]">

@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AppProvider } from "@/context/AppContext";
 import { CatalogProvider } from "@/context/CatalogContext";
 import AdminPage from "@/pages/AdminPage";
+import InfoPage, { INFO_PAGES } from "@/pages/InfoPage";
 import Navbar from "@/components/yc/Navbar";
 import Footer from "@/components/yc/Footer";
 import CatalogDialog from "@/components/yc/CatalogDialog";
@@ -32,6 +33,7 @@ function App() {
             <Route path="/wallet" element={<WalletPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/admin" element={<AdminPage />} />
+            {Object.entries(INFO_PAGES).map(([path, title]) => <Route key={path} path={`/${path}`} element={<InfoPage title={title} />} />)}
           </Routes>
           <Footer />
           <CatalogDialog />

@@ -49,6 +49,7 @@ const SectionCard = ({ item, label, opts, onSaved }) => {
       </div>
       <label><Lbl>Small label above</Lbl><input data-testid={`${t}-overline`} value={f.overline} onChange={(e) => set("overline", e.target.value)} className={inputCls} /></label>
       <label><Lbl>Title</Lbl><input data-testid={`${t}-title`} value={f.title} onChange={(e) => set("title", e.target.value)} className={inputCls} /></label>
+      {item.key === "hero" && <p className="-mt-1.5 text-xs text-[#64748B]">Wrap words in *stars* to colour them peach, e.g. We do the math; *You keep the savings*.</p>}
       <label><Lbl>Subtitle</Lbl><textarea data-testid={`${t}-subtitle`} rows={2} value={f.subtitle} onChange={(e) => set("subtitle", e.target.value)} className={`${inputCls} resize-none`} /></label>
       {opts.button && <label><Lbl>Button text</Lbl><input data-testid={`${t}-button`} value={f.button_label} onChange={(e) => set("button_label", e.target.value)} className={inputCls} /></label>}
       {opts.image && <MediaUploadField label="Image" value={f.image_url} onChange={(v) => set("image_url", v)} testId={`${t}-image`} fallback={item.key === "why-we-built" ? IMG.family2 : undefined} spec={SPECS[opts.image]} />}

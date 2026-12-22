@@ -15,7 +15,7 @@ const ReviewCard = ({ r, pending }) => (
       {pending ? <span data-testid="review-pending-badge" className="rounded-full bg-[#F7B282]/40 px-2.5 py-1 text-xs font-semibold text-[#172536]">Pending approval</span>
         : <span className="rounded-full bg-[#FAF6F1] px-2.5 py-1 text-xs font-medium text-[#64748B]">{r.store}</span>}
     </div>
-    <p className="mt-3 flex-1 text-xs leading-relaxed sm:mt-4 sm:text-[15px] text-[#172536]">“{r.comment}”</p>
+    <p className="font-sub mt-3 flex-1 text-xs leading-relaxed sm:mt-4 sm:text-[15px] text-[#172536]">“{r.comment}”</p>
     {r.savings && <p className="mt-4 text-sm font-bold text-[#2E936A]">{r.savings}</p>}
     <p className="mt-3 text-sm text-[#64748B]">{r.name}{r.city ? ` · ${r.city}` : ""}</p>
   </div>
@@ -23,7 +23,7 @@ const ReviewCard = ({ r, pending }) => (
 
 export default function Reviews() {
   const { openReview, region, user, reviewsVersion } = useApp();
-  const s = useCatalog().section("reviews", { overline: "Kind words", title: "In Our Shoppers' Words", subtitle: "", button_label: "Leave a review" });
+  const s = useCatalog().section("reviews", { overline: "Kind words", title: "Don't Just Take Our Word for It.", subtitle: "", button_label: "Leave a review" });
   const [items, setItems] = useState([]);
   const [mine, setMine] = useState([]);
 
