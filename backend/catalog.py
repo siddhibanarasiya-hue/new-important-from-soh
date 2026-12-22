@@ -16,7 +16,7 @@ from storage import APP_NAME, get_object, put_object
 MEDIA_TYPES = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/svg+xml": "svg"}
 MEDIA_MAX_BYTES = 2 * 1024 * 1024
 MEDIA_PREFIX = "/api/media/"
-SVG_BLOCK = re.compile(rb"<script|<foreignobject|<iframe|<embed|<object|<!entity|javascript:|\son[a-z]+\s*=", re.I)
+SVG_BLOCK = re.compile(rb"<script|<foreignobject|<iframe|<embed|<object|<!entity|<use[\s/>]|@import|javascript:|data:|xlink:href|[\s/\"']on[a-z]+\s*=", re.I)
 BRAND_CATEGORIES = ("Beauty", "Clothing", "Finance", "Electronics", "Groceries", "Fashion", "Healthcare", "Other")
 
 CATALOG_INDEXES = {
@@ -209,11 +209,13 @@ def build_catalog_router(db, admin_user) -> APIRouter:
         status = {"approve": "Approved", "reject": "Rejected"}.get(action)
         if not status:
             raise HTTPException(400, "Unknown action")
+        if not await db.order_claims.find_one({"id": claim_id}, {"_id": 1}):
+            raise HTTPException(404, "Claim not found")
         doc = await db.order_claims.find_one_and_update(
-            {"id": claim_id}, {"$set": {"status": status, "reviewed_at": now_iso(), "reviewed_by": user["phone"]}},
+            {"id": claim_id, "status": "Under review"}, {"$set": {"status": status, "reviewed_at": now_iso(), "reviewed_by": user["phone"]}},
             projection=no_id, return_document=True)
         if not doc:
-            raise HTTPException(404, "Claim not found")
+            raise HTTPException(409, "This claim was already reviewed")
         return doc
 
     return r

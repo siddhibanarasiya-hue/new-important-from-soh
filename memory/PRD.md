@@ -76,3 +76,12 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 ## Iteration 13 (Dec 2026)
 - Brand Spotlight: button renamed "Grab Deal" (no "gift card" wording on cards); circular brand logo slot on each card (icon fallback). Admin sees camera badge to upload PNG/JPG/WEBP ≤2MB -> Emergent Object Storage (backend/storage.py, db.brand_logos). Public GET /api/brand-logos, /api/brand-logos/{key}; admin POST /api/admin/brand-logos/{key}
 - Grab Deal now links to the brand page. Logo upload limited to spotlight keys + magic-byte check. Mobile: theme toggle moves into hamburger menu below sm; account button truncated so navbar fits at 360px
+
+## Iteration 14 (Dec 2026) — Admin Panel + DB/Storage catalog
+- backend/catalog.py (router built with db + admin_user): collections brands (seeded from backend/catalog_seed.json, 22), categories (7), banners (hero, wallet, why-we-built), media; idempotent $setOnInsert seeding on startup
+- Public: GET /api/catalog (active brands w/o trackier_url + active categories), GET /api/banners, GET /api/media/{path} (nosniff + CSP sandbox)
+- Admin (admin_user → 401/403): POST /api/admin/media/upload (png/jpg/webp/svg ≤2MB, magic-byte + SVG script/handler blocklist, UUID path yukticart/media/), GET /api/admin/catalog, PUT /api/admin/brands/{slug}, PUT /api/admin/categories/{key}, PUT /api/admin/banners/{key}, GET /api/admin/order-claims, POST /api/admin/order-claims/{id}/{approve|reject}
+- Frontend: CatalogContext (static brands.js fallback, refresh after admin save), lib/media.js mediaSrc; BrandMark/GiftCardArt/BrandsShowcase/Categories/Hero/WalletBanner/WhyWeBuilt/Spotlight + BrandsPage/StorePage/CatalogDialog/Review/OrderClaim forms read catalog
+- /admin page (pages/AdminPage.jsx, components/admin/*): tabs Reviews (AdminModeration moved off home), Brands & Images, Banners & Categories, Order Claims; navbar account menu "Admin panel" link for admins
+- Post-test fixes: SVG filter hardened (/onload, <use, data:, xlink:href, @import), claims can only be reviewed once (409), Spotlight shows DB rates for non-stackable, hero receipt reads catalog, Most Loved counts only visible brands, dark-mode admin tab contrast. Backend tests 103/103
+- Backlog: media cleanup for replaced images, Trackier click/postback, real SMS OTP, 'Clothing' tile

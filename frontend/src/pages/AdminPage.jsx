@@ -11,7 +11,7 @@ import ContentAdmin from "@/components/admin/ContentAdmin";
 import OrderClaimsAdmin from "@/components/admin/OrderClaimsAdmin";
 
 const TABS = [["reviews", "Reviews"], ["brands", "Brands & Images"], ["content", "Banners & Categories"], ["claims", "Order Claims"]];
-const trig = "rounded-full px-4 py-2 text-sm font-semibold text-[#475569] data-[state=active]:bg-[#172536] data-[state=active]:text-white data-[state=active]:shadow-none";
+const trig = "rounded-full px-4 py-2 text-sm font-semibold text-[#475569] data-[state=active]:bg-[#172536] data-[state=active]:text-white data-[state=active]:shadow-none dark:data-[state=active]:bg-[#F7B282] dark:data-[state=active]:text-[#172536]";
 
 const Gate = ({ title, text, action }) => (
   <main data-testid="admin-gate" className="mx-auto max-w-xl px-5 pb-24 pt-36 text-center">

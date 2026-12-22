@@ -1,0 +1,44 @@
+{
+  "summary": "Tested the Admin Panel and the catalog/media layer, backend and frontend. Backend: 46 of 47 pytest tests pass (tests/test_admin_catalog.py, run with -n 0), using real Emergent Object Storage. Working: GET /api/catalog returns 22 brands with no trackier_url or _id, plus 7 categories in order. GET /api/banners returns hero, wallet and why-we-built. All 8 admin routes return 401 with no token and 403 for a shopper who finished sign-up. Uploads of PNG, JPG, WEBP and SVG return {url, storage_path, content_type, size} with url /api/media/yukticart/media/<uuid>.<ext>. The same file uploaded twice gets two different paths. Reading the url back returns the same bytes, the right content type, nosniff and a CSP sandbox header. PDF and GIF, fake bytes, SVG with <script> or ' onload=', and files over 2MB are rejected (400/413). An unknown media path returns 404. Brand, category and banner PUT validation works (422), and an unknown key returns 404. Setting active=false hides the item from the public catalog. Order-claim approve and reject work, and the user's wallet shows the new status. The 1 failure: an SVG written as <svg/onload=...> gets past the filter (200). Frontend: on /admin, a signed-out visitor sees the gate with a Sign in button that opens the sign-in dialog. A shopper sees 'Admins only'. The admin sees all 4 tabs and the nav-admin-link in the account menu. Brands tab: search, expand, editing gc/cb, category, stackable and active, uploading a logo and artwork, the PDF and >2MB toasts, 'Use default' falling back to the stock photo, and Save all work. Home showcase, the store page (artwork plus logo circle) and the brands page show the new rates and images. Hiding a brand removes it from home and from /brands, where the count drops to 21. I checked changes show up without a reload by navigating inside the app after saving. Banners & Categories tab: hero, wallet and why-we-built title/subtitle/image, and category name/subtitle/image/order/visible all show on home (order changed, Electronics hidden). Order Claims tab: filters and approve/reject update the list. Reviews tab: approve and reject remove the item from the list. Home has no moderation panel. Regression: OTP sign-in through the UI works, Spotlight Grab Deal links go to the store pages, the shopper wallet shows Approved/Rejected claims, /admin in dark mode is readable, mobile at 390px has no horizontal overflow, and there were no page errors. Everything I changed is back to the defaults from catalog_seed.json. That includes the nykaa logo_url the main agent had set, now ''.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/media/upload", "issue": "The SVG filter misses '<svg/onload=alert(1) ...>'. The regex \\son[a-z]+\\s*= needs whitespace before 'on', and '/' also separates attributes in SVG/HTML. Upload returned 200. Risk is limited: the file is shown through <img>, and the media route sends CSP 'sandbox' and nosniff. Still, fix it with [\\s/]on[a-z]+\\s*= or parse and allow-list the SVG. Also consider blocking <use href=, xlink:href=data: and <style>@import."},
+      {"endpoint": "media", "issue": "There is no route to delete or garbage-collect media. Every Replace or 'Use default' leaves an orphan file in object storage and in db.media. Test runs leave orphans too."},
+      {"endpoint": "GET /api/admin/order-claims", "issue": "It returns at most 300 claims and has no paging. The approve/reject route lets an already approved or rejected claim be switched again, with no check on the current state. That may be intended."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SpotlightCarousel withCatalog", "issue": "If an admin turns off stackable for swiggy or myntra, the card keeps the static value '11%' / '13%' and the line '6% off + 5% cashback, stacked'. The DB values are only used when stackable is true, so the card is misleading.", "selector": "[data-testid=spotlight-offer-swiggy]", "priority": "LOW"},
+      {"component": "Hero SavingsReceipt", "issue": "It still uses the static brandBySlug('nykaa') from data/brands.js, so admin rate changes for Nykaa do not reach the hero receipt or the floating '7% off' chips.", "selector": "hero receipt", "priority": "LOW"},
+      {"component": "GiftCardOrders.brandFor", "issue": "It looks brands up in the static BRANDS list, not the catalog. It falls back to the catalog in places, but a renamed brand will not match.", "selector": "wallet gift card orders", "priority": "LOW"},
+      {"component": "Categories tiles", "issue": "The brand category list includes 'Clothing' (used by e.g. Max Fashion), but no tile has that category, so those brands are never counted on a tile. The 'Most Loved' count uses the static MOST_LOVED length and still counts hidden brands.", "selector": "[data-testid^=category-tile-]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/admin dark mode", "issues": ["The active tab trigger is hard to tell apart in dark mode. Its background is almost the same colour as the tab list. Give it a stronger fill (e.g. peach #F7B282 with navy text, like the active claims filter)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_admin_catalog.py", "/app/test_reports/pytest/admin_catalog.xml"],
+  "action_items": [
+    "Harden the SVG filter in catalog.py SVG_BLOCK: use [\\s/]on[a-z]+\\s*= and consider blocking <use, xlink:href and data: URIs",
+    "Optional: add media cleanup (soft-delete orphans), or a delete route",
+    "Optional: make SpotlightCarousel use DB rates when stackable is false, and SavingsReceipt use the catalog's nykaa entry",
+    "Optional: map the 'Clothing' brand category to the Fashion tile, or remove it from the list",
+    "Optional: make the active admin tab clearer in dark mode"
+  ],
+  "critical_code_review_comments": [
+    "catalog.py: the media route checks the db.media record before reading storage. Good, because it blocks reading arbitrary storage paths. The upload response does not include the storage key.",
+    "catalog.py update_one: exclude_unset is used correctly. Category order le=100 is enforced. check_image_url accepts any https:// host, which is fine for admins.",
+    "AdminPage: if the admin catalog fails to load, the user gets a toast but the tab stays on 'Loading…' for good. A retry or error state would help.",
+    "BrandsAdmin: the editor's state is set once, when it mounts. A saved row shows the server data because the row re-renders. Fine.",
+    "nav-logo is a plain <a href='/'>, so clicking it reloads the page and shows the splash loader again. Using a Link would keep navigation inside the app."
+  ],
+  "updated_files": ["/app/backend/tests/test_admin_catalog.py"],
+  "success_rate": {"backend": "98% (46/47)", "frontend": "100% of requested flows"},
+  "seed_data_creation": "Created TEST_ shopper accounts with random 7xxxxxxxxx phones, including 7203344162 (TEST_UIShopper). Created TEST_ order claims and 2 TEST_ reviews; both reviews ended up rejected, so neither is public. Uploaded a few small test images (orphans, since there is no delete route). The '<svg/onload>' test file was soft-deleted by id. All brands, categories and banners are restored to the seed values, and nykaa logo_url is ''.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Admin is 9999999999; the token is in localStorage 'yc_token'. Run with: cd /app/backend && pytest tests/test_admin_catalog.py -n 0. Use serial mode, because the tests hide croma and edit myntra/beauty/wallet, which would race with the count tests. The tests put the original values back themselves. /tmp/restore.py (not saved) put everything back to catalog_seed.json and the starting snapshot."
+}

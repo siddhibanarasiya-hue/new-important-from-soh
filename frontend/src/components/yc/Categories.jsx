@@ -6,7 +6,7 @@ import { useCatalog } from "@/context/CatalogContext";
 import { mediaSrc } from "@/lib/media";
 
 const TILES = [
-  { key: "most-loved", img: IMG.family, name: "Most Loved", sub: "Top picks shoppers save on most", n: () => MOST_LOVED.length, I: Heart, bg: "#172536", dark: true, to: "/brands?category=Most%20Loved", wide: true },
+  { key: "most-loved", img: IMG.family, name: "Most Loved", sub: "Top picks shoppers save on most", n: (c, live) => MOST_LOVED.filter(live).length, I: Heart, bg: "#172536", dark: true, to: "/brands?category=Most%20Loved", wide: true },
   { key: "beauty", img: IMG.beauty2, name: "Beauty", sub: "Skincare, makeup & more", n: (c) => c("Beauty"), I: Sparkles, bg: "#FBF1E8", to: "/brands?category=Beauty" },
   { key: "fashion", img: IMG.fashion, name: "Fashion", sub: "Clothes, shoes & accessories", n: (c) => c("Fashion"), I: Shirt, bg: "#EEF6F1", to: "/brands?category=Fashion" },
   { key: "health-personal-care", img: IMG.health, name: "Health & Personal Care", sub: "Medicines, wellness & self-care", n: (c) => c("Healthcare"), I: HeartPulse, bg: "#F1F3F6", to: "/brands?category=Healthcare" },
@@ -18,10 +18,11 @@ const TILES = [
 const useTiles = () => {
   const { brands, categories } = useCatalog();
   const count = (c) => brands.filter((b) => b.category === c).length;
+  const live = (slug) => brands.some((b) => b.slug === slug);
   const merged = TILES.map((t, i) => {
     const d = categories.find((c) => c.key === t.key);
     return { ...t, name: d?.name || t.name, sub: d?.subtitle || t.sub, img: d?.image_url ? mediaSrc(d.image_url) : t.img,
-      order: d?.order ?? i, hidden: categories.length > 0 && !d, n: t.n(count) };
+      order: d?.order ?? i, hidden: categories.length > 0 && !d, n: t.n(count, live) };
   });
   return merged.filter((t) => !t.hidden).sort((a, b) => a.order - b.order);
 };

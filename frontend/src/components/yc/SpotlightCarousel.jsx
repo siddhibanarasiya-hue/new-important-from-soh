@@ -49,7 +49,8 @@ const OfferCard = ({ o, logo, onLogo }) => {
 
 const withCatalog = (o, brand) => {
   if (!brand) return o;
-  const live = o.unit === "saved" && brand.stackable ? { value: `${brand.gc + brand.cb}%`, line: `${brand.gc}% off + ${brand.cb}% cashback, stacked` } : {};
+  const live = o.unit !== "saved" ? {} : brand.stackable ? { value: `${brand.gc + brand.cb}%`, line: `${brand.gc}% off + ${brand.cb}% cashback, stacked` }
+    : { value: `${Math.max(brand.gc, brand.cb)}%`, line: `${brand.gc}% off or ${brand.cb}% cashback, one at a time`, tag: "Best offer" };
   return { ...o, ...live, catalogLogo: brand.logo };
 };
 

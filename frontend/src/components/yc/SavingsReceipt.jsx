@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Percent, IndianRupee, ShieldCheck } from "lucide-react";
-import { brandBySlug, calc, inr } from "@/data/brands";
+import { calc, inr } from "@/data/brands";
+import { useCatalog } from "@/context/CatalogContext";
 
 const FACE = 2000;
 const RECEIPT_ID = "YC-21-12-2442";
@@ -36,7 +37,8 @@ const Chip = ({ side, icon: I, title, value, testId, delay }) => (
 );
 
 export default function SavingsReceipt() {
-  const brand = brandBySlug("nykaa");
+  const { brandBySlug, brands } = useCatalog();
+  const brand = brandBySlug("nykaa") || brands[0];
   const r = calc(FACE, brand.gc, brand.cb, brand.stackable);
   const [base] = useState(BASE);
 

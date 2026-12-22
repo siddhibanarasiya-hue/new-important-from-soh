@@ -27,7 +27,8 @@ const Field = ({ label, value, testId, secret }) => {
 
 const CardDialog = ({ order, onClose }) => {
   const { brands } = useCatalog();
-  const art = brands.find((b) => b.name === order?.brand) || brandFor(order?.brand);
+  const base = brandFor(order?.brand);
+  const art = brands.find((b) => b.name === order?.brand || b.slug === base.slug) || base;
   return (
   <Dialog open={!!order} onOpenChange={(o) => !o && onClose()}>
     {order && (
