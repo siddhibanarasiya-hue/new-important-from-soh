@@ -10,7 +10,10 @@ from pathlib import Path
 from typing import Optional, List
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, APIRouter, HTTPException, Depends, Header
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, Header, File, UploadFile, Response
+import requests
+from starlette.concurrency import run_in_threadpool
+from storage import APP_NAME, get_object, put_object
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, field_validator
 from pymongo import ASCENDING, DESCENDING, IndexModel
@@ -35,6 +38,7 @@ INDEXES: dict[str, list[IndexModel]] = {
     "wallet_selections": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
     "wallet_cashback": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
     "giftcard_orders": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
+    "brand_logos": [IndexModel([("brand_key", ASCENDING), ("created_at", DESCENDING)], name="brand_created")],
     "order_claims": [IndexModel([("user_phone", ASCENDING), ("created_at", DESCENDING)], name="user_created")],
 }
 
@@ -394,6 +398,61 @@ async def add_claim(body: OrderClaimIn, user=Depends(current_user)):
     await db.order_claims.insert_one(doc)
     doc.pop("user_phone")
     return clean(doc)
+
+
+
+LOGO_TYPES = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}
+LOGO_MAX_BYTES = 2 * 1024 * 1024
+BRAND_KEY = re.compile(r"[a-z0-9-]{2,40}")
+
+
+def storage_error(exc: Exception) -> HTTPException:
+    code = getattr(getattr(exc, "response", None), "status_code", None)
+    msg = {402: "Storage is out of credits, try again later", 439: "Storage quota reached",
+           403: "File storage is turned off for this account"}.get(code, "Could not reach file storage, try again")
+    return HTTPException(503, msg)
+
+
+@api.get("/brand-logos")
+async def list_brand_logos():
+    latest = {}
+    async for d in db.brand_logos.find({"is_deleted": False}, {"_id": 0}).sort("created_at", ASCENDING):
+        latest[d["brand_key"]] = d["id"]
+    return latest
+
+
+@api.get("/brand-logos/{brand_key}")
+async def get_brand_logo(brand_key: str):
+    rec = await db.brand_logos.find_one({"brand_key": brand_key, "is_deleted": False}, {"_id": 0}, sort=[("created_at", DESCENDING)])
+    if not rec:
+        raise HTTPException(404, "No logo uploaded")
+    try:
+        data, _ = await run_in_threadpool(get_object, rec["storage_path"])
+    except (requests.RequestException, RuntimeError) as exc:
+        raise storage_error(exc)
+    return Response(content=data, media_type=rec["content_type"], headers={"Cache-Control": "public, max-age=86400"})
+
+
+@api.post("/admin/brand-logos/{brand_key}")
+async def upload_brand_logo(brand_key: str, file: UploadFile = File(...), user=Depends(admin_user)):
+    if not BRAND_KEY.fullmatch(brand_key):
+        raise HTTPException(400, "Invalid brand")
+    ext = LOGO_TYPES.get(file.content_type or "")
+    if not ext:
+        raise HTTPException(400, "Upload a PNG, JPG or WEBP image")
+    data = await file.read()
+    if len(data) > LOGO_MAX_BYTES:
+        raise HTTPException(413, "Logo must be under 2 MB")
+    try:
+        result = await run_in_threadpool(put_object, f"{APP_NAME}/brand-logos/{brand_key}/{uuid.uuid4()}.{ext}", data, file.content_type)
+    except (requests.RequestException, RuntimeError) as exc:
+        raise storage_error(exc)
+    rec = {"id": str(uuid.uuid4()), "brand_key": brand_key, "owner_id": user["phone"], "storage_path": result["path"],
+           "original_filename": file.filename, "content_type": file.content_type, "size": result.get("size", len(data)),
+           "is_deleted": False, "created_at": now_iso()}
+    await db.brand_logos.update_many({"brand_key": brand_key, "is_deleted": False}, {"$set": {"is_deleted": True}})
+    await db.brand_logos.insert_one(rec.copy())
+    return {"brand_key": brand_key, "id": rec["id"]}
 
 
 app.include_router(api)
