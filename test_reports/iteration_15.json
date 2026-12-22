@@ -1,0 +1,24 @@
+{
+  "summary": "Tested the Home UI v1 redesign (PDF) and ran a full regression. Backend: 135/135 existing tests pass, plus 8/8 new home-banner checks (143 total). Frontend: every requested item works. Hero title shows 'You keep the savings' in peach rgb(247,178,130). The hero subtitle uses Libre Caslon Text. h1/h2/h3 use Familjen Grotesk and body/buttons use Roboto. The serif font is on the section subtitles, spotlight card lines, category subtitles, review text, wallet subtitle and footer tagline. Overlines have text-decoration none and no ::before/::after. All 5 section titles match. The 'Best savings path' label, the 'Built for every rupee' line and the Why-we-built section are absent. The brands grid is 5x2 at desktop (2 columns on mobile) with no Stackable pill. The wallet banner has a navy icon and the peach-arrow 'Open Wallet' button, which goes to /wallet. Footer: 4 columns, 17 links with correct testids and hrefs, serif tagline, © 2026 line. All 12 placeholder pages show only the Back button and title (doc title set). The Back button works. The anchor links (Categories, Trending Deals, How It Works) scroll on home and also from /terms. Hero search opens the catalog and How it works scrolls. Admin: the hero *stars* hint is shown; editing the title to '*math*' highlighted 'math' on home, then I restored it. Regression passed: new shopper sign-up (submit stays disabled until name/email/age/gender are filled; an incomplete user gets the form again), wallet, order claim submit then admin approve, profile, /brands/swiggy, buy modal and save pick, review submit (pending card) then admin approve, all 6 admin tabs, admin add/remove TEST brand in the UI, brands page category filters, search and empty state, dark mode on home and admin, mobile 390px (no horizontal overflow; the menu works and closes).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Reviews - user review card", "issues": ["The user-entered 'savings' value shows as a bare number ('120'). Seeded reviews read '₹2,150 saved on a refrigerator'. Consider formatting it as '₹120 saved' or adding a ₹ prefix/hint in the review form."]},
+      {"screen": "Profile page", "issues": ["[data-testid=profile-phone] inner_text was empty (probably an input; value not checked). Minor, just confirm the phone shows."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_home_ui_v1.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": ["Optional: format the review savings value with ₹ in the review card or form"],
+  "critical_code_review_comments": [
+    "DELETE /api/admin/brands is a soft delete (deleted=true). Re-creating with the same name replaces the doc, which is intended. Note that deleted docs pile up in the brands collection.",
+    "Hero/Title highlight splits on '*'. An odd number of stars leaves the rest of the title peach. Fine for admin use, but this could be validated."
+  ],
+  "updated_files": ["/app/backend/tests/test_home_ui_v1.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Created TEST_Shopper (phone 8452754750), a TEST review, claim TEST_ORD54750, a wallet pick and brand TEST_UIBrand15. All were deleted by id/phone afterwards. The hero title is restored to 'We do the math; *You keep the savings*.', why-we-built is still active=false, the admin name is still 'Admin' and the theme is set back to light.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Use the REACT_APP_BACKEND_URL from frontend/.env (build-preview-415--8ysl6vuh...), not the URL given in the briefing. Run: cd /app/backend && pytest tests/ -n 0 (143 tests). The sign-up submit button stays disabled until all required fields are filled, so do not click it while it is empty. Admin section card testids are admin-banner-<key>-{title,subtitle,save,active}. Brand delete is a soft delete, so hard-delete your own TEST brand from the DB by slug afterwards."
+}

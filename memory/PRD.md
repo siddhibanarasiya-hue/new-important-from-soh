@@ -97,3 +97,10 @@ Build YuktiCart (yukticart.com): single-page app for buying discounted gift card
 ## Iteration 16 (Dec 2026)
 - Admin add/remove brands: POST /api/admin/brands (name→slug, 409 duplicate, re-add of removed slug allowed), DELETE /api/admin/brands/{slug} (soft delete: deleted/active/featured false; seeding never revives). Deleted brands excluded from /api/catalog, /api/admin/catalog and updates (404)
 - Image size specs (components/admin/specs.js) shown on every upload field + "Image sizes guide" table on /admin: Brand 1600×900 16:9, Spotlight logo 400×400, Spotlight bg 1200×675 16:9 (panel now aspect 16:9 on sm+), Hero 1920×1080, Wallet icon 200×200, Why-we-built 1600×900 (image now aspect 16:9), Category tile 1000×800 5:4. Upload checks actual px and shows "perfect fit" or a warning
+
+## Iteration 17 (Dec 2026) — Finalized home page UI v1 (user PDF)
+- Fonts: headings Familjen Grotesk, subtitles Libre Caslon Text (serif), body Roboto, logo Poppins
+- Hero: "We do the math; *You keep the savings*." (*…* = peach highlight, editable in admin), new subtitle, no overline, emotional line removed
+- Titles: Categories to Shop / Your Go-To Brands / Save Before You Shop. Earn After You Shop. / Don't Just Take Our Word for It. (DB + defaults)
+- Brand cards: Stackable pill removed (arrow only). Wallet banner: navy square icon, peach arrow button, peach gradient. Why we built hidden (banner active=false, re-enable in admin)
+- Footer: Explore / About YuktiCart / Customer Support / Legal columns; 12 empty placeholder pages (pages/InfoPage.jsx: /gift-cards /about /why-yukticart /contact /help /faqs /report-issue /feedback /privacy-policy /terms /cookie-policy /disclaimer)

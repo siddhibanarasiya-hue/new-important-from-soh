@@ -16,7 +16,7 @@ const ReviewCard = ({ r, pending }) => (
         : <span className="rounded-full bg-[#FAF6F1] px-2.5 py-1 text-xs font-medium text-[#64748B]">{r.store}</span>}
     </div>
     <p className="font-sub mt-3 flex-1 text-xs leading-relaxed sm:mt-4 sm:text-[15px] text-[#172536]">“{r.comment}”</p>
-    {r.savings && <p className="mt-4 text-sm font-bold text-[#2E936A]">{r.savings}</p>}
+    {r.savings && <p className="mt-4 text-sm font-bold text-[#2E936A]">{/^\d+(\.\d+)?$/.test(String(r.savings).trim()) ? `₹${Number(r.savings).toLocaleString("en-IN")} saved` : r.savings}</p>}
     <p className="mt-3 text-sm text-[#64748B]">{r.name}{r.city ? ` · ${r.city}` : ""}</p>
   </div>
 );
