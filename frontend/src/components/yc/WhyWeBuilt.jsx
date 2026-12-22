@@ -23,7 +23,7 @@ export default function WhyWeBuilt() {
         </div>
         <div className="space-y-3 self-center sm:space-y-4">
           <img data-testid="why-we-built-image" src={b.image_url ? mediaSrc(b.image_url) : IMG.family2} alt="A family shopping together at a market" loading="lazy"
-            className="h-48 w-full rounded-3xl object-cover object-[center_15%] sm:h-64 sm:rounded-[2rem]" />
+            className="aspect-[16/9] w-full rounded-3xl object-cover object-[center_15%] sm:rounded-[2rem]" />
         <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-1">
           {POINTS.map((p, i) => (
             <div key={p.t} data-testid={`why-point-${i}`} className="flex flex-col gap-2 rounded-2xl border border-[#E2DDD6] bg-white p-3 sm:rounded-3xl sm:p-5 lg:flex-row lg:gap-4">

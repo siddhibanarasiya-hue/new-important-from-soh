@@ -6,6 +6,7 @@ import { api, errMsg } from "@/lib/api";
 import { useCatalog } from "@/context/CatalogContext";
 import { OfferCard, resolveOffer, THEMES } from "@/components/yc/SpotlightCarousel";
 import MediaUploadField from "./MediaUploadField";
+import { SPECS } from "./specs";
 import { inputCls } from "./BrandsAdmin";
 
 const FIELDS = ["partner", "value", "unit", "line", "tag", "theme", "logo_url", "image_url", "button_label", "button_link", "brand_slug", "image_only", "active", "order"];
@@ -58,8 +59,8 @@ const SpotlightEditor = ({ item, onSaved, onDeleted }) => {
             {brands.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
           </select></label>
         <label><Lbl>Order</Lbl><input data-testid={`${t}-order`} type="number" min="0" max="100" value={f.order} onChange={(e) => set("order", e.target.value)} className={inputCls} /></label>
-        <MediaUploadField label="Logo (round)" round value={f.logo_url} onChange={(v) => set("logo_url", v)} testId={`${t}-logo`} />
-        <MediaUploadField label="Background image" value={f.image_url} onChange={(v) => set("image_url", v)} testId={`${t}-bg`} />
+        <MediaUploadField label="Logo (round)" round value={f.logo_url} onChange={(v) => set("logo_url", v)} testId={`${t}-logo`} spec={SPECS.spotlightLogo} />
+        <MediaUploadField label="Background image" value={f.image_url} onChange={(v) => set("image_url", v)} testId={`${t}-bg`} spec={SPECS.spotlightBg} />
         <div className="col-span-2 flex flex-wrap items-center gap-3 pt-1">
           <Switch data-testid={`${t}-active`} checked={!!f.active} onCheckedChange={(v) => set("active", v)} /><span className="text-sm text-[#172536]">Visible</span>
           <Switch data-testid={`${t}-image-only`} checked={!!f.image_only} onCheckedChange={(v) => set("image_only", v)} /><span className="text-sm text-[#172536]">Show background image only</span>

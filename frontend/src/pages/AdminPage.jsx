@@ -9,6 +9,7 @@ import AdminModeration from "@/components/yc/AdminModeration";
 import BrandsAdmin from "@/components/admin/BrandsAdmin";
 import { SectionsAdmin, CategoriesAdmin } from "@/components/admin/ContentAdmin";
 import SpotlightAdmin from "@/components/admin/SpotlightAdmin";
+import SizeGuide from "@/components/admin/SizeGuide";
 import OrderClaimsAdmin from "@/components/admin/OrderClaimsAdmin";
 
 const TABS = [["brands", "Brands"], ["spotlight", "Brand Spotlight"], ["sections", "Home Sections"], ["categories", "Categories"], ["reviews", "Reviews"], ["claims", "Order Claims"]];
@@ -50,13 +51,16 @@ export default function AdminPage() {
       <p className="overline flex items-center gap-2"><ShieldCheck className="h-4 w-4" />Admin panel</p>
       <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#172536] sm:text-4xl">Manage YuktiCart</h1>
       <p className="mt-2 max-w-2xl text-[#475569]">Changes save to the database and show on the site straight away. Empty images fall back to the built-in defaults.</p>
+      <SizeGuide />
       <Tabs defaultValue="brands" className="mt-8">
         <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-full border border-[#E2DDD6] bg-white p-1.5">
           {TABS.map(([v, l]) => <TabsTrigger key={v} value={v} data-testid={`admin-tab-${v}`} className={trig}>{l}</TabsTrigger>)}
         </TabsList>
         <TabsContent value="reviews" className="mt-6"><AdminModeration /></TabsContent>
         <TabsContent value="brands" className="mt-6">
-          {data ? <BrandsAdmin brands={data.brands} categories={data.brand_categories} onSaved={(d) => onSaved("brands", d)} /> : <p className="text-sm text-[#64748B]">Loading…</p>}
+          {data ? <BrandsAdmin brands={data.brands} categories={data.brand_categories} onSaved={(d) => onSaved("brands", d)}
+            onAdded={(d) => { setData((x) => ({ ...x, brands: [...x.brands, d] })); refresh(); }}
+            onDeleted={(slug) => { setData((x) => ({ ...x, brands: x.brands.filter((b) => b.slug !== slug) })); refresh(); }} /> : <p className="text-sm text-[#64748B]">Loading…</p>}
         </TabsContent>
         <TabsContent value="spotlight" className="mt-6">
           {spot ? <SpotlightAdmin items={spot} setItems={setSpot} /> : <p className="text-sm text-[#64748B]">Loading…</p>}

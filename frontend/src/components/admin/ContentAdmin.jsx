@@ -4,16 +4,17 @@ import { Switch } from "@/components/ui/switch";
 import { api, errMsg } from "@/lib/api";
 import { IMG } from "@/data/images";
 import MediaUploadField from "./MediaUploadField";
+import { SPECS } from "./specs";
 import { inputCls } from "./BrandsAdmin";
 
 const SECTIONS = [
-  ["hero", "Top of home page", { image: true, button: true }],
+  ["hero", "Top of home page", { image: "hero", button: true }],
   ["spotlight", "Brand Spotlight heading", {}],
   ["categories", "Categories heading", {}],
   ["brands", "Brands heading", { button: true }],
   ["how-it-works", "How it works heading", {}],
-  ["wallet", "Wallet banner", { image: true, button: true }],
-  ["why-we-built", "Why we built YuktiCart", { image: true }],
+  ["wallet", "Wallet banner", { image: "wallet", button: true }],
+  ["why-we-built", "Why we built YuktiCart", { image: "why" }],
   ["reviews", "Reviews heading", { button: true }],
 ];
 const CAT_FALLBACK = { "most-loved": IMG.family, beauty: IMG.beauty2, fashion: IMG.fashion, "health-personal-care": IMG.health, grocery: IMG.grocery2, electronics: IMG.electronics, "finance-credit-cards": IMG.card };
@@ -50,7 +51,7 @@ const SectionCard = ({ item, label, opts, onSaved }) => {
       <label><Lbl>Title</Lbl><input data-testid={`${t}-title`} value={f.title} onChange={(e) => set("title", e.target.value)} className={inputCls} /></label>
       <label><Lbl>Subtitle</Lbl><textarea data-testid={`${t}-subtitle`} rows={2} value={f.subtitle} onChange={(e) => set("subtitle", e.target.value)} className={`${inputCls} resize-none`} /></label>
       {opts.button && <label><Lbl>Button text</Lbl><input data-testid={`${t}-button`} value={f.button_label} onChange={(e) => set("button_label", e.target.value)} className={inputCls} /></label>}
-      {opts.image && <MediaUploadField label="Image" value={f.image_url} onChange={(v) => set("image_url", v)} testId={`${t}-image`} fallback={item.key === "why-we-built" ? IMG.family2 : undefined} />}
+      {opts.image && <MediaUploadField label="Image" value={f.image_url} onChange={(v) => set("image_url", v)} testId={`${t}-image`} fallback={item.key === "why-we-built" ? IMG.family2 : undefined} spec={SPECS[opts.image]} />}
       <SaveBtn t={t} busy={busy} onClick={() => save(body)} />
     </div>
   );
@@ -70,7 +71,7 @@ const CategoryCard = ({ item, onSaved }) => {
       <label><Lbl>Name</Lbl><input data-testid={`${t}-title`} value={f.name} onChange={(e) => set("name", e.target.value)} className={inputCls} /></label>
       <label><Lbl>Subtitle</Lbl><textarea data-testid={`${t}-subtitle`} rows={2} value={f.subtitle} onChange={(e) => set("subtitle", e.target.value)} className={`${inputCls} resize-none`} /></label>
       <label className="w-28"><Lbl>Order</Lbl><input data-testid={`${t}-order`} type="number" min="0" max="100" value={f.order} onChange={(e) => set("order", e.target.value)} className={inputCls} /></label>
-      <MediaUploadField label="Tile image" value={f.image_url} onChange={(v) => set("image_url", v)} testId={`${t}-image`} fallback={CAT_FALLBACK[item.key]} />
+      <MediaUploadField label="Tile image" value={f.image_url} onChange={(v) => set("image_url", v)} testId={`${t}-image`} fallback={CAT_FALLBACK[item.key]} spec={SPECS.category} />
       <SaveBtn t={t} busy={busy} onClick={() => save({ ...f, order: Number(f.order) })} />
     </div>
   );

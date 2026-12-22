@@ -31,7 +31,7 @@ export const OfferCard = ({ o }) => {
   const I = ICONS[o.key] || Sparkles;
   return (
     <div data-testid={`spotlight-offer-${o.key}`} className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-[#E2DDD6] bg-white">
-      <div className="keep-light relative h-36 overflow-hidden p-3 sm:h-52 sm:p-6" style={{ background: t.bg }}>
+      <div data-testid={`spotlight-panel-${o.key}`} className="keep-light relative h-36 overflow-hidden p-3 sm:aspect-[16/9] sm:h-auto sm:p-6" style={{ background: t.bg }}>
         {o.image_url ? (
           <>
             <img data-testid={`spotlight-bg-${o.key}`} src={mediaSrc(o.image_url)} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -51,7 +51,7 @@ export const OfferCard = ({ o }) => {
           </span>
           {o.tag && <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-semibold text-[#172536] sm:px-3 sm:py-1 sm:text-xs">{o.tag}</span>}
         </div>
-        <div className="relative mt-4 sm:mt-7">
+        <div className="relative mt-4 sm:mt-5">
           <p className="font-display text-2xl font-extrabold leading-none tracking-tight text-[#172536] sm:text-5xl">{o.value}</p>
           <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#2E936A] sm:text-sm">{o.unit}</p>
         </div>

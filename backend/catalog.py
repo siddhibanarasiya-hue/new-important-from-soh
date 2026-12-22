@@ -122,6 +122,25 @@ class BrandUpdate(BaseModel):
         return check_image_url(v)
 
 
+class BrandCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    category: str
+    gift_card_discount_pct: float = Field(ge=0, le=50)
+    cashback_pct: float = Field(ge=0, le=50)
+    stackable: bool = True
+
+    @field_validator("category")
+    @classmethod
+    def valid_category(cls, v):
+        if v not in BRAND_CATEGORIES:
+            raise ValueError("Choose a valid category")
+        return v
+
+
+def slugify(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40]
+
+
 class ContentUpdate(BaseModel):
     name: Optional[str] = Field(default=None, min_length=1, max_length=80)
     title: Optional[str] = Field(default=None, max_length=200)
@@ -199,14 +218,14 @@ def build_catalog_router(db, admin_user) -> APIRouter:
         if not data:
             raise HTTPException(400, "Nothing to update")
         data["updated_at"] = now_iso()
-        doc = await db[coll].find_one_and_update({field: key}, {"$set": data}, projection=no_id, return_document=True)
+        doc = await db[coll].find_one_and_update({field: key, "deleted": {"$ne": True}}, {"$set": data}, projection=no_id, return_document=True)
         if not doc:
             raise HTTPException(404, "Not found")
         return doc
 
     @r.get("/catalog")
     async def catalog():
-        brands = await db.brands.find({"active": True}, {**no_id, "trackier_url": 0}).sort("order", 1).to_list(500)
+        brands = await db.brands.find({"active": True, "deleted": {"$ne": True}}, {**no_id, "trackier_url": 0}).sort("order", 1).to_list(500)
         categories = await db.categories.find({"active": True}, no_id).sort("order", 1).to_list(100)
         return {"brands": brands, "categories": categories}
 
@@ -282,7 +301,7 @@ def build_catalog_router(db, admin_user) -> APIRouter:
 
     @r.get("/admin/catalog")
     async def admin_catalog(user=Depends(admin_user)):
-        return {"brands": await db.brands.find({}, no_id).sort("order", 1).to_list(500),
+        return {"brands": await db.brands.find({"deleted": {"$ne": True}}, no_id).sort("order", 1).to_list(500),
                 "categories": await db.categories.find({}, no_id).sort("order", 1).to_list(100),
                 "banners": await db.banners.find({}, no_id).to_list(50),
                 "spotlight_themes": list(SPOTLIGHT_THEMES),
@@ -290,9 +309,32 @@ def build_catalog_router(db, admin_user) -> APIRouter:
 
     @r.put("/admin/brands/{slug}")
     async def update_brand(slug: str, body: BrandUpdate, user=Depends(admin_user)):
-        if body.featured and await db.brands.count_documents({"featured": True, "active": True, "slug": {"$ne": slug}}) >= 10:
+        if body.featured and await db.brands.count_documents({"featured": True, "active": True, "deleted": {"$ne": True}, "slug": {"$ne": slug}}) >= 10:
             raise HTTPException(400, "All 10 home slots are used. Turn one brand off the home page first")
         return await update_one("brands", "slug", slug, body)
+
+    @r.post("/admin/brands")
+    async def create_brand(body: BrandCreate, user=Depends(admin_user)):
+        slug = slugify(body.name)
+        if len(slug) < 2:
+            raise HTTPException(400, "Brand name needs at least 2 letters or numbers")
+        existing = await db.brands.find_one({"slug": slug}, {"_id": 0, "deleted": 1})
+        if existing and not existing.get("deleted"):
+            raise HTTPException(409, "A brand with this name already exists")
+        last = await db.brands.find_one({"deleted": {"$ne": True}}, {"order": 1}, sort=[("order", -1)])
+        doc = {**body.model_dump(), "slug": slug, "color": "#172536", "denoms": [500, 1000, 2000, 5000],
+               "order": (last or {}).get("order", -1) + 1, "trackier_url": "", "logo_url": "", "gift_card_art_url": "",
+               "image_fit": "cover", "featured": False, "active": True, "deleted": False, "created_at": now_iso()}
+        await db.brands.replace_one({"slug": slug}, doc.copy(), upsert=True)
+        return doc
+
+    @r.delete("/admin/brands/{slug}")
+    async def delete_brand(slug: str, user=Depends(admin_user)):
+        res = await db.brands.update_one({"slug": slug, "deleted": {"$ne": True}},
+                                         {"$set": {"deleted": True, "active": False, "featured": False, "deleted_at": now_iso()}})
+        if not res.matched_count:
+            raise HTTPException(404, "Not found")
+        return {"ok": True}
 
     @r.put("/admin/categories/{key}")
     async def update_category(key: str, body: ContentUpdate, user=Depends(admin_user)):
